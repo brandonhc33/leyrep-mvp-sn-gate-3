@@ -1,0 +1,22 @@
+{
+  "normas": {
+    "ley-20920": {
+      "huella": "f31f4d2f2a9e479b859a330b23e32aea677ae9f1fc45a3b9b968f1470296e786",
+      "version": "2016-06-01",
+      "fecha": "2026-12-04",
+      "origen": "Texto usado desde el Gate 2, sin cambios. La huella se recalculó el 2026-12-04 porque cambió el corte en fragmentos (los trozos cortos se unen a su vecino); el texto no cambió."
+    },
+    "ds-12-2020": {
+      "huella": "effd3723f86b36a104b0b4a902796a5b88aede01583b33ad943a9e5a9afbecb3",
+      "version": "2021-03-16",
+      "fecha": "2026-12-04",
+      "origen": "Texto y tablas aprobados en el Gate 2 (activar_norma-02a1e3917417), sin cambios. La huella se recalculó el 2026-12-04 porque cambió el corte en fragmentos (los trozos cortos se unen a su vecino); el texto no cambió."
+    },
+    "ds-8-2019": {
+      "huella": "b864c231933288498b57c3c98dbd784aab2b52ba30a1d8e8f1a383d2c6630e85",
+      "version": "2021-01-20",
+      "fecha": "2026-12-04",
+      "origen": "PDF del Diario Oficial (CVE 1881886) descargado y convertido el 2026-12-04 con asistencia de IA. El texto de los artículos se contrastó palabra por palabra con una segunda extracción (pdftotext). Falta que una persona lo lea. La huella se recalculó el 2026-12-04 porque cambió el corte en fragmentos (los trozos cortos se unen a su vecino); el texto no cambió."
+    }
+  }
+}

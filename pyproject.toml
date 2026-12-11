@@ -1,0 +1,4 @@
+# Solo configura las pruebas: el proyecto no se instala como paquete.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
