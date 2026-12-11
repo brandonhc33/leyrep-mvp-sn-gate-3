@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de la Ley REP</title>
+<style>
+  :root { color-scheme: light dark; --borde: #c9d1d9; --tenue: #57606a; --fondo-caja: #f6f8fa; --acento: #1f6f4a; }
+  @media (prefers-color-scheme: dark) { :root { --borde: #3d444d; --tenue: #9198a1; --fondo-caja: #161b22; --acento: #56d39b; } }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  .bajada { color: var(--tenue); margin: 0 0 1.25rem; }
+  form { display: flex; gap: .5rem; }
+  input[type=text] { flex: 1; padding: .6rem .75rem; font: inherit; border: 1px solid var(--borde); border-radius: 6px; background: transparent; color: inherit; }
+  button { padding: .6rem 1rem; font: inherit; border: 1px solid var(--acento); border-radius: 6px; background: var(--acento); color: #fff; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { button { color: #0d1117; } }
+  button:disabled { opacity: .6; cursor: wait; }
+  #estado { color: var(--tenue); min-height: 1.5rem; margin: .75rem 0 0; }
+  #resultado { margin-top: 1rem; }
+  #respuesta { white-space: pre-wrap; background: var(--fondo-caja); border: 1px solid var(--borde); border-radius: 6px; padding: .9rem 1rem; margin: 0; overflow-wrap: anywhere; }
+  h2 { font-size: 1rem; margin: 1.25rem 0 .4rem; }
+  #fuentes { margin: 0; padding-left: 1.25rem; }
+  #traza { color: var(--tenue); font-size: .85rem; margin-top: 1rem; overflow-wrap: anywhere; }
+  .error { border-color: #cf222e !important; }
+  footer { color: var(--tenue); font-size: .85rem; margin-top: 2.5rem; border-top: 1px solid var(--borde); padding-top: .75rem; }
+</style>
+</head>
+<body>
+<h1>Asistente de la Ley REP</h1>
+<p class="bajada">Responde con la norma y el artículo que respaldan cada respuesta, y dice que no sabe cuando las normas indexadas no cubren la pregunta.</p>
+
+<form id="formulario">
+  <input type="text" id="pregunta" name="pregunta" maxlength="500" required autocomplete="off"
+         aria-label="Pregunta" placeholder="¿Qué es un productor de un producto prioritario?">
+  <button type="submit" id="enviar">Preguntar</button>
+</form>
+<p id="estado" role="status" aria-live="polite"></p>
+
+<section id="resultado" hidden>
+  <pre id="respuesta"></pre>
+  <div id="bloque-fuentes">
+    <h2>Fuentes</h2>
+    <ol id="fuentes"></ol>
+  </div>
+  <p id="traza"></p>
+</section>
+
+<footer>Las respuestas salen de copias de las normas a su fecha de publicación. No reemplazan la lectura de la norma vigente ni una asesoría legal.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function mostrarFuentes(fuentes) {
+  const lista = $("fuentes");
+  lista.replaceChildren();
+  for (const fuente of fuentes) {
+    const item = document.createElement("li");
+    item.value = fuente.cita;
+    const nombre = fuente.articulo ? `${fuente.norma}, artículo ${fuente.articulo}` : fuente.norma;
+    // Solo se enlaza una dirección https; cualquier otra cosa se muestra como texto.
+    if (typeof fuente.enlace === "string" && fuente.enlace.startsWith("https://")) {
+      const enlace = document.createElement("a");
+      enlace.href = fuente.enlace;
+      enlace.target = "_blank";
+      enlace.rel = "noopener noreferrer";
+      enlace.textContent = nombre;
+      item.append(enlace);
+    } else {
+      item.textContent = nombre;
+    }
+    lista.append(item);
+  }
+  $("bloque-fuentes").hidden = fuentes.length === 0;
+}
+
+function mostrar(texto, fuentes, traza, esError) {
+  // textContent: lo que devuelve la API se muestra como texto, nunca como HTML.
+  $("respuesta").textContent = texto;
+  $("respuesta").classList.toggle("error", esError);
+  mostrarFuentes(fuentes);
+  $("traza").textContent = traza ? `Traza: ${traza}` : "";
+  $("resultado").hidden = false;
+}
+
+$("formulario").addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const pregunta = $("pregunta").value;
+  $("enviar").disabled = true;
+  $("estado").textContent = "Buscando en las normas…";
+  try {
+    const respuesta = await fetch("/preguntar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pregunta }),
+    });
+    const datos = await respuesta.json();
+    if (respuesta.ok) {
+      mostrar(datos.respuesta, datos.fuentes ?? [], datos.traza_id, false);
+    } else {
+      const campos = (datos.campos ?? []).map((c) => `${c.campo}: ${c.problema}`).join("\n");
+      mostrar([datos.mensaje ?? "La consulta no se pudo atender.", campos].filter(Boolean).join("\n"), [], null, true);
+    }
+  } catch {
+    mostrar("No se pudo contactar a la interfaz. Comprueba que la solución siga en marcha.", [], null, true);
+  } finally {
+    $("enviar").disabled = false;
+    $("estado").textContent = "";
+  }
+});
+</script>
+</body>
+</html>

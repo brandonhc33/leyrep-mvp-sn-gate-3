@@ -1,0 +1,27 @@
+name: asistente-ley-rep
+
+services:
+  api:
+    build: .
+    image: asistente-ley-rep/api:0.1.0
+    environment:
+      MODELO: ${MODELO:-simulado}
+      PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}
+      MODELO_GEMINI: ${MODELO_GEMINI:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ENTORNO: ${ENTORNO:-desarrollo}
+    ports:
+      # Solo desde este equipo: el servicio no tiene autenticación.
+      - "127.0.0.1:${PUERTO_API:-8000}:8000"
+
+  interfaz:
+    build: ./interfaz
+    image: asistente-ley-rep/interfaz:0.1.0
+    environment:
+      # Dentro de la red de Compose la API se llama por su nombre de servicio.
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${PUERTO_INTERFAZ:-8080}:8000"
+    depends_on:
+      api:
+        condition: service_healthy
