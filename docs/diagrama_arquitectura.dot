@@ -28,7 +28,8 @@ digraph arquitectura {
       api [label="Servicio FastAPI\n(/salud, /consultas, /estado)\npuerto 8000"];
       orquestacion [label="Orquestación\n(filtro de entrada, ruta,\ngeneración y comprobación de citas)"];
       chroma [label="Chroma\n(indice_normas/)", shape=cylinder, style=filled];
-      registro [label="Registro de estado\n(aceites, baterías, textiles)", shape=cylinder, style=filled];
+      registro [label="Registro de estado\n(aceites, baterías, textiles,\npilas y aparatos eléctricos)", shape=cylinder, style=filled];
+      simulado [label="Modelo simulado\n(por omisión, sin red ni clave)"];
     }
   }
 
@@ -42,7 +43,9 @@ digraph arquitectura {
   orquestacion -> chroma [label="consulta"];
   chroma -> orquestacion [label="fragmentos con\nnorma y artículo"];
   orquestacion -> registro [label="producto"];
-  orquestacion -> gemini [label="prompt con contexto"];
+  orquestacion -> gemini [label="prompt con contexto\n(MODELO=real)"];
   gemini -> orquestacion [label="borrador"];
+  orquestacion -> simulado [label="prompt con contexto\n(MODELO=simulado)", style=dashed];
+  simulado -> orquestacion [label="copia de fragmentos\ncon su cita", style=dashed];
   env -> api [label="variables de entorno", style=dashed, color="#a04040"];
 }
