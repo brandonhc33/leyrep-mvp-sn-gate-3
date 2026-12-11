@@ -1,0 +1,48 @@
+// Fuente del diagrama de la sección 3 de la ficha de diseño.
+// Los nombres de las cajas coinciden con los del texto de la ficha.
+// Exportar: dot -Tpng -Gdpi=140 docs/diagrama_arquitectura.dot -o docs/diagrama_arquitectura.png
+digraph arquitectura {
+  rankdir=LR;
+  bgcolor="white";
+  fontname="Helvetica";
+  fontsize=13;
+  nodesep=0.5;
+  ranksep=0.9;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#3b5b7a",
+        fontname="Helvetica", fontsize=12, margin="0.18,0.10"];
+  edge [fontname="Helvetica", fontsize=10, color="#3b5b7a"];
+
+  usuario [label="Persona usuaria\n(navegador)", fillcolor="#ffffff"];
+
+  subgraph cluster_compose {
+    label="Docker Compose (frontera de los contenedores)";
+    style="dashed"; color="#7a7a7a";
+
+    subgraph cluster_interfaz {
+      label="Contenedor Docker: interfaz"; style="rounded"; color="#9aa7b4";
+      interfaz [label="Interfaz web\n(puerto 8080)"];
+    }
+
+    subgraph cluster_servicio {
+      label="Contenedor Docker: servicio"; style="rounded"; color="#9aa7b4";
+      api [label="Servicio FastAPI\n(/salud, /consultas, /estado)\npuerto 8000"];
+      orquestacion [label="Orquestación\n(filtro de entrada, ruta,\ngeneración y comprobación de citas)"];
+      chroma [label="Chroma\n(indice_normas/)", shape=cylinder, style=filled];
+      registro [label="Registro de estado\n(aceites, baterías, textiles)", shape=cylinder, style=filled];
+    }
+  }
+
+  gemini [label="Gemini (API)\nfuera de los contenedores", fillcolor="#fff6e0", color="#a07a1a"];
+  env [label=".env\nclave de Gemini,\nfuera de la imagen", shape=note, fillcolor="#fdeeee", color="#a04040"];
+
+  usuario -> interfaz [label="pregunta"];
+  interfaz -> api [label="POST /consultas"];
+  api -> interfaz [label="respuesta con\nfuentes y traza"];
+  api -> orquestacion [label="pregunta validada"];
+  orquestacion -> chroma [label="consulta"];
+  chroma -> orquestacion [label="fragmentos con\nnorma y artículo"];
+  orquestacion -> registro [label="producto"];
+  orquestacion -> gemini [label="prompt con contexto"];
+  gemini -> orquestacion [label="borrador"];
+  env -> api [label="variables de entorno", style=dashed, color="#a04040"];
+}

@@ -1,0 +1,28 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Variables de entorno: los secretos nunca se suben
+.env
+.env.*
+!.env.example
+
+# Cachés y compilados de Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Registros y salidas locales de ejecución
+*.log
+output/
+
+# Índices de normas: se construyen con `python -m servicio.indexar`
+indice_normas/
