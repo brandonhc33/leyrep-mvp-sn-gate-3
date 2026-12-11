@@ -1,0 +1,17 @@
+.git
+.venv
+.env
+.env.*
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+indice_normas
+tests
+docs
+verificacion
+ingesta
+interfaz
+# De cada norma, la imagen solo necesita el JSON: el PDF y el texto corrido se quedan fuera.
+datos/normas/**/*.pdf
+datos/normas/**/*.txt
