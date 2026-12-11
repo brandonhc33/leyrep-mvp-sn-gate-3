@@ -1,0 +1,6 @@
+-r requirements.txt
+httpx2==2.13.1
+pytest==9.2.0
+# Solo para convertir los PDF de las normas (paquete ingesta/).
+pymupdf==2.1
+pypdf==6.21.2
