@@ -1,0 +1,60 @@
+# Documentación del proyecto
+
+Índice de los documentos y de las entregas del programa. Los documentos son
+del proyecto; cada entrega del programa es un corte de este repositorio en un
+momento dado, marcado con una etiqueta de git.
+
+## Diseño
+
+| Documento | Contenido |
+| --- | --- |
+| [ficha_diseno_funcional.md](ficha_diseno_funcional.md) | Problema, requerimientos y alcance, arquitectura, criterios de aceptación y plan por hitos. |
+| [diagrama_arquitectura.png](diagrama_arquitectura.png) | Diagrama de la sección 3 de la ficha. Su fuente es [diagrama_arquitectura.dot](diagrama_arquitectura.dot). |
+| [revision_alcance.md](revision_alcance.md) | Hallazgos de la autorrevisión del alcance y la decisión sobre cada uno. |
+
+## Despliegue
+
+| Documento | Contenido |
+| --- | --- |
+| [../README.md](../README.md) | Requisitos, configuración, arranque, comprobación, apagado y problemas frecuentes. |
+| `verificacion_cruzada.md` (pendiente) | Resultado de que otra persona levante la solución siguiendo solo el README, con sus hallazgos y la decisión sobre cada uno. |
+
+## Pruebas
+
+| Documento | Contenido |
+| --- | --- |
+| [registro_pruebas.md](registro_pruebas.md) | Última ejecución de la tabla de casos contra el servicio en marcha. Lo escribe `python -m verificacion.registrar_pruebas`. |
+| [pruebas_parciales.md](pruebas_parciales.md) | Qué pruebas tiene cada componente y qué defecto sembrado vieron. |
+| [diagnosticos.md](diagnosticos.md) | Dos fallos de integración: el síntoma, dónde se rompió, la causa y qué lo evita. |
+
+## Ejecución completa
+
+| Documento | Contenido |
+| --- | --- |
+| [bitacora_ajustes.md](bitacora_ajustes.md) | La línea de base de los escenarios, la clasificación de sus fallas y cada ajuste con su cifra antes y después, conservado o descartado. |
+| [registro_ejecucion.md](registro_ejecucion.md) | La última ejecución completa: con qué piezas reales o simuladas corrió, el resultado de cada escenario, qué se observó y qué no se probó. Su zona automática la escribe `python -m verificacion.registrar_ejecucion`. |
+| [respaldos.md](respaldos.md) | El respaldo del modelo real: cuándo entra, cómo se ve y cuándo se retira. |
+
+## Entregas del programa
+
+Cada fila se completa cuando el hito correspondiente termina. La columna
+«Comprobación» es el comando que debe terminar bien antes de entregar.
+
+| Bloque | Entrega | Archivos | Comprobación | Etiqueta | Estado |
+| --- | --- | --- | --- | --- | --- |
+| 33 y 34 | Ficha de diseño funcional | `docs/ficha_diseno_funcional.md`, `docs/diagrama_arquitectura.png`, `docs/revision_alcance.md` | `python -m verificacion.verificar_ficha_completa` | `bloque-34` | Hecho, con autorrevisión del alcance |
+| 35 y 36 | Endpoints con casos válidos e inválidos | `servicio/`, `datos/`, `ingesta/`, `verificacion/casos.py`, `tests/`, `verificacion/cliente_externo.py`, `verificacion/registrar_pruebas.py`, `verificacion/verificar_servicio.py`, `docs/registro_pruebas.md`, `requirements.txt`, `requirements-dev.txt` | `python -m pytest -q`, `python -m verificacion.verificar_servicio` y, con el servicio en marcha, `python -m verificacion.registrar_pruebas` | `bloque-36` | Hecho con las tres normas, sin commit ni etiqueta |
+| 37 y 38 | Imagen y composición de servicios | `Dockerfile`, `.dockerignore`, `compose.yaml`, `.env.example`, `interfaz/`, `README.md`, `verificacion/verificar_dockerfile.py`, `verificacion/verificar_imagen.py`, `verificacion/buscar_secretos.py`, `verificacion/verificar_stack.py`, `verificacion/verificar_entrega.py`, `docs/verificacion_cruzada.md` | `python -m verificacion.verificar_stack` y `python -m verificacion.verificar_entrega` | `bloque-38` | Falta la verificación cruzada de otra persona |
+| 39 a 41 | Ejecución completa registrada | `servicio/contratos.py`, `tests/parciales/`, `verificacion/diagnostico.py`, `verificacion/verificar_defectos.py`, `verificacion/verificar_parciales.py`, `verificacion/escenarios.py`, `verificacion/ejecutar_escenarios.py`, `verificacion/verificar_ejecucion.py`, `verificacion/registrar_ejecucion.py`, `verificacion/verificar_registro.py`, `docs/pruebas_parciales.md`, `docs/diagnosticos.md`, `docs/bitacora_ajustes.md`, `docs/registro_ejecucion.md`, `docs/respaldos.md` | `python -m verificacion.verificar_parciales` y, con la solución en marcha, `python -m verificacion.verificar_ejecucion` y `python -m verificacion.verificar_registro` | `bloque-41` | Parciales 5 de 5. Ejecución 4 de 5: se cumplen 26 de 28 escenarios. Registro 5 de 6: falta el commit |
+| 42 y 43 | Matrices de pruebas y de riesgos | Por crear | Por definir | `bloque-43` | Pendiente |
+| 44 y 45 | README, decisiones y limitaciones | Por crear | Por definir | `bloque-45` | Pendiente |
+| S2 | Gate 3: demostración, rúbrica y verificador | Por crear | Por definir | `gate-3` | Pendiente |
+
+## Diferencia con la estructura del programa
+
+El programa guarda los verificadores en la raíz del repositorio
+(`python verificar_ficha.py`). Aquí están en el paquete `verificacion/`, con
+los mismos nombres, y se ejecutan como módulos
+(`python -m verificacion.verificar_ficha`). Lo mismo vale para la tabla de
+casos (`casos.py`), los escenarios, el cliente externo y los registros. La raíz queda
+para lo que define el proyecto: el README, la composición y las imágenes.
