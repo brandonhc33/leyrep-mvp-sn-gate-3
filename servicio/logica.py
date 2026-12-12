@@ -5,7 +5,7 @@ import threading
 from time import perf_counter
 from typing import Any
 
-from servicio import cadena, estado, modelos
+from servicio import cadena, estado, modelos, seguridad
 from servicio.contratos import ContratoIncumplido
 from servicio.normas import indice
 from servicio.normas.embeddings import EmbeddingsDePalabras, EmbeddingsGemini
@@ -46,11 +46,20 @@ def olvidar_buscadores() -> None:
 
 
 def responder(pregunta: str) -> dict[str, Any]:
-    """Elige la ruta, responde y devuelve respuesta, fuentes e identificador de traza."""
-    modelo = modelos.elegir_modelo()
+    """Filtra, elige la ruta, responde y devuelve respuesta, fuentes y traza."""
     inicio = perf_counter()
     with nueva_traza() as traza_id:
         registrar_evento("consulta_recibida", pregunta_len=len(pregunta))
+        regla = seguridad.detectar_inyeccion(pregunta)
+        if regla is not None:
+            # Antes de elegir el modelo: una orden hostil no llega a ninguno.
+            registrar_evento(
+                "consulta_rechazada",
+                motivo=regla,
+                ms=round((perf_counter() - inicio) * 1000, 1),
+            )
+            return {"respuesta": seguridad.RECHAZO, "fuentes": [], "traza_id": traza_id}
+        modelo = modelos.elegir_modelo()
         etapa = "ruta"
         try:
             producto = estado.detectar(pregunta)

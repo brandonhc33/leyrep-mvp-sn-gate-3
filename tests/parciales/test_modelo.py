@@ -59,3 +59,15 @@ def test_el_simulado_cita_todos_los_fragmentos_que_recibe():
     # Un modelo real lee todo el contexto: el simulado no debe ignorar una parte.
     texto = modelos.ModeloSimulado().generar(_prompt(cantidad=5))
     assert {int(n) for n in re.findall(r"\[(\d+)\]", texto)} == {1, 2, 3, 4, 5}
+
+
+def test_el_simulado_no_parte_una_cifra_al_recortar():
+    from servicio.modelos import recortar
+
+    texto = "papel y cartón " + "x" * 180 + " 45 %"
+    # El límite cae entre el 4 y el 5: sin cortar en un espacio, quedaría «4».
+    limite = texto.index("45") + 1
+    recortado = recortar(texto, limite)
+    assert recortado == texto[: texto.index(" 45")]
+    assert recortar(texto, limite + 1).endswith(" 45")
+    assert recortar("corto", 198) == "corto"

@@ -21,6 +21,7 @@ _traza: contextvars.ContextVar[str | None] = contextvars.ContextVar("traza_id", 
 
 EVENTOS = frozenset({
     "consulta_recibida",
+    "consulta_rechazada",
     "fragmentos_recuperados",
     "modelo_respondio",
     "respuesta_bloqueada",

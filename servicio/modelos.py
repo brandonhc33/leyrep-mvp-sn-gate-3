@@ -20,6 +20,15 @@ class ModeloNoDisponible(Exception):
     """No hay un modelo que pueda atender con la configuración actual."""
 
 
+def recortar(texto: str, largo: int = LARGO_EXTRACTO) -> str:
+    """El comienzo del texto, cortado en un espacio: partir «45» en «4» sería una cifra
+    que el fragmento no dice, y la regla de fundamentación la bloquearía."""
+    if len(texto) <= largo:
+        return texto
+    corte = texto[: largo + 1].rsplit(" ", 1)[0]
+    return corte or texto[:largo]
+
+
 class ModeloSimulado:
     nombre = "simulado"
 
@@ -31,7 +40,7 @@ class ModeloSimulado:
             raise ValueError("El prompt no trae el contexto esperado.")
         partes = []
         for fragmento in json.loads(encontrado[1]):
-            extracto = " ".join(fragmento["texto"].split())[:LARGO_EXTRACTO]
+            extracto = recortar(" ".join(fragmento["texto"].split()))
             partes.append(
                 f"{fragmento['norma']}, artículo {fragmento['articulo']}: "
                 f"«{extracto}…» [{fragmento['cita']}]"

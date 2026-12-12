@@ -28,6 +28,14 @@ momento dado, marcado con una etiqueta de git.
 | [diagnosticos.md](diagnosticos.md) | Dos fallos de integración: el síntoma, dónde se rompió, la causa y qué lo evita. |
 | [matriz_pruebas.md](matriz_pruebas.md) | Última ejecución de la matriz de pruebas: cada escenario válido, inválido o de borde, qué requisito cubre, su resultado y el hallazgo que dejó. Lo escribe `python -m verificacion.ejecutar_matriz --escribir`. |
 
+## Riesgos y defensas
+
+| Documento | Contenido |
+| --- | --- |
+| [mitigaciones.md](mitigaciones.md) | Qué se ataca y con qué defensa, el resultado de la batería de ataques, alucinaciones y fugas, el estado de partida sin defensas, los criterios CA-07, CA-08 y CA-10 en memoria y en los contenedores, y los casos provocados. |
+| [registro_alucinaciones.md](registro_alucinaciones.md) | Cada sonda de alucinación, la regla que la ve y la decisión sobre las que escapan. Lo escribe `python -m verificacion.registrar_alucinaciones --escribir`. |
+| [matriz_riesgos.md](matriz_riesgos.md) | Los riesgos con su origen, mitigación, evidencia ejecutable, estado y riesgo residual, ordenados por lo que queda. Lo escribe `python -m verificacion.riesgos --escribir`. |
+
 ## Ejecución completa
 
 | Documento | Contenido |
@@ -39,15 +47,17 @@ momento dado, marcado con una etiqueta de git.
 ## Entregas del programa
 
 Cada fila se completa cuando el hito correspondiente termina. La columna
-«Comprobación» es el comando que debe terminar bien antes de entregar.
+«Comprobación» es el comando que debe terminar bien antes de entregar. Lo que
+pide cada formulario de entrega Core, con la salida de sus verificadores sobre
+la etiqueta de su bloque, está en [entregas.md](entregas.md).
 
 | Bloque | Entrega | Archivos | Comprobación | Etiqueta | Estado |
 | --- | --- | --- | --- | --- | --- |
 | 33 y 34 | Ficha de diseño funcional | `docs/ficha_diseno_funcional.md`, `docs/diagrama_arquitectura.png`, `docs/revision_alcance.md` | `python -m verificacion.verificar_ficha_completa` | `bloque-34` | Hecho, con autorrevisión del alcance |
-| 35 y 36 | Endpoints con casos válidos e inválidos | `servicio/`, `datos/`, `ingesta/`, `verificacion/casos.py`, `tests/`, `verificacion/cliente_externo.py`, `verificacion/registrar_pruebas.py`, `verificacion/verificar_servicio.py`, `docs/registro_pruebas.md`, `requirements.txt`, `requirements-dev.txt` | `python -m pytest -q`, `python -m verificacion.verificar_servicio` y, con el servicio en marcha, `python -m verificacion.registrar_pruebas` | `bloque-36` | Hecho con las tres normas, sin commit ni etiqueta |
+| 35 y 36 | Endpoints con casos válidos e inválidos | `servicio/`, `datos/`, `ingesta/`, `verificacion/casos.py`, `tests/`, `verificacion/cliente_externo.py`, `verificacion/registrar_pruebas.py`, `verificacion/verificar_servicio.py`, `docs/registro_pruebas.md`, `requirements.txt`, `requirements-dev.txt` | `python -m pytest -q`, `python -m verificacion.verificar_servicio` y, con el servicio en marcha, `python -m verificacion.registrar_pruebas` | `bloque-36` | Hecho con las tres normas |
 | 37 y 38 | Imagen y composición de servicios | `Dockerfile`, `.dockerignore`, `compose.yaml`, `.env.example`, `interfaz/`, `README.md`, `verificacion/verificar_dockerfile.py`, `verificacion/verificar_imagen.py`, `verificacion/buscar_secretos.py`, `verificacion/verificar_stack.py`, `verificacion/verificar_entrega.py`, `docs/verificacion_cruzada.md` | `python -m verificacion.verificar_stack` y `python -m verificacion.verificar_entrega` | `bloque-38` | Falta la verificación cruzada de otra persona |
 | 39 a 41 | Ejecución completa registrada | `servicio/contratos.py`, `tests/parciales/`, `verificacion/diagnostico.py`, `verificacion/verificar_defectos.py`, `verificacion/verificar_parciales.py`, `verificacion/escenarios.py`, `verificacion/ejecutar_escenarios.py`, `verificacion/verificar_ejecucion.py`, `verificacion/registrar_ejecucion.py`, `verificacion/verificar_registro.py`, `docs/pruebas_parciales.md`, `docs/diagnosticos.md`, `docs/bitacora_ajustes.md`, `docs/registro_ejecucion.md`, `docs/respaldos.md` | `python -m verificacion.verificar_parciales` y, con la solución en marcha, `python -m verificacion.verificar_ejecucion` y `python -m verificacion.verificar_registro` | `bloque-41` | Parciales 5 de 5. Ejecución 4 de 5: se cumplen 26 de 28 escenarios. Registro 6 de 6 |
-| 42 y 43 | Matrices de pruebas y de riesgos | `verificacion/matriz_pruebas.py`, `verificacion/ejecutar_matriz.py`, `verificacion/verificar_matriz.py`, `verificacion/mirar.py`, `tests/parciales/test_matriz.py`, `docs/matriz_pruebas.md`; la matriz de riesgos, por crear | `python -m verificacion.verificar_matriz` | `bloque-43` | Matriz de pruebas 6 de 6: se cumplen 14 de 14 escenarios; MP-13 encontró un defecto, corregido con su prueba. Falta la matriz de riesgos |
+| 42 y 43 | Matrices de pruebas y de riesgos | `verificacion/matriz_pruebas.py`, `verificacion/ejecutar_matriz.py`, `verificacion/verificar_matriz.py`, `verificacion/mirar.py`, `tests/parciales/test_matriz.py`, `docs/matriz_pruebas.md`; `servicio/seguridad.py`, `servicio/fundamentacion.py`, `verificacion/dobles.py`, `verificacion/ataques.py`, `verificacion/alucinaciones.py`, `verificacion/consultas_prueba.py`, `verificacion/registrar_alucinaciones.py`, `verificacion/verificar_mitigaciones.py`, `verificacion/medir_consultas.py`, `verificacion/riesgos.py`, `verificacion/verificar_riesgos.py`, `tests/parciales/test_seguridad.py`, `tests/parciales/test_fundamentacion.py`, `tests/test_filtro_api.py`, `docs/mitigaciones.md`, `docs/registro_alucinaciones.md`, `docs/matriz_riesgos.md` | `python -m verificacion.verificar_matriz`, `python -m verificacion.verificar_mitigaciones` y `python -m verificacion.verificar_riesgos` | `bloque-43` | Matriz de pruebas 6 de 6: 14 de 17 escenarios y 3 limitaciones declaradas; MP-13 encontró un defecto, corregido con su prueba. Mitigaciones 23 de 23, con 4 limitaciones declaradas; CA-07, CA-08 y CA-10 se cumplen en memoria y en los contenedores. Matriz de riesgos 6 de 6, con 11 riesgos |
 | 44 y 45 | README, decisiones y limitaciones | Por crear | Por definir | `bloque-45` | Pendiente |
 | S2 | Gate 3: demostración, rúbrica y verificador | Por crear | Por definir | `gate-3` | Pendiente |
 
@@ -58,5 +68,8 @@ El programa guarda los verificadores en la raíz del repositorio
 los mismos nombres, y se ejecutan como módulos
 (`python -m verificacion.verificar_ficha`). Lo mismo vale para la tabla de
 casos (`casos.py`), los escenarios, el cliente externo, los registros y la
-matriz de pruebas (`matriz_pruebas.py`, `ejecutar_matriz.py`, `mirar.py`). La raíz queda
+matriz de pruebas (`matriz_pruebas.py`, `ejecutar_matriz.py`, `mirar.py`) y lo
+del bloque 43 (`dobles.py`, `ataques.py`, `alucinaciones.py`,
+`registrar_alucinaciones.py`, `verificar_mitigaciones.py`, `riesgos.py`,
+`verificar_riesgos.py`). La raíz queda
 para lo que define el proyecto: el README, la composición y las imágenes.

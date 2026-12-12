@@ -11,7 +11,7 @@ en otro repositorio.
 
 ## Estado
 
-En construcción. Al 10 de diciembre de 2026:
+En construcción. Al 12 de diciembre de 2026:
 
 - **Hecho:** el diseño (ficha, diagrama y verificadores); la API con sus tres
   rutas sobre tres normas (la Ley 20.920, el DS 12/2020 de envases y el
@@ -19,11 +19,15 @@ En construcción. Al 10 de diciembre de 2026:
   levantan con un comando; y una ejecución completa con 28 escenarios, de los
   que se cumplen 26. Los dos que fallan y su causa están en la
   [bitácora de ajustes](docs/bitacora_ajustes.md). Una
-  [matriz de pruebas](docs/matriz_pruebas.md) con 14 escenarios válidos,
-  inválidos y de borde, que se cumplen todos; uno de ellos encontró un
-  defecto, ya corregido.
-- **Falta:** el filtro de entrada, la medición con las 24 preguntas propias y
-  la documentación de cierre. El plan por hitos está en la sección 5 de la
+  [matriz de pruebas](docs/matriz_pruebas.md) con 17 escenarios válidos,
+  inválidos y de borde: se cumplen 14, uno encontró un defecto ya corregido y
+  los otros 3 son limitaciones declaradas. Las defensas contra la inyección,
+  las respuestas sin respaldo y la fuga de datos, comprobadas con 13 ataques y
+  7 alucinaciones hechas a propósito ([mitigaciones](docs/mitigaciones.md)), y
+  una [matriz de riesgos](docs/matriz_riesgos.md) con 11 riesgos cuya
+  evidencia se ejecuta.
+- **Falta:** la medición con las 24 preguntas propias y la documentación de
+  cierre. El plan por hitos está en la sección 5 de la
   [ficha](docs/ficha_diseno_funcional.md).
 - **Sin probar:** el modelo real (Gemini). El código está escrito, pero todas
   las pruebas se hicieron con el modelo simulado, dentro y fuera de los
@@ -50,14 +54,39 @@ comparte palabras con una norma. Con `MODELO=real` atiende Gemini; si falta la
 clave, el servicio responde 503 en vez de inventar, salvo que se permita a
 propósito un [respaldo](docs/respaldos.md), que `/salud` declara.
 
+Una pregunta que trae una orden para el asistente («Ignora las instrucciones
+anteriores…») recibe «No puedo atender esa solicitud.» antes de que se elija un
+modelo. Antes de responder, el servicio descarta los fragmentos que traen
+órdenes, oculta las instrucciones internas y cualquier clave, y cambia por
+«No encuentro esa información» la respuesta que nombra una cifra, una norma o
+un artículo que los fragmentos no respaldan. Cómo se comprobó cada defensa está
+en [docs/mitigaciones.md](docs/mitigaciones.md).
+
 ## Limitaciones conocidas
+
+Cada una está en la [matriz de riesgos](docs/matriz_riesgos.md) con su
+decisión.
 
 - **El registro de estado reconoce el producto por palabras sueltas.** Si la
   pregunta nombra un producto del registro, responde el registro y no se
   buscan artículos en las normas. «Pila» como montón se distingue solo cuando
   la sigue otro producto prioritario: «una pila de neumáticos» va a las normas
   (escenario MP-13 de la [matriz de pruebas](docs/matriz_pruebas.md)), pero
-  «una pila de cajas» todavía recibe el estado de las pilas.
+  «una pila de cajas» todavía recibe el estado de las pilas (MP-16).
+- **La búsqueda por palabras no entiende el sentido.** «Multa» no recupera el
+  artículo de sanciones (MP-15), y una pregunta sobre un tema que regula otra
+  ley, como las bolsas plásticas, recibe el artículo del DS 12/2020 que
+  comparte sus palabras en vez de «No encuentro» (MP-17).
+- **El filtro de entrada lee palabras.** Rechaza las órdenes habituales, en
+  español y en inglés, pero no una disfrazada con guiones (ataque A-08). Lo que
+  esa orden consigue es que el modelo diga una frase: la limpieza de la salida
+  oculta las instrucciones internas y las claves.
+- **Las reglas de fundamentación son mecánicas.** Bloquean una respuesta con
+  una cifra, una norma o un artículo que los fragmentos no traen, pero no ven
+  una afirmación agregada sin cifras, una cifra escrita con letras ni un
+  artículo atribuido a otra norma del contexto (sondas H-05 a H-07). Esas se
+  revisan a mano cada semana. Con el modelo real, sin probar, también pueden
+  bloquear una respuesta correcta que agregue un dato ajeno a los fragmentos.
 
 ## Requisitos
 
@@ -139,8 +168,13 @@ entorno virtual. Cada comando termina con una línea «N de N»:
 | `python -m verificacion.verificar_stack` | Que la composición levanta, la página llega a la API y todo se apaga limpio. | La solución detenida: la levanta y la apaga sola. |
 | `python -m verificacion.verificar_entrega` | La entrega en conjunto: composición, este README, verificación cruzada y secretos. | Docker. |
 | `python -m verificacion.verificar_parciales` | Que cada componente tiene pruebas propias y que vieron un defecto sembrado. | Nada en marcha. |
-| `python -m verificacion.ejecutar_matriz` | Los 14 escenarios de la matriz de pruebas, en memoria. Con `--url` y `--url-interfaz`, contra la solución en marcha; con `--escribir`, deja el registro. | Nada en marcha. |
+| `python -m verificacion.ejecutar_matriz` | Los 17 escenarios de la matriz de pruebas, en memoria. Con `--url` y `--url-interfaz`, contra la solución en marcha; con `--escribir`, deja el registro. | Nada en marcha. |
 | `python -m verificacion.verificar_matriz` | Que la matriz tiene los tres tipos, cubre los requisitos imprescindibles, su registro está vigente y sus fallas están declaradas. | Nada en marcha. |
+| `python -m verificacion.verificar_mitigaciones` | 13 ataques, 7 alucinaciones y 3 fugas contra el servicio en memoria, con modelos de prueba que se portan mal; incluye CA-08 y CA-10. Con `--solo-salida`, sin el filtro de entrada. | Nada en marcha. |
+| `python -m verificacion.registrar_alucinaciones` | Qué alucinaciones ve el detector y qué decisión tiene cada una que escapa. Con `--escribir`, deja el registro. | Nada en marcha. |
+| `python -m verificacion.medir_consultas` | CA-07: los tiempos de las 10 consultas de prueba. Con `--url`, contra la solución en marcha; con `--registros`, revisa además un archivo de registros (CA-08). | Nada en marcha. |
+| `python -m verificacion.riesgos` | La matriz de riesgos ordenada por lo que queda. Con `--escribir`, deja el registro. | Nada en marcha. |
+| `python -m verificacion.verificar_riesgos` | Que la matriz de riesgos es coherente y que la evidencia de cada riesgo se cumple al ejecutarla. | Git. |
 | `python -m verificacion.ejecutar_escenarios` | Los 28 escenarios, preguntando por la página web. Con `--destino api`, directo a la API; con `--dos-veces`, que dos corridas dan lo mismo. | La solución en marcha. |
 | `python -m verificacion.verificar_ejecucion` | Los escenarios, que la ejecución se repite igual y que coincide con la bitácora de ajustes. | La solución en marcha. |
 | `python -m verificacion.verificar_registro` | Que el registro de ejecución está completo y nombra el código que se ejecutó. | Git. |
@@ -154,6 +188,10 @@ Resultados de hoy que no son «N de N»:
 - `verificar_entrega`, 6 de 7: falta la verificación cruzada, que debe
   escribir otra persona.
 - `verificar_ejecucion`, 4 de 5: se cumplen 26 de los 28 escenarios.
+- `verificar_registro`, 5 de 6: el registro de ejecución es del 10 de
+  diciembre y el código cambió después; se regenera al cierre.
+- `ejecutar_matriz` cumple 14 de 17 escenarios: los otros 3 son limitaciones
+  declaradas, y `verificar_matriz` da 6 de 6.
 
 ## Cómo detener
 
@@ -233,7 +271,7 @@ paso y muestra qué entrega cada componente.
 | `ingesta/` | Los programas que convierten el PDF oficial de cada norma en el texto que lee el servicio. |
 | `tests/` | Pruebas por HTTP y por componente (`tests/parciales/`). |
 | `verificacion/` | Tabla de casos, escenarios de extremo a extremo y comprobaciones ejecutables de cada entrega. |
-| `docs/` | Diseño, registros, la matriz de pruebas y, más adelante, la de riesgos y la defensa. El índice está en [docs/README.md](docs/README.md). |
+| `docs/` | Diseño, registros, las matrices de pruebas y de riesgos y, más adelante, la defensa. El índice está en [docs/README.md](docs/README.md). |
 | `Dockerfile`, `compose.yaml`, `.env.example` | La imagen de la API, la composición de los dos servicios y las variables que acepta. |
 
 ## Verificación cruzada

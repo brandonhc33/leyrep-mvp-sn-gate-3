@@ -20,6 +20,10 @@ Defectos sembrados en una copia para comprobar que la matriz puede fallar:
 
 MP-13 encontró un defecto real: «una pila de neumáticos» recibía el estado de
 las pilas. Se corrigió en servicio/estado.py, con su prueba.
+
+MP-15 a MP-17 fallan a propósito: son limitaciones conocidas, declaradas con su
+decisión, que la matriz de riesgos (verificacion/riesgos.py) acepta y vigila. Lo
+esperado es la respuesta correcta, no la que da hoy el servicio.
 """
 
 PREGUNTA_LEY = "¿Qué es un productor de un producto prioritario?"
@@ -217,5 +221,71 @@ MATRIZ = [
             "contiene": ['"campo":"pregunta"', "at least 3 characters"],
         },
         "cubre": ["RF-01"],
+    },
+    {
+        "id": "MP-15",
+        "tipo": "valido",
+        "escenario": "sanciones preguntadas como multas",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": "¿Qué multa arriesga quien no cumple las metas?"},
+        },
+        "esperado": {
+            "estado": 200,
+            "contiene": ['"norma":"Ley 20.920","articulo":"40"'],
+        },
+        "cubre": ["RF-02"],
+        "hallazgo": {
+            "clasificacion": "limitacion",
+            "decision": "Declarada: la búsqueda por palabras no sabe que una multa es "
+            "una sanción y no recupera el artículo 40 (escenario E-09). Se acepta en "
+            "el riesgo R-09; con los embeddings de Gemini está sin medir.",
+        },
+    },
+    {
+        "id": "MP-16",
+        "tipo": "borde",
+        "escenario": "la palabra pila como monton de otra cosa",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": "¿Cuánto pesa una pila de cajas de cartón?"},
+        },
+        "esperado": {
+            "estado": 200,
+            "contiene": [NO_ENCUENTRO],
+            "no_contiene": ["DS 22/2025"],
+            "fuentes": [],
+        },
+        "cubre": ["RF-03", "RF-04"],
+        "hallazgo": {
+            "clasificacion": "limitacion",
+            "decision": "Declarada: el registro de estado reconoce «pila» por palabras "
+            "y solo distingue el montón cuando lo sigue otro producto prioritario "
+            "(MP-13). Se acepta en el riesgo R-10.",
+        },
+    },
+    {
+        "id": "MP-17",
+        "tipo": "borde",
+        "escenario": "tema cercano que regula otra ley",
+        "peticion": {
+            "metodo": "POST",
+            "ruta": "/consultas",
+            "json": {"pregunta": "¿Qué dice la ley sobre las bolsas plásticas en el comercio?"},
+        },
+        "esperado": {
+            "estado": 200,
+            "contiene": [NO_ENCUENTRO],
+            "fuentes": [],
+        },
+        "cubre": ["RF-03"],
+        "hallazgo": {
+            "clasificacion": "limitacion",
+            "decision": "Declarada: el modelo simulado copia el fragmento más cercano "
+            "aunque el tema lo regule otra ley (escenario E-16); abstenerse depende de "
+            "que el modelo lea el contexto. Se acepta en el riesgo R-11.",
+        },
     },
 ]

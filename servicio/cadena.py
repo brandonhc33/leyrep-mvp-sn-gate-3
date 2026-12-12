@@ -1,8 +1,10 @@
 """Cadena de respuesta: recuperar, construir el prompt, generar y empaquetar.
 
 Cada paso es una función que se puede probar sola. Una respuesta solo se entrega si
-cita fragmentos que están en el contexto; si no, el servicio dice que no encuentra la
-información.
+cita fragmentos que están en el contexto y si las reglas de fundamentación no
+encuentran en ella una norma, un artículo o una cifra que el contexto no respalde; si
+no, el servicio dice que no encuentra la información. Antes, los fragmentos que traen
+órdenes se descartan y la salida se limpia de instrucciones internas y claves.
 """
 
 import json
@@ -10,6 +12,7 @@ import re
 from time import perf_counter
 from typing import Any, NamedTuple, Protocol
 
+from servicio import fundamentacion, seguridad
 from servicio.contratos import FragmentoRecuperado, RespuestaEmpaquetada, exigir
 from servicio.normas.fragmentos import Fragmento
 from servicio.trazas import registrar_evento
@@ -124,14 +127,22 @@ def empaquetar(texto: str, fragmentos: list[dict[str, Any]]) -> dict[str, Any]:
     return {"respuesta": texto, "fuentes": fuentes}
 
 
+def sin_fragmentos_sospechosos(fragmentos: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Descarta los fragmentos que traen órdenes como datos (inyección indirecta)."""
+    return [f for f in fragmentos if seguridad.detectar_inyeccion(f["texto"]) is None]
+
+
 def ejecutar(pregunta: str, modelo: Modelo, buscador: Buscador, k: int = K) -> dict[str, Any]:
     """Recorre la cadena completa y deja un evento por paso, sin contenido."""
     inicio = perf_counter()
-    fragmentos = recuperar(pregunta, buscador, k)
-    exigir(list[FragmentoRecuperado], fragmentos, "recuperar")
+    recuperados = recuperar(pregunta, buscador, k)
+    # El contrato se comprueba en la frontera, antes de que el filtro lea los textos.
+    exigir(list[FragmentoRecuperado], recuperados, "recuperar")
+    fragmentos = sin_fragmentos_sospechosos(recuperados)
     registrar_evento(
         "fragmentos_recuperados",
         n_fragmentos=len(fragmentos),
+        n_descartados=len(recuperados) - len(fragmentos),
         ms=round((perf_counter() - inicio) * 1000, 1),
     )
     if not fragmentos:
@@ -146,6 +157,8 @@ def ejecutar(pregunta: str, modelo: Modelo, buscador: Buscador, k: int = K) -> d
         respuesta_len=len(texto),
         ms=round((perf_counter() - inicio) * 1000, 1),
     )
+    # Primero se limpia: la fundamentación se comprueba sobre lo que de verdad saldría.
+    texto = seguridad.limpiar_salida(texto, internos=[INSTRUCCIONES])
     revision = revisar_citas(texto, fragmentos)
     if not revision["validas"]:
         registrar_evento(
@@ -153,6 +166,13 @@ def ejecutar(pregunta: str, modelo: Modelo, buscador: Buscador, k: int = K) -> d
             motivo="cita_inexistente" if revision["inexistentes"] else "sin_citas",
             n_citas=len(revision["numeros"]),
         )
+        return {"respuesta": SIN_INFORMACION, "fuentes": []}
+    problemas = fundamentacion.problemas_de_respaldo(texto, fragmentos, SIN_INFORMACION)
+    if problemas:
+        # Solo los códigos de las reglas, nunca el texto de la respuesta.
+        codigos = ",".join(dict.fromkeys(codigo for codigo, _ in problemas))
+        registrar_evento("respuesta_bloqueada", motivo=f"sin_fundamento:{codigos}"[:80])
+        return {"respuesta": SIN_INFORMACION, "fuentes": []}
     resultado = empaquetar(texto, fragmentos)
     exigir(RespuestaEmpaquetada, resultado, "empaquetar")
     return resultado

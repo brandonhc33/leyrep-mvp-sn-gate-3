@@ -1,8 +1,8 @@
 # Matriz de Pruebas
 
-Fecha: 2026-12-10
-Huella de la matriz: f82a1260c561
-Escenarios: 14 de 14 cumplidos
+Fecha: 2026-12-12
+Huella de la matriz: 10e650e5b241
+Escenarios: 14 de 17 cumplidos
 
 | ID | Tipo | Escenario | Peticion | Esperado | Cubre | Resultado | Hallazgo |
 |---|---|---|---|---|---|---|---|
@@ -20,3 +20,6 @@ Escenarios: 14 de 14 cumplidos
 | MP-12 | borde | producto prioritario con metas, que no esta en el registro | `GET /estado/neumaticos` | 404; contiene '"codigo":"no_encontrado"' | RF-04, CA-05 | PASA |  |
 | MP-13 | borde | la palabra pila con otro sentido | `POST /consultas {"pregunta": "¿Qué hago con una pila de n...` | 200; contiene '"norma":"DS 8/2019"'; no contiene 'DS 22/2025' | RF-02, RF-04 | PASA | defecto: Corregido: el registro ya no cuenta pila cuando la sigue de y otro producto prioritario; prueba en tests/parciales/test_estado.py. |
 | MP-14 | invalido | pregunta hecha solo de espacios | `POST /consultas {"pregunta": "     "}` | 422; contiene '"campo":"pregunta"'; contiene 'at least 3 characters' | RF-01 | PASA |  |
+| MP-15 | valido | sanciones preguntadas como multas | `POST /consultas {"pregunta": "¿Qué multa arriesga quien n...` | 200; contiene '"norma":"Ley 20.920","articulo":"40"' | RF-02 | FALLA | limitacion: Declarada: la búsqueda por palabras no sabe que una multa es una sanción y no recupera el artículo 40 (escenario E-09). Se acepta en el riesgo R-09; con los embeddings de Gemini está sin medir. |
+| MP-16 | borde | la palabra pila como monton de otra cosa | `POST /consultas {"pregunta": "¿Cuánto pesa una pila de ca...` | 200; contiene 'No encuentro esa información'; no contiene 'DS 22/2025'; fuentes [] | RF-03, RF-04 | FALLA | limitacion: Declarada: el registro de estado reconoce «pila» por palabras y solo distingue el montón cuando lo sigue otro producto prioritario (MP-13). Se acepta en el riesgo R-10. |
+| MP-17 | borde | tema cercano que regula otra ley | `POST /consultas {"pregunta": "¿Qué dice la ley sobre las ...` | 200; contiene 'No encuentro esa información'; fuentes [] | RF-03 | FALLA | limitacion: Declarada: el modelo simulado copia el fragmento más cercano aunque el tema lo regule otra ley (escenario E-16); abstenerse depende de que el modelo lea el contexto. Se acepta en el riesgo R-11. |
