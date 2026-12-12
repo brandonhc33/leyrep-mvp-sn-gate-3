@@ -25,6 +25,19 @@ def test_no_confunde_palabras_parecidas():
     assert estado.detectar("¿Qué es un envase domiciliario?") is None
 
 
+def test_pila_como_monton_de_otro_producto_no_es_el_producto():
+    # Defecto que encontró el escenario MP-13 de la matriz de pruebas.
+    assert estado.detectar("¿Qué hago con una pila de neumáticos fuera de uso?") is None
+    assert estado.detectar("Tengo pilas de envases vacíos, ¿quién los retira?") is None
+    assert estado.detectar("¿Quién retira una pila de baterías usadas?") == "baterias"
+
+
+def test_las_pilas_siguen_siendo_pilas():
+    assert estado.detectar("¿Dónde boto una pila de botón?") == "pilas"
+    assert estado.detectar("¿Qué metas tienen las pilas de litio?") == "pilas"
+    assert estado.detectar("Tengo una pila de neumáticos y otra pila usada") == "pilas"
+
+
 def test_pilas_y_aparatos_citan_el_decreto_y_la_fecha_de_sus_metas():
     for id_producto in ("pilas", "aparatos-electricos-y-electronicos"):
         resultado = estado.responder(id_producto)

@@ -106,4 +106,8 @@ ley, sin aviso de que hay un decreto propio. Sobre la entrada:
   oficial. Falta que una persona la contraste con el decreto.
 - Cuando una pregunta nombra un producto del registro, responde el registro y
   no se buscan artículos de la ley. Si nombra dos, responde el primero que
-  aparece en el archivo.
+  aparece en el archivo. «Pila» y «pilas» no cuentan cuando las sigue «de» y
+  otro producto prioritario, porque ahí significan montón: «una pila de
+  neumáticos» se responde con las normas. Los productos con decreto indexado
+  (neumáticos, envases y embalajes) están en `CON_DECRETO_INDEXADO`, en
+  `servicio/estado.py`.

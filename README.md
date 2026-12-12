@@ -11,14 +11,17 @@ en otro repositorio.
 
 ## Estado
 
-En construcción. Al 5 de diciembre de 2026:
+En construcción. Al 10 de diciembre de 2026:
 
 - **Hecho:** el diseño (ficha, diagrama y verificadores); la API con sus tres
   rutas sobre tres normas (la Ley 20.920, el DS 12/2020 de envases y el
   DS 8/2019 de neumáticos); la página web; los dos contenedores, que se
   levantan con un comando; y una ejecución completa con 28 escenarios, de los
   que se cumplen 26. Los dos que fallan y su causa están en la
-  [bitácora de ajustes](docs/bitacora_ajustes.md).
+  [bitácora de ajustes](docs/bitacora_ajustes.md). Una
+  [matriz de pruebas](docs/matriz_pruebas.md) con 14 escenarios válidos,
+  inválidos y de borde, que se cumplen todos; uno de ellos encontró un
+  defecto, ya corregido.
 - **Falta:** el filtro de entrada, la medición con las 24 preguntas propias y
   la documentación de cierre. El plan por hitos está en la sección 5 de la
   [ficha](docs/ficha_diseno_funcional.md).
@@ -27,9 +30,6 @@ En construcción. Al 5 de diciembre de 2026:
   contenedores.
 - **Pendiente de otra persona:** la verificación cruzada del despliegue. La
   revisión del alcance se hizo como autorrevisión.
-- **Sin commit:** el repositorio todavía no tiene commits, así que el
-  [registro de ejecución](docs/registro_ejecucion.md) no puede nombrar el
-  código que se ejecutó.
 
 ## Qué hace hoy
 
@@ -49,6 +49,15 @@ sabe que una multa es una sanción, y puede responder una pregunta ajena si
 comparte palabras con una norma. Con `MODELO=real` atiende Gemini; si falta la
 clave, el servicio responde 503 en vez de inventar, salvo que se permita a
 propósito un [respaldo](docs/respaldos.md), que `/salud` declara.
+
+## Limitaciones conocidas
+
+- **El registro de estado reconoce el producto por palabras sueltas.** Si la
+  pregunta nombra un producto del registro, responde el registro y no se
+  buscan artículos en las normas. «Pila» como montón se distingue solo cuando
+  la sigue otro producto prioritario: «una pila de neumáticos» va a las normas
+  (escenario MP-13 de la [matriz de pruebas](docs/matriz_pruebas.md)), pero
+  «una pila de cajas» todavía recibe el estado de las pilas.
 
 ## Requisitos
 
@@ -130,6 +139,8 @@ entorno virtual. Cada comando termina con una línea «N de N»:
 | `python -m verificacion.verificar_stack` | Que la composición levanta, la página llega a la API y todo se apaga limpio. | La solución detenida: la levanta y la apaga sola. |
 | `python -m verificacion.verificar_entrega` | La entrega en conjunto: composición, este README, verificación cruzada y secretos. | Docker. |
 | `python -m verificacion.verificar_parciales` | Que cada componente tiene pruebas propias y que vieron un defecto sembrado. | Nada en marcha. |
+| `python -m verificacion.ejecutar_matriz` | Los 14 escenarios de la matriz de pruebas, en memoria. Con `--url` y `--url-interfaz`, contra la solución en marcha; con `--escribir`, deja el registro. | Nada en marcha. |
+| `python -m verificacion.verificar_matriz` | Que la matriz tiene los tres tipos, cubre los requisitos imprescindibles, su registro está vigente y sus fallas están declaradas. | Nada en marcha. |
 | `python -m verificacion.ejecutar_escenarios` | Los 28 escenarios, preguntando por la página web. Con `--destino api`, directo a la API; con `--dos-veces`, que dos corridas dan lo mismo. | La solución en marcha. |
 | `python -m verificacion.verificar_ejecucion` | Los escenarios, que la ejecución se repite igual y que coincide con la bitácora de ajustes. | La solución en marcha. |
 | `python -m verificacion.verificar_registro` | Que el registro de ejecución está completo y nombra el código que se ejecutó. | Git. |
@@ -143,7 +154,6 @@ Resultados de hoy que no son «N de N»:
 - `verificar_entrega`, 6 de 7: falta la verificación cruzada, que debe
   escribir otra persona.
 - `verificar_ejecucion`, 4 de 5: se cumplen 26 de los 28 escenarios.
-- `verificar_registro`, 5 de 6: el repositorio no tiene commits.
 
 ## Cómo detener
 
@@ -223,7 +233,7 @@ paso y muestra qué entrega cada componente.
 | `ingesta/` | Los programas que convierten el PDF oficial de cada norma en el texto que lee el servicio. |
 | `tests/` | Pruebas por HTTP y por componente (`tests/parciales/`). |
 | `verificacion/` | Tabla de casos, escenarios de extremo a extremo y comprobaciones ejecutables de cada entrega. |
-| `docs/` | Diseño, registros y, más adelante, matrices y defensa. El índice está en [docs/README.md](docs/README.md). |
+| `docs/` | Diseño, registros, la matriz de pruebas y, más adelante, la de riesgos y la defensa. El índice está en [docs/README.md](docs/README.md). |
 | `Dockerfile`, `compose.yaml`, `.env.example` | La imagen de la API, la composición de los dos servicios y las variables que acepta. |
 
 ## Verificación cruzada
