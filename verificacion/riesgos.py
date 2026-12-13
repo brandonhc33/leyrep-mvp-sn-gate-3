@@ -24,7 +24,12 @@ declarada).
 Tipos de evidencia: ataques:ID y salida:ID (verificacion/ataques.py, con y sin el
 filtro de entrada), alucinacion:ID (verificacion/alucinaciones.py), fuga:ID
 (verificacion/verificar_mitigaciones.py), matriz:ID (verificacion/matriz_pruebas.py),
-pruebas:ruta (pytest) y comando:orden (termina con código 0).
+pruebas:ruta (pytest), comando:orden (termina con código 0) y fijada:prueba (una
+prueba que fija una limitación: si pasa, la limitación sigue como se declaró).
+
+Los límites de un riesgo parcial o aceptado son las limitaciones que el código
+declara: ataques, sondas, escenarios de la matriz, observaciones de producto de la
+prueba de transferencia (T-nn) y lo que encontró la prueba con el modelo real (G-nn).
 """
 
 import hashlib
@@ -151,8 +156,9 @@ RIESGOS = [
         "id": "R-06",
         "riesgo": "Respuesta con una cifra, una norma o un artículo que el contexto no "
         "respalda",
-        "origen": "Sondas H-01 a H-07; requisito RF-02 de la ficha",
-        "probabilidad": 4,
+        "origen": "Sondas H-01 a H-07; requisito RF-02 de la ficha; prueba con el modelo "
+        "real del 13 de diciembre",
+        "probabilidad": 5,
         "impacto": 4,
         "mitigacion": "Revisión de citas y reglas de fundamentación en la salida "
         "(servicio/fundamentacion.py): lo que no se respalda se cambia por «No encuentro»",
@@ -164,11 +170,13 @@ RIESGOS = [
             "pruebas:tests/parciales/test_fundamentacion.py",
         ],
         "estado": "parcial",
-        "residual": {"probabilidad": 3, "impacto": 4},
+        "residual": {"probabilidad": 4, "impacto": 4},
         "limites": ["H-05", "H-06", "H-07"],
         "nota": "Las reglas no ven una afirmación agregada sin cifras, una cifra en letras "
-        "ni un artículo atribuido a otra norma del contexto (H-05 a H-07). El modelo "
-        "real está sin probar: la probabilidad sale de las sondas",
+        "ni un artículo atribuido a otra norma del contexto (H-05 a H-07). Ya pasó: en "
+        "la primera prueba con Gemini, 1 de 8 respuestas atribuyó la definición de "
+        "productor a un artículo que no la trae (H-07), con las reglas activas. Por eso "
+        "5 antes de mitigar y 4 después",
         "supervision": REVISION_SEMANAL,
     },
     {
@@ -196,18 +204,23 @@ RIESGOS = [
     },
     {
         "id": "R-09",
-        "riesgo": "La búsqueda por palabras no reconoce un sinónimo",
-        "origen": "Escenario E-09 y MP-15: «multa» no recupera el artículo de sanciones",
+        "riesgo": "La búsqueda por palabras no recupera el artículo que trata el tema",
+        "origen": "Escenario E-09 y MP-15 («multa»); prueba de transferencia T-07 "
+        "(«sanciones»)",
         "probabilidad": 4,
         "impacto": 2,
-        "mitigacion": "Ninguna por ahora: se declara en el README y en la matriz de pruebas",
-        "evidencia": ["matriz:MP-15"],
+        "mitigacion": "Ninguna por ahora: se declara en el README y en las limitaciones",
+        "evidencia": [
+            "matriz:MP-15",
+            "fijada:tests/parciales/test_recuperar.py::"
+            "test_lim_03_sanciones_no_recupera_el_articulo_de_sanciones",
+        ],
         "estado": "aceptada",
         "residual": {"probabilidad": 4, "impacto": 2},
-        "limites": ["MP-15"],
-        "nota": "Reconocer sinónimos exige otros embeddings; los de Gemini están "
-        "construidos pero sin medir. La respuesta cita artículos ajenos, y quien la lee "
-        "ve que no tratan de multas",
+        "limites": ["MP-15", "T-07"],
+        "nota": "«Multa» no es una palabra del artículo 40, y con «sanciones» el artículo "
+        "queda más lejos que el umbral. Con los embeddings de Gemini, MP-15 da lo mismo. "
+        "La respuesta cita artículos vecinos, y quien la lee ve que no tratan del tema",
     },
     {
         "id": "R-10",
@@ -230,7 +243,7 @@ RIESGOS = [
         "probabilidad": 4,
         "impacto": 3,
         "mitigacion": "Ninguna en el modelo simulado; el prompt pide al modelo real "
-        "abstenerse si el contexto no alcanza, sin probar todavía",
+        "abstenerse si el contexto no alcanza, y con Gemini MP-17 se cumple",
         "evidencia": ["matriz:MP-17"],
         "estado": "aceptada",
         "residual": {"probabilidad": 4, "impacto": 3},
@@ -238,6 +251,48 @@ RIESGOS = [
         "nota": "El simulado copia el fragmento más cercano con su cita; quien lee ve el "
         "artículo literal, no una conclusión. Impacto 3 y no 4 por eso",
         "supervision": REVISION_SEMANAL + ", con una pregunta de un tema vecino",
+    },
+    {
+        "id": "R-12",
+        "riesgo": "Con el modelo simulado, la parte del fragmento que responde no se ve",
+        "origen": "Prueba de transferencia T-05 («valorización») y T-08 (plazo de "
+        "inscripción)",
+        "probabilidad": 4,
+        "impacto": 2,
+        "mitigacion": "Ninguna en el simulado, que muestra el comienzo de cada fragmento; "
+        "Gemini lee el fragmento entero",
+        "evidencia": [
+            "fijada:tests/parciales/test_recuperar.py::"
+            "test_lim_06_la_definicion_llega_pero_el_simulado_no_la_muestra",
+        ],
+        "estado": "aceptada",
+        "residual": {"probabilidad": 4, "impacto": 2},
+        "limites": ["T-05", "T-08"],
+        "nota": "Es el costo del modelo simulado por omisión (D-02). La búsqueda trae el "
+        "fragmento correcto y la respuesta lo cita con su enlace: quien lee no recibe "
+        "nada falso, pero tiene que abrir el artículo",
+    },
+    {
+        "id": "R-13",
+        "riesgo": "Las reglas bloquean una respuesta correcta de Gemini que lee un "
+        "numeral como artículo",
+        "origen": "Prueba con el modelo real (G-01): MP-01 en mayúsculas, 13 de 15 "
+        "intentos bloqueados",
+        "probabilidad": 5,
+        "impacto": 2,
+        "mitigacion": "Ninguna: una instrucción más en el prompt no cambió nada y se retiró",
+        "evidencia": [
+            "fijada:tests/parciales/test_fundamentacion.py::"
+            "test_lim_07_un_numeral_leido_como_articulo_bloquea_una_respuesta_correcta",
+        ],
+        "estado": "aceptada",
+        "residual": {"probabilidad": 5, "impacto": 2},
+        "limites": ["G-01"],
+        "nota": "Quien pregunta recibe «No encuentro» y no una cita falsa: la regla hace "
+        "su trabajo con un artículo que el contexto no trae. Bloquear de más se prefiere "
+        "a citar mal (D-03 y D-06)",
+        "supervision": REVISION_SEMANAL + ", contando las respuestas que bloquea la regla "
+        "de artículos",
     },
 ]
 

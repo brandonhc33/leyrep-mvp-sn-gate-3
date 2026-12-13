@@ -185,9 +185,10 @@ salida de tres comandos.
 - Sobre el README de partida, el verificador dio 6 de 8. Faltaban las
   secciones Instalación, Pruebas y Decisiones. Además, el código leía
   `DIRECTORIO_INDICE` y `PROBAR_MODELO_REAL`, que no estaban en `.env.example`.
-- La prueba en frío se ensayó antes del commit, sobre una copia con estos
-  archivos guardados, y con `--puerto 8011`, porque otro programa ocupa el 8000
-  en el equipo del autor. El commit que nombra FRIO-1 es el de esa copia.
+- La prueba en frío se ejecutó después del commit, sobre `a74cf4d`, con
+  `--puerto 8011`, porque otro programa ocupa el 8000 en el equipo del autor.
+  El aviso dice que había archivos sin guardar: eran los del bloque 45, que el
+  clon no recibe.
 
 ```text
 $ python -m verificacion.verificar_readme
@@ -223,9 +224,10 @@ README.md tiene las 10 secciones del diario
 
 ```text
 $ python -m verificacion.probar_en_frio --puerto 8011
-PASA  FRIO-1 clon limpio -> 139 archivos llegan desde git (commit fa854bf)
+AVISO: 20 archivo(s) sin guardar en git; el clon no los recibe.
+PASA  FRIO-1 clon limpio -> 139 archivos llegan desde git (commit a74cf4d)
 PASA  FRIO-2 instalacion -> 2 comandos del README terminaron bien en 22 s
-PASA  FRIO-3 pruebas -> 230 passed, 3 skipped, 1 warning in 9.07s
+PASA  FRIO-3 pruebas -> 230 passed, 3 skipped, 1 warning in 8.42s
 PASA  FRIO-4 arranque -> /salud responde en 3 s (en el 8011 y no en el 8000
       del README, por --puerto): {'estado': 'ok', 'entorno': 'desarrollo',
       'modelo': 'sin clave', 'modelo_activo': 'simulado'}
@@ -250,8 +252,120 @@ Los fallos provocados, cada uno en una copia, con la línea que los nombra:
 
 ## Bloque 45
 
-Pendiente. Pide la ruta del repositorio y la salida de `verificar_decisiones`,
-`verificar_riesgos` y `verificar_readme`.
+Referencia de la API generada desde ejemplos ejecutados, prueba de
+transferencia y registro de decisiones y limitaciones. Son tres actividades con
+un commit cada una; la etiqueta marca la última.
+
+- Repositorio: https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/tree/bloque-45 (la etiqueta del commit de este bloque).
+- Las actividades piden la ruta del repositorio y la salida de los dos comandos
+  del generador, de los verificadores de la prueba de transferencia y de
+  `verificar_decisiones`, `verificar_riesgos` y `verificar_readme`. Las salidas
+  son del 13 de diciembre de 2026.
+- Archivos: [referencia de la API](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/api.md),
+  [prueba de transferencia](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/prueba_transferencia.md),
+  [decisiones](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/decisiones.md)
+  y [limitaciones](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/limitaciones.md).
+- La prueba de transferencia la hizo un agente de IA sin contexto, una
+  instancia nueva en cada pasada, y no un compañero: el proyecto es individual.
+  Así lo dice `LECTOR`. Sus tiempos son del agente y no se comparan con los de
+  una persona.
+- La primera pasada ya cumplió la meta: el README venía corregido por el
+  diario de fricción del bloque 44. Aun así dejó tres arreglos de
+  documentación, hechos en el generador y en el README, y una limitación. La
+  segunda pasada encontró dos limitaciones más. Las tres están en
+  `docs/limitaciones.md`, y cada una tiene una prueba que la fija.
+- La matriz de riesgos se revisó con la prueba con Gemini y la de
+  transferencia: R-06 sube a 5 antes de mitigar y a 4 después, R-09 suma el
+  caso de «sanciones», y se agregan R-12 y R-13.
+
+```text
+$ python -m verificacion.generar_api_md
+escrito docs/api.md: 13 ejemplos ejecutados
+
+$ python -m verificacion.generar_api_md --comprobar
+docs/api.md está al día con el servicio
+```
+
+```text
+$ python -m verificacion.registrar_transferencia
+pasada 1: 1,0 min (62 s), 0 preguntas, cumple la meta
+pasada 2: 1,0 min (61 s), 0 preguntas, cumple la meta
+8 observaciones: 5 resueltas, 3 declaradas
+
+$ python -m verificacion.verificar_transferencia
+PASA  TRA-1 estructura -> 8 observaciones completas
+PASA  TRA-2 meta cumplida -> la pasada 2 llego en 1,0 min y sin preguntas
+PASA  TRA-3 preguntas -> las preguntas de cada pasada coinciden
+PASA  TRA-4 arreglos aplicados -> 5 arreglos aparecen donde se dijo
+PASA  TRA-5 producto declarado -> lo que es del producto se declara como
+      limitacion
+PASA  TRA-6 registro vigente -> registro 2dd6394708bc
+
+6 de 6 comprobaciones cumplidas
+```
+
+```text
+$ python -m verificacion.verificar_decisiones
+PASA  DEC-1 decisiones -> 10 decisiones con sus cinco campos
+PASA  DEC-2 costos reales -> cada decision dice que descarto y que cuesta
+PASA  DEC-3 README cita -> el README cita 10 decisiones y enlaza los dos
+      documentos
+PASA  DEC-4 limitaciones -> 11 origenes declarados, todos en 7 limitaciones
+PASA  DEC-5 limitaciones utiles -> cada limitacion dice efecto, decision y
+      riesgo
+PASA  DEC-6 README las lista -> el README menciona las 7 limitaciones
+PASA  DEC-7 transferencia -> lo que hallo la prueba esta en limitaciones.md
+
+7 de 7 comprobaciones cumplidas
+```
+
+```text
+$ python -m verificacion.verificar_riesgos
+PASA  RIE-1 estructura -> 13 riesgos completos
+PASA  RIE-2 residual coherente -> ninguna mitigación sube ni deja igual el riesgo
+PASA  RIE-3 evidencia -> 38 evidencias ejecutadas, todas como se declaró
+PASA  RIE-4 limitaciones -> 11 limitaciones, cada una cubierta por un riesgo
+PASA  RIE-5 supervisión -> los riesgos altos que quedan tienen supervisión
+PASA  RIE-6 registro vigente -> registro de la matriz bd7a44a1a226
+
+6 de 6 comprobaciones cumplidas
+```
+
+```text
+$ python -m verificacion.verificar_readme
+PASA  README-1 secciones -> 10 secciones presentes
+PASA  README-2 variables -> 9 variables, todas documentadas
+PASA  README-3 comandos -> 39 comandos apuntan a archivos que existen
+PASA  README-4 rutas -> 66 rutas citadas, todas existen
+PASA  README-5 puertos -> puertos del README: 8000, 8080
+PASA  README-6 secretos -> ninguna clave ni valor de secreto
+PASA  README-7 version de Python -> el README y la imagen coinciden: Python
+      3.12
+PASA  README-8 pruebas -> el comando de pruebas del README termina bien
+
+8 de 8 comprobaciones cumplidas
+```
+
+Los fallos provocados, cada uno en una copia, con la línea que los nombra:
+
+| Cambio | Línea |
+| --- | --- |
+| Un mensaje del servicio cambia y no se regenera | `docs/api.md está desactualizado: ejecuta python -m verificacion.generar_api_md` |
+| Una ruta nueva, `GET /version`, sin ejemplo | `sin ejemplos: GET /version` |
+| Alguien edita `docs/api.md` a mano | `docs/api.md está desactualizado: ejecuta python -m verificacion.generar_api_md` |
+| El README vuelve a decir «Detenlo» | `FALLA TRA-4 arreglos aplicados -> T-02: README.md no dice 'no detengas un programa que no sabes qué hace'` |
+| Una observación de producto sin limitación | `FALLA TRA-5 producto declarado -> T-07: sin limitacion LIM-xx` |
+| Un dato de la prueba cambia sin regenerar el registro | `FALLA TRA-6 registro vigente -> huella 2dd6394708bc, el registro es 46806d66c414` |
+| Una decisión sin su costo | `FALLA DEC-1 decisiones -> D-03: faltan ['Costo']` y `FALLA DEC-2 costos reales -> D-03: Costo demasiado corto` |
+| Alternativas que dicen solo «Ninguna.» | `FALLA DEC-2 costos reales -> D-08: Alternativas descartadas demasiado corto` |
+| El README deja de citar una decisión | `FALLA DEC-3 README cita -> el README no cita D-06` |
+| Un hallazgo de limitación nuevo en MP-01 que nadie registró | `FALLA DEC-4 limitaciones -> matriz_pruebas:MP-01 se declara y no esta registrada` |
+| Una limitación que apunta a un riesgo que no existe | `FALLA DEC-5 limitaciones utiles -> LIM-01: el riesgo R-99 no existe` |
+| El README deja de listar una limitación | `FALLA DEC-6 README las lista -> el README no menciona LIM-01` |
+| La prueba que fija LIM-03 deja de pasar | `FALLA RIE-3 evidencia -> R-09: fijada:tests/parciales/test_recuperar.py::test_lim_03_sanciones_no_recupera_el_articulo_de_sanciones -> FALLA` |
+
+En el último caso, la copia no tenía `.git`, y por eso `buscar_secretos`
+también hizo fallar a R-03; no es parte del fallo provocado.
 
 ## Bloque S2 (Gate 3)
 

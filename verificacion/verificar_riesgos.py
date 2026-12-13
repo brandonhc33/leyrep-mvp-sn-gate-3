@@ -22,7 +22,9 @@ from servicio import trazas
 from verificacion import riesgos
 from verificacion.alucinaciones import SONDAS
 from verificacion.ataques import ATAQUES
+from verificacion import transferencia
 from verificacion.ejecutar_matriz import abrir_cliente, cargar, ejecutar
+from verificacion.probar_modelo_real import LIMITACIONES as LIMITACIONES_MODELO_REAL
 from verificacion.verificar_mitigaciones import FUGAS, contener_alucinaciones, correr_ataque
 
 CAMPOS = (
@@ -113,6 +115,10 @@ class Evidencias:
                 return "PASA"
             declarada = (r["hallazgo"] or {}).get("clasificacion")
             return "LIMITE" if declarada == "limitacion" else "FALLA"
+        if tipo == "fijada":
+            orden = [sys.executable, "-m", "pytest", "-q", nombre]
+            hecho = subprocess.run(orden, capture_output=True, text=True)
+            return "LIMITE" if hecho.returncode == 0 else "FALLA"
         if tipo in ("pruebas", "comando"):
             orden = (
                 [sys.executable, "-m", "pytest", "-q", nombre]
@@ -150,6 +156,8 @@ def limitaciones_en_codigo():
         for e in cargar("matriz_pruebas")
         if (e.get("hallazgo") or {}).get("clasificacion") == "limitacion"
     }
+    en_codigo |= {o["id"] for o in transferencia.OBSERVACIONES if o["causa"] == "producto"}
+    en_codigo |= {g["id"] for g in LIMITACIONES_MODELO_REAL}
     return en_codigo
 
 

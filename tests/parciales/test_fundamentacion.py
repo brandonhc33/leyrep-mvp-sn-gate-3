@@ -87,3 +87,18 @@ def test_limite_no_ve_una_cifra_escrita_con_letras():
 def test_limite_no_ve_un_articulo_atribuido_a_otra_norma_del_contexto():
     # Sonda H-07: el artículo 21 es del DS 8/2019, pero las dos piezas están en el contexto.
     assert codigos("La Ley 20.920, artículo 21, fija la meta de la categoría B [2].") == []
+
+
+def test_lim_07_un_numeral_leido_como_articulo_bloquea_una_respuesta_correcta():
+    """LIM-07 (prueba con el modelo real, G-01): la definición está en el numeral 21 del
+    artículo 3, y Gemini a veces escribe «artículo 21». La regla de artículos no sabe de
+    numerales y la bloquea, aunque el contenido sea correcto. Si esta prueba falla, la
+    limitación cambió: actualiza docs/limitaciones.md.
+    """
+    numeral = [fragmento(1, "Ley 20.920", "3", "21) Productor: persona que enajena un "
+                         "producto prioritario por primera vez en el mercado nacional.")]
+    respuesta = (
+        "Según la Ley 20.920, artículo 21, productor es la persona que enajena un "
+        "producto prioritario por primera vez en el mercado nacional [1]."
+    )
+    assert codigos(respuesta, numeral) == ["articulo_inventado"]

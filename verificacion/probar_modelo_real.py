@@ -32,6 +32,18 @@ from verificacion.consultas_prueba import CONSULTAS
 RAIZ = Path(__file__).resolve().parent.parent
 REGISTRO = RAIZ / "docs" / "respuestas_modelo_real.md"
 LIMITE_MS = 2000
+# Lo que la prueba encontró y quedó declarado, sin corrección. Lo leen
+# verificar_riesgos y verificar_decisiones, como los hallazgos de las otras baterías.
+LIMITACIONES = [
+    {
+        "id": "G-01",
+        "limitacion": "Gemini lee el numeral 21 del artículo 3 como «artículo 21», y la "
+        "regla de artículos bloquea una respuesta correcta (MP-01 en mayúsculas: 13 de "
+        "15 intentos el 13 de diciembre)",
+        "decision": "Se acepta: quien pregunta recibe «No encuentro» y no una cita falsa. "
+        "Una instrucción más en el prompt no cambió nada y se retiró",
+    },
+]
 # El plan gratuito admite pocas respuestas por minuto: con 10 seguidas responde 429.
 # La pausa va entre consultas y no entra en los tiempos medidos.
 PAUSA_S = 7

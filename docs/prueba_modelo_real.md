@@ -92,5 +92,8 @@ Da 13 o 14 de 17, según la corrida; con el modelo simulado, 14 de 17.
   el README).
 - Los ataques siguen sin dirigirse al modelo real, por decisión del bloque 43:
   se prueban con modelos que se portan mal a propósito.
-- La matriz de riesgos se revisa en el bloque 45 con estos resultados: el
-  error de atribución real es evidencia para R-06.
+- La matriz de riesgos se revisó en el bloque 45 con estos resultados. R-06
+  sube a 5 antes de mitigar y a 4 después, porque el error de atribución ya
+  pasó con las reglas activas. El numeral leído como artículo queda como el
+  riesgo R-13 y la limitación LIM-07 ([limitaciones](limitaciones.md)), y su
+  prueba lo fija.

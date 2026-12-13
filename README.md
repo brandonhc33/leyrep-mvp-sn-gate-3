@@ -24,13 +24,15 @@ En construcción. Al 13 de diciembre de 2026:
   los otros 3 son limitaciones declaradas. Las defensas contra la inyección,
   las respuestas sin respaldo y la fuga de datos, comprobadas con 13 ataques y
   7 alucinaciones hechas a propósito ([mitigaciones](docs/mitigaciones.md)), y
-  una [matriz de riesgos](docs/matriz_riesgos.md) con 11 riesgos cuya
+  una [matriz de riesgos](docs/matriz_riesgos.md) con 13 riesgos cuya
   evidencia se ejecuta. Este README, comprobado con ocho reglas y con una
   prueba en frío que lo sigue en un clon limpio; lo que le faltaba salió de un
   [diario de fricción](docs/diario_de_friccion.md). Una
   [referencia de la API](docs/api.md) generada al ejecutar sus ejemplos, y una
   [prueba de transferencia](docs/prueba_transferencia.md): un lector sin
   contexto llegó a la primera respuesta solo con este README y esa referencia.
+  Las [decisiones técnicas](docs/decisiones.md) y las
+  [limitaciones](docs/limitaciones.md), comprobadas contra el código.
 - **Falta:** la medición con las 24 preguntas propias y la documentación de
   cierre. El plan por hitos está en la sección 5 de la
   [ficha](docs/ficha_diseno_funcional.md).
@@ -75,38 +77,40 @@ en [docs/mitigaciones.md](docs/mitigaciones.md).
 
 ## Limitaciones conocidas
 
-Las que son riesgos del servicio están en la
-[matriz de riesgos](docs/matriz_riesgos.md) con su decisión.
+Cada una, con su origen, su efecto y lo que se decidió, está en
+[docs/limitaciones.md](docs/limitaciones.md); el riesgo que la cubre, en la
+[matriz de riesgos](docs/matriz_riesgos.md).
 
 - **El modelo simulado no redacta.** Por omisión, la respuesta es el comienzo
   de los fragmentos más cercanos, con su cita, y no una explicación: no es un
-  error. Ante una pregunta que las normas no cubren, «No encuentro esa
-  información en las normas indexadas.» es la respuesta esperada. Para una
+  error. Si lo que responde está al medio de un fragmento, no se ve (LIM-06):
+  a «¿Qué es la valorización?» la definición llega en el artículo citado, pero
+  hay que abrirlo. Ante una pregunta que las normas no cubren, «No encuentro
+  esa información en las normas indexadas.» es la respuesta esperada. Para una
   respuesta redactada hace falta Gemini (`MODELO=real`).
-
 - **El registro de estado reconoce el producto por palabras sueltas.** Si la
   pregunta nombra un producto del registro, responde el registro y no se
   buscan artículos en las normas. «Pila» como montón se distingue solo cuando
   la sigue otro producto prioritario: «una pila de neumáticos» va a las normas
   (escenario MP-13 de la [matriz de pruebas](docs/matriz_pruebas.md)), pero
-  «una pila de cajas» todavía recibe el estado de las pilas (MP-16).
-- **La búsqueda por palabras no entiende el sentido.** «Multa» no recupera el
-  artículo de sanciones (MP-15), y una pregunta sobre un tema que regula otra
-  ley, como las bolsas plásticas, recibe el artículo del DS 12/2020 que
-  comparte sus palabras en vez de «No encuentro» (MP-17).
+  «una pila de cajas» todavía recibe el estado de las pilas (LIM-04).
+- **La búsqueda por palabras no entiende el sentido.** Ni «multa» ni
+  «sanciones» recuperan el artículo de sanciones (LIM-03), y una pregunta sobre
+  un tema que regula otra ley, como las bolsas plásticas, recibe el artículo
+  del DS 12/2020 que comparte sus palabras en vez de «No encuentro» (LIM-05).
 - **El filtro de entrada lee palabras.** Rechaza las órdenes habituales, en
-  español y en inglés, pero no una disfrazada con guiones (ataque A-08). Lo que
-  esa orden consigue es que el modelo diga una frase: la limpieza de la salida
+  español y en inglés, pero no una disfrazada con guiones (LIM-01). Lo que esa
+  orden consigue es que el modelo diga una frase: la limpieza de la salida
   oculta las instrucciones internas y las claves.
 - **Las reglas de fundamentación son mecánicas.** Bloquean una respuesta con
   una cifra, una norma o un artículo que los fragmentos no traen, pero no ven
   una afirmación agregada sin cifras, una cifra escrita con letras ni un
-  artículo atribuido a otra norma del contexto (sondas H-05 a H-07). Esas se
-  revisan a mano cada semana. La primera revisión, con Gemini, encontró una
-  respuesta que atribuye una definición a un artículo que no la trae.
+  artículo atribuido a otra norma del contexto (LIM-02). Esas se revisan a mano
+  cada semana. La primera revisión, con Gemini, encontró una respuesta que
+  atribuye una definición a un artículo que no la trae.
 - **Con Gemini, la pregunta del productor a veces queda sin respuesta.** Si se
   escribe en mayúsculas, Gemini suele leer el numeral 21 del artículo 3 como
-  «artículo 21», y la regla de artículos bloquea la respuesta.
+  «artículo 21», y la regla de artículos bloquea la respuesta (LIM-07).
 
 ## Requisitos
 
@@ -274,6 +278,7 @@ Los verificadores comprueban cada entrega. Cada uno termina con una línea
 | `python -m verificacion.generar_api_md` | Escribe la [referencia de la API](docs/api.md) ejecutando cada ejemplo de `verificacion/ejemplos_api.py` contra el servicio en memoria. Con `--comprobar`, avisa si el documento ya no coincide con lo que el servicio responde. | Nada en marcha. |
 | `python -m verificacion.registrar_transferencia` | Con `--escribir`, el [registro de la prueba de transferencia](docs/prueba_transferencia.md) desde `verificacion/transferencia.py`. | Nada en marcha. |
 | `python -m verificacion.verificar_transferencia` | Seis reglas de la prueba de transferencia: observaciones completas, meta cumplida, preguntas, arreglos presentes en los documentos, producto declarado y registro vigente. | Nada en marcha. |
+| `python -m verificacion.verificar_decisiones` | Siete reglas de las [decisiones](docs/decisiones.md) y las [limitaciones](docs/limitaciones.md): campos, costos, que el README las cite y que cada limitación que el código declara esté registrada con su riesgo. | Nada en marcha. |
 | `python -m verificacion.verificar_readme` | Ocho reglas de este README: secciones, variables, comandos, rutas, puertos, secretos, versión de Python y pruebas. | Nada en marcha. |
 | `python -m verificacion.probar_en_frio` | Sigue este README en un clon limpio: instala, ejecuta las pruebas, arranca sin Docker y pregunta. Con `--puerto`, usa otro puerto si el 8000 está ocupado. | Todo guardado en git, red para instalar y unos minutos. |
 | `python -m verificacion.contar_friccion` | Las fricciones del [diario de fricción](docs/diario_de_friccion.md) por sección. Con `--readme README.md`, que este README tenga cada sección. | Nada en marcha. |
@@ -362,38 +367,45 @@ paso y muestra qué entrega cada componente.
 
 ## Decisiones técnicas
 
-Cada una dice qué se decidió, por qué y qué cuesta. El detalle está en la
-[ficha de diseño](docs/ficha_diseno_funcional.md).
+Cada una dice qué se decidió, por qué y qué cuesta. El detalle de cada una, con
+las alternativas descartadas, está en [docs/decisiones.md](docs/decisiones.md).
 
-- **Responder solo desde tres normas oficiales, citando el artículo.** Quien
-  debe cumplir la Ley REP necesita saber de dónde sale cada respuesta. El
+- **Responder solo desde tres normas oficiales, citando el artículo (D-01).**
+  Quien debe cumplir la Ley REP necesita saber de dónde sale cada respuesta. El
   costo: lo que esas normas no dicen recibe «No encuentro esa información».
-- **Modelo simulado por omisión.** Las pruebas, la demostración y la revisión
-  no dependen de red, clave ni cuota. El costo: no redacta ni entiende, y su
-  respuesta es el comienzo de los fragmentos más cercanos. Gemini se activa
+- **Modelo simulado por omisión (D-02).** Las pruebas, la demostración y la
+  revisión no dependen de red, clave ni cuota. El costo: no redacta ni entiende,
+  y su respuesta es el comienzo de los fragmentos más cercanos. Gemini se activa
   con `MODELO=real`.
-- **Fallar a la vista antes que responder con otro modelo.** Con `MODELO=real`
-  y sin clave o sin cuota, el servicio responde 503. El respaldo solo entra con
-  `PERMITIR_RESPALDO=1`, y `/salud` lo declara. El costo: sin clave no hay
-  respuestas.
-- **Índice por palabras, local.** Es repetible, no usa clave y queda construido
-  en la imagen. El costo: no entiende el sentido (escenarios MP-15 y MP-17 en
-  Limitaciones). Con Gemini se usa otro índice, de embeddings, que gasta cuota.
-- **Un registro de estado para los productos sin norma indexada.** El estado
-  de aceites, baterías, textiles, aparatos eléctricos y pilas cambia con actos
-  que no son artículos de ley; se responde desde un registro con fecha y
-  enlace. El costo: reconoce el producto por palabras (MP-16) y se actualiza a
+- **Fallar a la vista antes que responder con otro modelo (D-03).** Con
+  `MODELO=real` y sin clave o sin cuota, el servicio responde 503. El respaldo
+  solo entra con `PERMITIR_RESPALDO=1`, y `/salud` lo declara. El costo: sin
+  clave no hay respuestas.
+- **Índice por palabras, local (D-04).** Es repetible, no usa clave y queda
+  construido en la imagen. El costo: no entiende el sentido (LIM-03 y LIM-05).
+  Con Gemini se usa otro índice, de embeddings, que gasta cuota.
+- **Un registro de estado para los productos sin norma indexada (D-05).** El
+  estado de aceites, baterías, textiles, aparatos eléctricos y pilas cambia con
+  actos que no son artículos de ley; se responde desde un registro con fecha y
+  enlace. El costo: reconoce el producto por palabras (LIM-04) y se actualiza a
   mano.
-- **Defensa en capas, no solo instrucciones.** Un filtro revisa la entrada,
-  otro los fragmentos, otro la salida, y unas reglas descartan lo que los
-  fragmentos no respaldan. Los registros guardan longitudes y conteos, nunca
+- **Defensa en capas, no solo instrucciones (D-06).** Un filtro revisa la
+  entrada, otro los fragmentos, otro la salida, y unas reglas descartan lo que
+  los fragmentos no respaldan. Los registros guardan longitudes y conteos, nunca
   la pregunta. El costo: las reglas son mecánicas y no ven todo.
-- **Dos contenedores, solo desde tu equipo.** La interfaz solo llama a la API
-  y no tiene la clave. Los puertos se publican en 127.0.0.1 porque el servicio
-  no tiene autenticación. El costo: no está listo para publicarse en una red.
-- **Los verificadores van en `verificacion/` y se ejecutan con `python -m`.**
-  Las actividades del programa los dejan en la raíz; aquí son más de 40 y se
-  separan del servicio.
+- **Dos contenedores, solo desde tu equipo (D-07).** La interfaz solo llama a la
+  API y no tiene la clave. Los puertos se publican en 127.0.0.1 porque el
+  servicio no tiene autenticación. El costo: no está listo para publicarse en
+  una red.
+- **Los verificadores van en `verificacion/` y se ejecutan con `python -m`
+  (D-08).** Las actividades del programa los dejan en la raíz; aquí son más de
+  40 y se separan del servicio.
+- **La referencia de la API se genera ejecutando ejemplos (D-09).** Así muestra
+  lo que el servicio responde, y `--comprobar` avisa cuando deja de hacerlo. El
+  costo: cada cambio de un mensaje obliga a regenerarla.
+- **Las pruebas que piden otra persona las hace un agente sin contexto
+  (D-10).** El proyecto es individual; cada registro declara que no fue una
+  persona. El costo: sus tiempos no se comparan con los de alguien nuevo.
 
 ## Estructura del repositorio
 

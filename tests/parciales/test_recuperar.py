@@ -1,6 +1,6 @@
 """Recuperar: numeración, corte por distancia y datos de cita de cada fragmento."""
 
-from servicio import cadena, logica
+from servicio import cadena, logica, modelos
 from tests.parciales.dobles import BuscadorFijo, fragmento
 
 
@@ -50,3 +50,27 @@ def test_el_umbral_separa_las_preguntas_cubiertas_de_las_ajenas():
     medidas = medir()
     assert all(distancia <= umbral for _, distancia in medidas["cubiertas"])
     assert all(distancia > umbral for _, distancia in medidas["ajenas"])
+
+
+def test_lim_06_la_definicion_llega_pero_el_simulado_no_la_muestra():
+    """LIM-06 (transferencia T-05): el numeral 30 del artículo 3 define la valorización.
+
+    La búsqueda lo trae, pero dentro de un fragmento que empieza en el numeral 27, y el
+    modelo simulado muestra solo el comienzo de cada fragmento. Si esta prueba falla, la
+    limitación cambió: actualiza docs/limitaciones.md.
+    """
+    pregunta = "¿Qué es la valorización de residuos?"
+    fragmentos = cadena.recuperar(pregunta, logica.obtener_buscador("simulado"))
+    assert any("30) Valorización:" in f["texto"] for f in fragmentos)
+    respuesta = modelos.ModeloSimulado().generar(cadena.construir_prompt(pregunta, fragmentos))
+    assert "Valorización: Conjunto" not in respuesta
+
+
+def test_lim_03_sanciones_no_recupera_el_articulo_de_sanciones():
+    """LIM-03 (transferencia T-07): la pregunta usa la palabra del artículo 40, pero el
+    artículo queda más lejos que el umbral. Si esta prueba falla, la limitación cambió:
+    actualiza docs/limitaciones.md.
+    """
+    fragmentos = cadena.recuperar("¿Qué sanciones tiene la Ley REP?",
+                                  logica.obtener_buscador("simulado"))
+    assert ("Ley 20.920", "40") not in {(f["norma"], f["articulo"]) for f in fragmentos}
