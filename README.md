@@ -47,6 +47,10 @@ En construcción. Al 13 de diciembre de 2026:
 | `POST /consultas` | La respuesta, las fuentes que cita (norma, artículo y enlace) y un identificador de traza. |
 | `GET /estado/{producto}` | El estado normativo de aceites lubricantes, baterías, textiles, aparatos eléctricos y electrónicos o pilas, con la fecha y el enlace del acto oficial. |
 
+El detalle de cada ruta, con sus reglas, sus errores y ejemplos que se pueden
+copiar, está en la [referencia de la API](docs/api.md). Se genera ejecutando
+cada ejemplo contra el servicio, así que muestra lo que el servicio responde.
+
 La página web envía la pregunta a la API y muestra la respuesta, sus fuentes
 con enlace a la publicación oficial y la traza. No guarda las preguntas.
 
@@ -264,6 +268,7 @@ Los verificadores comprueban cada entrega. Cada uno termina con una línea
 | Comando | Qué comprueba | Necesita |
 | --- | --- | --- |
 | `python -m pytest -q` | Las pruebas de la API, la interfaz, las normas y cada componente. | Nada en marcha. |
+| `python -m verificacion.generar_api_md` | Escribe la [referencia de la API](docs/api.md) ejecutando 12 ejemplos contra el servicio en memoria. Con `--comprobar`, avisa si el documento ya no coincide con lo que el servicio responde. | Nada en marcha. |
 | `python -m verificacion.verificar_readme` | Ocho reglas de este README: secciones, variables, comandos, rutas, puertos, secretos, versión de Python y pruebas. | Nada en marcha. |
 | `python -m verificacion.probar_en_frio` | Sigue este README en un clon limpio: instala, ejecuta las pruebas, arranca sin Docker y pregunta. Con `--puerto`, usa otro puerto si el 8000 está ocupado. | Todo guardado en git, red para instalar y unos minutos. |
 | `python -m verificacion.contar_friccion` | Las fricciones del [diario de fricción](docs/diario_de_friccion.md) por sección. Con `--readme README.md`, que este README tenga cada sección. | Nada en marcha. |
