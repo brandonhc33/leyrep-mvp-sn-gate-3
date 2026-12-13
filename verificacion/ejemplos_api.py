@@ -3,7 +3,7 @@
 Cada ejemplo es una petición real: la respuesta que aparece en la documentación es
 la que el servicio devuelve, no una que se escribió a mano. Se ejecutan con el
 modelo simulado y sin `.env`; "entorno" fija las variables de un solo ejemplo, y
-None quita la variable.
+None quita la variable. "nota" explica la respuesta. "sin_cabecera" envía el mismo cuerpo sin decir que es JSON.
 
 Los genera `python -m verificacion.generar_api_md`.
 """
@@ -69,6 +69,17 @@ EJEMPLOS = [
     },
     {
         "id": "E-09",
+        "titulo": "Sin la cabecera Content-Type",
+        "metodo": "POST",
+        "ruta": "/consultas",
+        "json": {"pregunta": PRODUCTOR},
+        "sin_cabecera": True,
+        "nota": "El cuerpo está bien, pero sin la cabecera curl lo envía como "
+        "formulario y el servicio no lo lee como JSON: el error apunta al campo "
+        "«cuerpo». Pasa al escribir el curl a mano.",
+    },
+    {
+        "id": "E-10",
         "titulo": "Una consulta cuando el modelo real no está disponible",
         "metodo": "POST",
         "ruta": "/consultas",
@@ -76,19 +87,19 @@ EJEMPLOS = [
         "entorno": SIN_CLAVE,
     },
     {
-        "id": "E-10",
+        "id": "E-11",
         "titulo": "Un producto del registro",
         "metodo": "GET",
         "ruta": "/estado/pilas",
     },
     {
-        "id": "E-11",
+        "id": "E-12",
         "titulo": "Un producto que no está en el registro",
         "metodo": "GET",
         "ruta": "/estado/neumaticos",
     },
     {
-        "id": "E-12",
+        "id": "E-13",
         "titulo": "Un identificador mal formado",
         "metodo": "GET",
         "ruta": "/estado/Pilas",

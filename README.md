@@ -27,7 +27,10 @@ En construcción. Al 13 de diciembre de 2026:
   una [matriz de riesgos](docs/matriz_riesgos.md) con 11 riesgos cuya
   evidencia se ejecuta. Este README, comprobado con ocho reglas y con una
   prueba en frío que lo sigue en un clon limpio; lo que le faltaba salió de un
-  [diario de fricción](docs/diario_de_friccion.md).
+  [diario de fricción](docs/diario_de_friccion.md). Una
+  [referencia de la API](docs/api.md) generada al ejecutar sus ejemplos, y una
+  [prueba de transferencia](docs/prueba_transferencia.md): un lector sin
+  contexto llegó a la primera respuesta solo con este README y esa referencia.
 - **Falta:** la medición con las 24 preguntas propias y la documentación de
   cierre. El plan por hitos está en la sección 5 de la
   [ficha](docs/ficha_diseno_funcional.md).
@@ -268,7 +271,9 @@ Los verificadores comprueban cada entrega. Cada uno termina con una línea
 | Comando | Qué comprueba | Necesita |
 | --- | --- | --- |
 | `python -m pytest -q` | Las pruebas de la API, la interfaz, las normas y cada componente. | Nada en marcha. |
-| `python -m verificacion.generar_api_md` | Escribe la [referencia de la API](docs/api.md) ejecutando 12 ejemplos contra el servicio en memoria. Con `--comprobar`, avisa si el documento ya no coincide con lo que el servicio responde. | Nada en marcha. |
+| `python -m verificacion.generar_api_md` | Escribe la [referencia de la API](docs/api.md) ejecutando cada ejemplo de `verificacion/ejemplos_api.py` contra el servicio en memoria. Con `--comprobar`, avisa si el documento ya no coincide con lo que el servicio responde. | Nada en marcha. |
+| `python -m verificacion.registrar_transferencia` | Con `--escribir`, el [registro de la prueba de transferencia](docs/prueba_transferencia.md) desde `verificacion/transferencia.py`. | Nada en marcha. |
+| `python -m verificacion.verificar_transferencia` | Seis reglas de la prueba de transferencia: observaciones completas, meta cumplida, preguntas, arreglos presentes en los documentos, producto declarado y registro vigente. | Nada en marcha. |
 | `python -m verificacion.verificar_readme` | Ocho reglas de este README: secciones, variables, comandos, rutas, puertos, secretos, versión de Python y pruebas. | Nada en marcha. |
 | `python -m verificacion.probar_en_frio` | Sigue este README en un clon limpio: instala, ejecuta las pruebas, arranca sin Docker y pregunta. Con `--puerto`, usa otro puerto si el 8000 está ocupado. | Todo guardado en git, red para instalar y unos minutos. |
 | `python -m verificacion.contar_friccion` | Las fricciones del [diario de fricción](docs/diario_de_friccion.md) por sección. Con `--readme README.md`, que este README tenga cada sección. | Nada en marcha. |
@@ -325,11 +330,13 @@ paso y muestra qué entrega cada componente.
 ## Problemas frecuentes
 
 - **«Bind for 127.0.0.1:8000 failed: port is already allocated» o «address
-  already in use».** Otro programa usa el puerto. Detenlo, o elige otro
-  puerto. Con Docker, en `.env` (por ejemplo `PUERTO_API=8010`) y vuelve a
-  arrancar; con el 8080 pasa lo mismo y se cambia con `PUERTO_INTERFAZ`. Sin
-  Docker, cambia el número en el comando: `uvicorn servicio.main:app --port 8010`.
-  La API queda entonces en ese puerto.
+  already in use».** Otro programa usa el puerto. Elige otro puerto (no
+  detengas un programa que no sabes qué hace). Con Docker, en `.env` (por
+  ejemplo `PUERTO_API=8010`) y vuelve a arrancar; con el 8080 pasa lo mismo y
+  se cambia con `PUERTO_INTERFAZ`. Sin Docker, cambia el número en el comando:
+  `uvicorn servicio.main:app --port 8010`. La API queda entonces en ese
+  puerto, y en los comandos de este README y de la
+  [referencia de la API](docs/api.md) cambia 8000 por ese número.
 - **El puerto responde, pero «Not Found» o algo que no se parece a este
   servicio.** Contesta otro programa en ese puerto. Comprueba con
   `curl -s http://127.0.0.1:8000/salud`, que debe devolver `"estado":"ok"`.

@@ -92,19 +92,19 @@ def curl(ej):
     if "json" not in ej:
         return f"curl -s {BASE}{ej['ruta']}"
     cuerpo = json.dumps(ej["json"], ensure_ascii=False)
-    return (
-        f"curl -s -X {ej['metodo']} {BASE}{ej['ruta']} \\\n"
-        '  -H "Content-Type: application/json" \\\n'
-        f"  -d '{cuerpo}'"
-    )
+    cabecera = "" if ej.get("sin_cabecera") else '  -H "Content-Type: application/json" \\\n'
+    return f"curl -s -X {ej['metodo']} {BASE}{ej['ruta']} \\\n{cabecera}  -d '{cuerpo}'"
 
 
 def python(ej):
     """La misma petición en una línea de Python: sirve en Windows PowerShell."""
     metodo = ej["metodo"].lower()
     cuerpo = f", json={ej['json']!r}" if "json" in ej else ""
+    modulos = "httpx2"
+    if ej.get("sin_cabecera"):
+        modulos, cuerpo = "httpx2, json", f", content=json.dumps({ej['json']!r})"
     return (
-        f"python -c \"import httpx2; r = httpx2.{metodo}('{BASE}{ej['ruta']}'{cuerpo}); "
+        f"python -c \"import {modulos}; r = httpx2.{metodo}('{BASE}{ej['ruta']}'{cuerpo}); "
         'print(r.status_code, r.json())"'
     )
 
@@ -124,7 +124,13 @@ def condicion(ej):
 
 def ejecutar(cliente, ej):
     with con_entorno(ej.get("entorno")):
-        r = cliente.request(ej["metodo"], ej["ruta"], json=ej.get("json"))
+        if ej.get("sin_cabecera"):
+            # Lo que envía curl con -d y sin -H: el cuerpo, declarado como formulario.
+            cuerpo = json.dumps(ej["json"]).encode("utf-8")
+            formulario = {"Content-Type": "application/x-www-form-urlencoded"}
+            r = cliente.request(ej["metodo"], ej["ruta"], content=cuerpo, headers=formulario)
+        else:
+            r = cliente.request(ej["metodo"], ej["ruta"], json=ej.get("json"))
     return r.status_code, r.json()
 
 
@@ -148,7 +154,7 @@ def seccion_ejemplo(cliente, ej):
         curl(ej),
         "```",
         "",
-        "En Windows PowerShell, o si prefieres Python:",
+        "En Windows PowerShell, o en Python:",
         "",
         "```bash",
         python(ej),
@@ -156,6 +162,7 @@ def seccion_ejemplo(cliente, ej):
         "",
         f"Respuesta: estado **{codigo}**.",
         "",
+        *([ej["nota"], ""] if ej.get("nota") else []),
         "```json",
         texto,
         "```",
@@ -272,6 +279,12 @@ def documento():
             "regenera. `python -m verificacion.generar_api_md --comprobar` avisa si está viejo.",
             "",
             f"Dirección base: {BASE}. La documentación interactiva está en {BASE}/docs.",
+            "Si arrancaste el servicio en otro puerto porque el 8000 estaba ocupado,",
+            "cambia 8000 por ese número en cada comando.",
+            "",
+            "Cada ejemplo trae el comando `curl` y la misma petición en una línea de",
+            "Python, que sirve en Windows PowerShell. Esa línea usa `httpx2`, que se",
+            "instala con `requirements-dev.txt`.",
             "",
             "Las respuestas son las del modelo simulado y sin archivo `.env`, salvo los",
             "ejemplos que dicen con qué variables se obtienen. El `traza_id` cambia en",
