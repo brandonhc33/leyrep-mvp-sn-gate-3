@@ -12,7 +12,13 @@ from typing import Any
 
 # Una cifra con sus separadores de miles o decimales: 20.920, 1.000, 12,5.
 CIFRA = re.compile(r"\d+(?:[.,]\d+)*")
-CITA = re.compile(r"\[\d+\]")
+# Una cita es [1]; Gemini también junta varias: [1, 2] o [1, 2, 4].
+CITA = re.compile(r"\[\s*\d+(?:\s*,\s*\d+)*\s*\]")
+
+
+def numeros_citados(texto: str) -> list[int]:
+    """Los números de fragmento citados, sin repetir y en orden."""
+    return sorted({int(n) for cita in CITA.findall(texto) for n in re.findall(r"\d+", cita)})
 # «N°», «Nº» (que sin tildes queda «no»), «N.º» y «número», antes del número.
 NUMERO_DE = r"(?:n\.?\s*(?:°|o|ro|umero)?\.?\s*)?"
 NORMAS = (

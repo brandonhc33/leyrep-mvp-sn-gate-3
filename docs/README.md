@@ -43,6 +43,8 @@ momento dado, marcado con una etiqueta de git.
 | [bitacora_ajustes.md](bitacora_ajustes.md) | La línea de base de los escenarios, la clasificación de sus fallas y cada ajuste con su cifra antes y después, conservado o descartado. |
 | [registro_ejecucion.md](registro_ejecucion.md) | La última ejecución completa: con qué piezas reales o simuladas corrió, el resultado de cada escenario, qué se observó y qué no se probó. Su zona automática la escribe `python -m verificacion.registrar_ejecucion`. |
 | [respaldos.md](respaldos.md) | El respaldo del modelo real: cuándo entra, cómo se ve y cuándo se retira. |
+| [prueba_modelo_real.md](prueba_modelo_real.md) | La primera prueba con Gemini: lo que encontró, la revisión a mano de las 10 consultas y la matriz de pruebas con el modelo real. |
+| [respuestas_modelo_real.md](respuestas_modelo_real.md) | Generado: las 10 respuestas de Gemini con el texto de los fragmentos que citan. |
 
 ## Entregas del programa
 

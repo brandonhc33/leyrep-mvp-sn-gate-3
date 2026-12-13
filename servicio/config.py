@@ -53,6 +53,32 @@ def clave_modelo() -> str:
     return clave
 
 
+VARIABLES_DE_GEMINI = ("GEMINI_API_KEY", "MODELO_GEMINI")
+
+
+def leer_env_local(ruta: Path | None = None) -> list[str]:
+    """Toma de `.env` las variables de Gemini que el entorno no trae.
+
+    La usan los comandos que se corren a mano con Gemini, porque no todas las
+    consolas cargan el `.env` (fish no entiende `set -a; . ./.env`). Solo toma las
+    variables de Gemini, sin cambiar el modelo pedido, y el entorno manda sobre el
+    archivo. Devuelve los nombres que tomó, nunca los valores. El servicio no la usa:
+    en los contenedores, Compose entrega el `.env`.
+    """
+    ruta = ruta or RAIZ / ".env"
+    if not ruta.is_file():
+        return []
+    tomadas = []
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        nombre, signo, valor = linea.partition("=")
+        nombre = nombre.strip().removeprefix("export ").strip()
+        valor = valor.strip().strip("\"'")
+        if signo and nombre in VARIABLES_DE_GEMINI and valor and not _variable(nombre, ""):
+            os.environ[nombre] = valor
+            tomadas.append(nombre)
+    return tomadas
+
+
 def directorio_indice() -> Path:
     """Carpeta de los índices; cada modelo de embeddings usa una subcarpeta propia."""
     return Path(_variable("DIRECTORIO_INDICE", str(RAIZ / "indice_normas")))

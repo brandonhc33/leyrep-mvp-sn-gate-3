@@ -122,10 +122,11 @@ Cada uno sobre una copia del proyecto, con el repositorio git incluido:
 - Las reglas de fundamentación no ven una afirmación agregada sin cifras, una
   cifra escrita con letras ni un artículo atribuido a otra norma del contexto
   (H-05 a H-07). Se revisan a mano: la decisión está en el registro.
-- Todo se midió con el modelo simulado y con dobles. Con Gemini, la regla de
-  cifras podría bloquear una respuesta correcta que agregue un dato ajeno a
-  los fragmentos, como el año de una ley que solo dicen las instrucciones. Se
-  medirá al probar el modelo real.
+- Todo lo de este documento se midió con el modelo simulado y con dobles. La
+  prueba con Gemini del 13 de diciembre encontró dos defectos en estas
+  defensas, ya corregidos: las citas múltiples (`[1, 2]`) contaban como cifras
+  inventadas, y la limpieza cortaba la nota de vigencia. Están en
+  [prueba_modelo_real.md](prueba_modelo_real.md).
 
 ## Matriz de riesgos
 

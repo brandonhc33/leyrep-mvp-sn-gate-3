@@ -1,4 +1,4 @@
-"""Con el modelo real pedido y sin clave, el servicio falla a la vista con un 503."""
+"""Con el modelo real pedido y sin clave, o sin cuota, el servicio falla a la vista con un 503."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -38,3 +38,15 @@ def test_un_error_interno_no_revela_el_detalle(monkeypatch):
     r = cliente.post("/consultas", json={"pregunta": "¿Qué es un envase domiciliario?"})
     assert r.status_code == 500
     assert r.json() == {"codigo": "error_interno", "mensaje": "Ocurrió un error inesperado."}
+
+
+def test_sin_cuota_de_gemini_responde_503_y_lo_dice(monkeypatch):
+    # Con el modelo real, 10 consultas seguidas agotaron la cuota y la API daba 500.
+    def sin_cuota(pregunta, modelo, buscador):
+        raise RuntimeError("429 RESOURCE_EXHAUSTED. Quota exceeded. Please retry in 30s.")
+
+    monkeypatch.setattr("servicio.cadena.ejecutar", sin_cuota)
+    r = cliente.post("/consultas", json={"pregunta": "¿Qué es un envase domiciliario?"})
+    assert r.status_code == 503
+    assert r.json()["codigo"] == "modelo_no_disponible"
+    assert "cuota" in r.json()["mensaje"] and "RESOURCE_EXHAUSTED" not in r.json()["mensaje"]

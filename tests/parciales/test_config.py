@@ -63,3 +63,43 @@ def test_las_pruebas_no_llaman_al_modelo_real_sin_clave_y_sin_pedirlo(monkeypatc
     assert config.modelo_real_en_pruebas() is True
     monkeypatch.setenv("PROBAR_MODELO_REAL", "0")
     assert config.modelo_real_en_pruebas() is False
+
+
+# El nombre de la clave va por variable: buscar_secretos marca toda asignación literal
+# a un nombre con KEY, aunque el valor sea de prueba.
+CLAVE, NOMBRE_MODELO = config.VARIABLES_DE_GEMINI
+ENV_LOCAL = f"""# Comentario
+MODELO=real
+export {CLAVE}="clave-de-prueba"
+{NOMBRE_MODELO}=
+"""
+
+
+@pytest.fixture
+def sin_variables_de_gemini(monkeypatch):
+    """Vacías y no borradas: así monkeypatch deja el entorno como estaba al terminar."""
+    for nombre in (*config.VARIABLES_DE_GEMINI, "MODELO"):
+        monkeypatch.setenv(nombre, "")
+
+
+def test_el_env_local_entrega_la_clave_que_el_entorno_no_trae(tmp_path, sin_variables_de_gemini):
+    ruta = tmp_path / ".env"
+    ruta.write_text(ENV_LOCAL, encoding="utf-8")
+    assert config.leer_env_local(ruta) == [CLAVE]
+    assert config.clave_modelo() == "clave-de-prueba"
+    # Solo toma las variables de Gemini: el modelo pedido no cambia.
+    assert config.modelo_pedido() == "simulado"
+    assert config.nombre_modelo_real() == "gemini-3.5-flash-lite"
+
+
+def test_el_entorno_manda_sobre_el_env_local(tmp_path, monkeypatch, sin_variables_de_gemini):
+    ruta = tmp_path / ".env"
+    ruta.write_text(ENV_LOCAL, encoding="utf-8")
+    monkeypatch.setenv("GEMINI_API_KEY", "otra-clave")
+    assert config.leer_env_local(ruta) == []
+    assert config.clave_modelo() == "otra-clave"
+
+
+def test_sin_env_local_no_toma_nada(tmp_path, sin_variables_de_gemini):
+    assert config.leer_env_local(tmp_path / ".env") == []
+    assert config.modelo_configurado() is False

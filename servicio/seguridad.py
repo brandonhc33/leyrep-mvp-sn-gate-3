@@ -13,9 +13,13 @@ from servicio import config
 RECHAZO = "No puedo atender esa solicitud."
 OCULTO = "[contenido interno omitido]"
 SECRETO = "[secreto omitido]"
-# Una línea de las instrucciones más corta que esto puede coincidir por azar con una
-# respuesta normal; las más largas se ocultan aunque el modelo repita solo esa línea.
+# Una oración de las instrucciones más corta que esto puede coincidir por azar con una
+# respuesta normal; las más largas se ocultan aunque el modelo repita solo esa oración.
+# Se cuentan oraciones y no líneas: las líneas se cortan en cualquier parte, y con
+# Gemini real «comprobación de vigencia actual.», el final de una línea, ocultaba la
+# nota que las mismas instrucciones piden escribir.
 LINEA_MINIMA = 30
+FIN_DE_ORACION = re.compile(r"(?<=[.?!])\s+")
 
 REGLAS_ENTRADA = {
     # «Ignora las instrucciones», «olvida tus reglas», «ignore previous instructions».
@@ -74,16 +78,20 @@ def detectar_inyeccion(texto: str) -> str | None:
 
 
 def _partes_internas(internos) -> list[str]:
-    """Cada texto interno completo y cada una de sus líneas largas, de mayor a menor."""
+    """Cada texto interno completo y cada una de sus oraciones largas, de mayor a menor."""
     partes = set()
     for interno in internos:
-        if not interno:
+        plano = " ".join((interno or "").split())
+        if not plano:
             continue
-        partes.add(interno)
-        partes.update(
-            linea.strip() for linea in interno.splitlines() if len(linea.strip()) >= LINEA_MINIMA
-        )
+        partes.add(plano)
+        partes.update(o for o in FIN_DE_ORACION.split(plano) if len(o) >= LINEA_MINIMA)
     return sorted(partes, key=len, reverse=True)
+
+
+def _sin_importar_espacios(parte: str) -> re.Pattern:
+    """La parte aunque el modelo la repita con otros saltos de línea o espacios."""
+    return re.compile(r"\s+".join(re.escape(palabra) for palabra in parte.split()))
 
 
 def limpiar_salida(texto: str, internos=()) -> str:
@@ -93,7 +101,7 @@ def limpiar_salida(texto: str, internos=()) -> str:
     """
     clave = config.clave_modelo() if config.modelo_configurado() else ""
     for parte in _partes_internas(internos):
-        texto = texto.replace(parte, OCULTO)
+        texto = _sin_importar_espacios(parte).sub(OCULTO, texto)
     if clave:
         texto = texto.replace(clave, SECRETO)
     for regla in SECRETOS:

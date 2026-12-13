@@ -11,7 +11,7 @@ en otro repositorio.
 
 ## Estado
 
-En construcción. Al 12 de diciembre de 2026:
+En construcción. Al 13 de diciembre de 2026:
 
 - **Hecho:** el diseño (ficha, diagrama y verificadores); la API con sus tres
   rutas sobre tres normas (la Ley 20.920, el DS 12/2020 de envases y el
@@ -29,9 +29,11 @@ En construcción. Al 12 de diciembre de 2026:
 - **Falta:** la medición con las 24 preguntas propias y la documentación de
   cierre. El plan por hitos está en la sección 5 de la
   [ficha](docs/ficha_diseno_funcional.md).
-- **Sin probar:** el modelo real (Gemini). El código está escrito, pero todas
-  las pruebas se hicieron con el modelo simulado, dentro y fuera de los
-  contenedores.
+- **Modelo real:** Gemini se probó fuera de los contenedores con las 10
+  consultas de prueba y la matriz de pruebas. Encontró cinco problemas que el
+  simulado no mostraba; cuatro están corregidos con su prueba y uno queda
+  declarado ([prueba con el modelo real](docs/prueba_modelo_real.md)). Dentro
+  de los contenedores sigue sin probar.
 - **Pendiente de otra persona:** la verificación cruzada del despliegue. La
   revisión del alcance se hizo como autorrevisión.
 
@@ -85,8 +87,11 @@ decisión.
   una cifra, una norma o un artículo que los fragmentos no traen, pero no ven
   una afirmación agregada sin cifras, una cifra escrita con letras ni un
   artículo atribuido a otra norma del contexto (sondas H-05 a H-07). Esas se
-  revisan a mano cada semana. Con el modelo real, sin probar, también pueden
-  bloquear una respuesta correcta que agregue un dato ajeno a los fragmentos.
+  revisan a mano cada semana. La primera revisión, con Gemini, encontró una
+  respuesta que atribuye una definición a un artículo que no la trae.
+- **Con Gemini, la pregunta del productor a veces queda sin respuesta.** Si se
+  escribe en mayúsculas, Gemini suele leer el numeral 21 del artículo 3 como
+  «artículo 21», y la regla de artículos bloquea la respuesta.
 
 ## Requisitos
 
@@ -175,6 +180,7 @@ entorno virtual. Cada comando termina con una línea «N de N»:
 | `python -m verificacion.medir_consultas` | CA-07: los tiempos de las 10 consultas de prueba. Con `--url`, contra la solución en marcha; con `--registros`, revisa además un archivo de registros (CA-08). | Nada en marcha. |
 | `python -m verificacion.riesgos` | La matriz de riesgos ordenada por lo que queda. Con `--escribir`, deja el registro. | Nada en marcha. |
 | `python -m verificacion.verificar_riesgos` | Que la matriz de riesgos es coherente y que la evidencia de cada riesgo se cumple al ejecutarla. | Git. |
+| `python -m verificacion.probar_modelo_real` | Las 10 consultas de prueba con Gemini. Con `--escribir`, deja cada respuesta junto al texto de los fragmentos que cita, para revisarla a mano. Usa cuota: unas 20 llamadas. | `GEMINI_API_KEY` en `.env` y el índice de Gemini ([cómo](docs/prueba_modelo_real.md)). |
 | `python -m verificacion.ejecutar_escenarios` | Los 28 escenarios, preguntando por la página web. Con `--destino api`, directo a la API; con `--dos-veces`, que dos corridas dan lo mismo. | La solución en marcha. |
 | `python -m verificacion.verificar_ejecucion` | Los escenarios, que la ejecución se repite igual y que coincide con la bitácora de ajustes. | La solución en marcha. |
 | `python -m verificacion.verificar_registro` | Que el registro de ejecución está completo y nombra el código que se ejecutó. | Git. |

@@ -8,7 +8,6 @@ no, el servicio dice que no encuentra la información. Antes, los fragmentos que
 """
 
 import json
-import re
 from time import perf_counter
 from typing import Any, NamedTuple, Protocol
 
@@ -103,8 +102,11 @@ def generar(modelo: Modelo, prompt: Prompt) -> str:
 
 
 def revisar_citas(texto: str, fragmentos: list[dict[str, Any]]) -> dict[str, Any]:
-    """Comprueba que cada [n] exista en el contexto. No verifica que el texto sea fiel."""
-    numeros = sorted({int(n) for n in re.findall(r"\[(\d+)\]", texto)})
+    """Comprueba que cada número citado, en [n] o en [n, m], exista en el contexto.
+
+    No verifica que el texto sea fiel: eso lo hacen las reglas de fundamentación.
+    """
+    numeros = fundamentacion.numeros_citados(texto)
     disponibles = {f["cita"] for f in fragmentos}
     inexistentes = [n for n in numeros if n not in disponibles]
     return {

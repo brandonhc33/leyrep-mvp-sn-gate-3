@@ -52,6 +52,12 @@ def test_las_cifras_de_normas_articulos_y_citas_no_cuentan_como_cifras():
     assert codigos("Ley 20.920, artículo 3 [1]; DS 8/2019 [2].") == []
 
 
+def test_una_cita_multiple_no_cuenta_como_cifra():
+    # Con Gemini real, «[1, 2, 4]» bloqueaba respuestas correctas: 2 y 4 parecían cifras.
+    assert codigos("El productor enajena por primera vez [1, 2].") == []
+    assert codigos("Meta de la categoría B: 100 % [2, 1].") == []
+
+
 def test_responder_sin_fragmentos_no_tiene_respaldo():
     assert codigos("Los productores deben inscribirse.", fragmentos=[]) == ["sin_respaldo"]
 

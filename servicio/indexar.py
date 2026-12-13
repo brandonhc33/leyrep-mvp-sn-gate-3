@@ -9,6 +9,7 @@ import argparse
 import json
 import sys
 
+from servicio import config
 from servicio.normas import indice
 from servicio.normas.catalogo import NORMAS
 from servicio.normas.embeddings import EmbeddingsDePalabras, EmbeddingsGemini
@@ -29,6 +30,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.embeddings == "gemini" and not args.confirmar_consumo:
         print("Indexar con Gemini usa cuota: agrega --confirmar-consumo.", file=sys.stderr)
         return 2
+    if args.embeddings == "gemini":
+        config.leer_env_local()
     embeddings = EmbeddingsGemini() if args.embeddings == "gemini" else EmbeddingsDePalabras()
     try:
         resultado = indice.actualizar(embeddings)

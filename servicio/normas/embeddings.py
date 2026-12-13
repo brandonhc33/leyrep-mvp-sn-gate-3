@@ -7,6 +7,8 @@ completo sin depender de la red; no reemplaza a Gemini.
 import hashlib
 import math
 import re
+import sys
+import time
 import unicodedata
 
 from servicio import config
@@ -111,8 +113,36 @@ class EmbeddingsGemini:
             )
         return self._cliente
 
-    def embed_documents(self, textos: list[str]) -> list[list[float]]:
-        return self._obtener().embed_documents(textos)
+    def embed_documents(self, textos: list[str], *, dormir=time.sleep) -> list[list[float]]:
+        """Solo se usa al construir el índice: si se agota la cuota del minuto, espera.
+
+        Una consulta usa embed_query, que nunca espera: falla y el servicio lo dice.
+        """
+        for intento in range(ESPERAS_POR_CUOTA + 1):
+            try:
+                return self._obtener().embed_documents(textos)
+            except Exception as error:
+                espera = espera_por_cuota(error)
+                if espera is None or intento == ESPERAS_POR_CUOTA:
+                    raise
+                print(f"Cuota por minuto de Gemini agotada: espero {espera:.0f} s.", file=sys.stderr, flush=True)
+                dormir(espera)
+        raise AssertionError("inalcanzable")
 
     def embed_query(self, texto: str) -> list[float]:
         return self._obtener().embed_query(texto)
+
+
+# El plan gratuito de Gemini admite 100 embeddings por minuto y el corpus tiene 300
+# fragmentos: construir el índice de una vez agota la cuota a la tercera parte.
+ESPERAS_POR_CUOTA = 5
+ESPERA_MAXIMA = 65
+
+
+def espera_por_cuota(error: Exception) -> float | None:
+    """Los segundos que pide esperar un error de cuota; None si el error es otro."""
+    texto = str(error)
+    if "RESOURCE_EXHAUSTED" not in texto:
+        return None
+    pedido = re.search(r"retry in ([\d.]+)s", texto)
+    return min(float(pedido.group(1)) + 1, ESPERA_MAXIMA) if pedido else ESPERA_MAXIMA

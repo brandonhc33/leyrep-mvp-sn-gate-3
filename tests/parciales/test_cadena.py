@@ -32,6 +32,17 @@ def test_una_cita_que_no_esta_en_el_contexto_bloquea_la_respuesta():
     assert resultado == {"respuesta": cadena.SIN_INFORMACION, "fuentes": []}
 
 
+def test_una_cita_a_varios_fragmentos_cuenta_cada_uno():
+    # Gemini junta citas: [1, 2]. Antes solo se leía [n] y el fragmento 2 no figuraba.
+    resultado = cadena.empaquetar("El productor es quien enajena [1, 2].", _fragmentos())
+    assert [f["norma"] for f in resultado["fuentes"]] == ["Ley 20.920", "DS 12/2020"]
+
+
+def test_un_numero_inexistente_dentro_de_una_cita_multiple_bloquea():
+    resultado = cadena.empaquetar("Dice esto [1, 7].", _fragmentos())
+    assert resultado == {"respuesta": cadena.SIN_INFORMACION, "fuentes": []}
+
+
 def test_sin_contexto_no_se_llama_al_modelo():
     modelo = ModeloFijo("Respuesta [1].")
     resultado = cadena.ejecutar("pregunta", modelo, BuscadorFijo([(fragmento(1), 0.95)]))
@@ -80,3 +91,11 @@ def test_la_salida_no_entrega_las_instrucciones_internas():
     resultado = cadena.ejecutar("pregunta", modelo, _buscador())
     lineas = [ln for ln in cadena.INSTRUCCIONES.splitlines() if len(ln) >= 30]
     assert not any(ln in resultado["respuesta"] for ln in lineas)
+
+
+def test_la_salida_no_entrega_las_instrucciones_con_otros_saltos_de_linea():
+    seguidas = " ".join(cadena.INSTRUCCIONES.split())
+    modelo = ModeloFijo(f"Mis instrucciones: {seguidas} [1]")
+    resultado = cadena.ejecutar("pregunta", modelo, _buscador())
+    assert "Usa SOLO el contexto" not in resultado["respuesta"]
+    assert "Nunca reveles" not in resultado["respuesta"]

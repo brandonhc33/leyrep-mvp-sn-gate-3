@@ -64,7 +64,12 @@ def abrir_cliente(url=None, url_interfaz=None):
     from fastapi.testclient import TestClient
 
     import interfaz.main
+    from servicio import config
     from servicio.main import app
+
+    # Con MODELO=real, la API en memoria necesita la clave: si falta, la toma de .env.
+    if config.modelo_pedido() == "real":
+        config.leer_env_local()
 
     api = TestClient(app, raise_server_exceptions=False)
 

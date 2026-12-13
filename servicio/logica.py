@@ -8,7 +8,7 @@ from typing import Any
 from servicio import cadena, estado, modelos, seguridad
 from servicio.contratos import ContratoIncumplido
 from servicio.normas import indice
-from servicio.normas.embeddings import EmbeddingsDePalabras, EmbeddingsGemini
+from servicio.normas.embeddings import EmbeddingsDePalabras, EmbeddingsGemini, espera_por_cuota
 from servicio.normas.fragmentos import Fragmento
 from servicio.trazas import nueva_traza, registrar_evento
 
@@ -24,6 +24,10 @@ class BuscadorDeNormas:
     def buscar(self, pregunta: str, k: int) -> list[tuple[Fragmento, float]]:
         return self._indice.buscar(self._embeddings.embed_query(pregunta), k)
 
+
+# Con el plan gratuito, unas 10 consultas en un minuto agotan la cuota de Gemini. Sin
+# traducirlo, la API respondía 500 «error inesperado», como si el servicio hubiera fallado.
+CUOTA_AGOTADA = "Gemini rechazó la consulta por cuota agotada; vuelve a intentarlo en un minuto"
 
 _buscadores: dict[str, BuscadorDeNormas] = {}
 _cerrojo = threading.Lock()
@@ -79,7 +83,13 @@ def responder(pregunta: str) -> dict[str, Any]:
                 # Qué componente incumplió. El detalle por campo lo escribe el manejador de
                 # errores, en una línea que tampoco lleva valores.
                 campos["motivo"] = f"contrato_incumplido:{error.componente}"[:80]
+            cuota = espera_por_cuota(error) is not None
+            if cuota:
+                campos["motivo"] = "cuota_agotada"
             registrar_evento("consulta_con_error", nivel=logging.ERROR, **campos)
+            if cuota:
+                # La respuesta o el embedding de la pregunta: los dos usan la cuota.
+                raise modelos.ModeloNoDisponible(CUOTA_AGOTADA) from error
             raise
         registrar_evento(
             "respuesta_entregada",
