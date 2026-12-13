@@ -25,7 +25,9 @@ En construcción. Al 13 de diciembre de 2026:
   las respuestas sin respaldo y la fuga de datos, comprobadas con 13 ataques y
   7 alucinaciones hechas a propósito ([mitigaciones](docs/mitigaciones.md)), y
   una [matriz de riesgos](docs/matriz_riesgos.md) con 11 riesgos cuya
-  evidencia se ejecuta.
+  evidencia se ejecuta. Este README, comprobado con ocho reglas y con una
+  prueba en frío que lo sigue en un clon limpio; lo que le faltaba salió de un
+  [diario de fricción](docs/diario_de_friccion.md).
 - **Falta:** la medición con las 24 preguntas propias y la documentación de
   cierre. El plan por hitos está en la sección 5 de la
   [ficha](docs/ficha_diseno_funcional.md).
@@ -66,8 +68,14 @@ en [docs/mitigaciones.md](docs/mitigaciones.md).
 
 ## Limitaciones conocidas
 
-Cada una está en la [matriz de riesgos](docs/matriz_riesgos.md) con su
-decisión.
+Las que son riesgos del servicio están en la
+[matriz de riesgos](docs/matriz_riesgos.md) con su decisión.
+
+- **El modelo simulado no redacta.** Por omisión, la respuesta es el comienzo
+  de los fragmentos más cercanos, con su cita, y no una explicación: no es un
+  error. Ante una pregunta que las normas no cubren, «No encuentro esa
+  información en las normas indexadas.» es la respuesta esperada. Para una
+  respuesta redactada hace falta Gemini (`MODELO=real`).
 
 - **El registro de estado reconoce el producto por palabras sueltas.** Si la
   pregunta nombra un producto del registro, responde el registro y no se
@@ -95,13 +103,34 @@ decisión.
 
 ## Requisitos
 
-- Docker con Compose. Comprueba con `docker compose version`.
+- Docker con Compose, para el camino principal. Comprueba con
+  `docker compose version`.
 - Los puertos 8000 y 8080 libres en tu equipo. Si alguno está ocupado, se
-  cambia con una variable (ver «Configuración»).
+  cambia con una variable (ver «Configuración» y «Problemas frecuentes»).
 - Conexión a internet la primera vez, para descargar la imagen base y las
-  librerías.
-- Opcional, para ejecutar los verificadores y las pruebas: Python 3.12 y las
-  librerías de `requirements-dev.txt`.
+  librerías. Después, con el modelo simulado, no se usa la red.
+- Sin Docker, o para ejecutar las pruebas y los verificadores: Python 3.12, la
+  misma versión que usa la imagen.
+
+## Instalación para desarrollo
+
+Solo hace falta para ejecutar las pruebas o arrancar sin Docker. Desde la raíz
+del repositorio, la carpeta que contiene `servicio/` y `requirements-dev.txt`:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+```
+
+En fish la activación es `source .venv/bin/activate.fish`, y en Windows
+`.venv\Scripts\activate`. Sabes que el entorno está activo cuando el prompt
+empieza con `(.venv)`.
+
+`requirements-dev.txt` incluye `requirements.txt`, que es lo que usa el
+servicio, y agrega pytest, el cliente HTTP de las pruebas y las librerías que
+convierten los PDF de las normas. La instalación tarda unos minutos: trae el
+índice Chroma y sus dependencias.
 
 ## Configuración
 
@@ -120,8 +149,15 @@ Para cambiar algo:
 | `GEMINI_API_KEY` | Secreto | Clave de la API de Gemini, de Google AI Studio. Solo hace falta con el modelo real. Puede quedar vacía. |
 | `MODELO_GEMINI` | Configuración | Nombre del modelo de Gemini. Vacía usa `gemini-3.5-flash-lite`. |
 | `ENTORNO` | Configuración | Etiqueta que devuelve `/salud`: `desarrollo` (por omisión) o `produccion`. |
-| `PUERTO_API` | Configuración | Puerto de tu equipo para la API. Por omisión, 8000. |
-| `PUERTO_INTERFAZ` | Configuración | Puerto de tu equipo para la página web. Por omisión, 8080. |
+| `PUERTO_API` | Configuración | Puerto de tu equipo para la API con Docker. Por omisión, 8000. |
+| `PUERTO_INTERFAZ` | Configuración | Puerto de tu equipo para la página web con Docker. Por omisión, 8080. |
+| `DIRECTORIO_INDICE` | Configuración | Solo sin Docker: carpeta de los índices. Vacía usa `indice_normas/` en la raíz. |
+| `PROBAR_MODELO_REAL` | Configuración | Solo para las pruebas: `1` deja que las pruebas marcadas llamen a Gemini, si hay clave. Por omisión `0`, para no gastar cuota. |
+
+Sin Docker, el servicio lee estas variables del entorno de la terminal, no de
+`.env`. La excepción son los comandos que usan Gemini a mano, como
+`python -m verificacion.probar_modelo_real`, que toman la clave de `.env` si el
+entorno no la trae.
 
 Después de cambiar `.env`, vuelve a ejecutar el comando de arranque.
 
@@ -142,30 +178,95 @@ direcciones, accesibles solo desde tu equipo:
 - Página web: http://127.0.0.1:8080
 - API y su documentación interactiva: http://127.0.0.1:8000/docs
 
+**Sin Docker**, con la instalación para desarrollo y el entorno activo:
+
+```bash
+uvicorn servicio.main:app --port 8000
+```
+
+No hace falta un paso previo: el índice de normas se construye solo al
+arrancar, en `indice_normas/`, y queda para las siguientes veces. La API queda
+en http://127.0.0.1:8000. La página es opcional; para tenerla, en otra
+terminal:
+
+```bash
+API_URL=http://127.0.0.1:8000 uvicorn interfaz.main:app --port 8080
+```
+
 ## Cómo comprobar que funciona
 
-1. Ejecuta `docker compose ps`. Los servicios `api` e `interfaz` deben
-   aparecer con el estado `healthy`.
-2. Abre http://127.0.0.1:8080, escribe «¿Qué es un productor de un producto
+1. Con Docker, ejecuta `docker compose ps`. Los servicios `api` e `interfaz`
+   deben aparecer con el estado `healthy`.
+2. Comprueba que responde este servicio y no otro programa en el mismo puerto:
+
+   ```bash
+   curl -s http://127.0.0.1:8000/salud
+   ```
+
+   Debe devolver
+   `{"estado":"ok","entorno":"desarrollo","modelo":"sin clave","modelo_activo":"simulado"}`.
+   «sin clave» es lo normal con el modelo simulado.
+3. Abre http://127.0.0.1:8080, escribe «¿Qué es un productor de un producto
    prioritario?» y pulsa Preguntar. Debe aparecer una respuesta que empieza
    con «Respuesta simulada», y debajo una lista de fuentes que incluye
    «Ley 20.920, artículo 3».
-3. Pregunta «¿Cuál es el sueldo mínimo en Chile?». Debe responder «No
-   encuentro esa información en las normas indexadas.», sin fuentes.
-4. Lo mismo, sin navegador:
+4. Pregunta «¿Cuál es el sueldo mínimo en Chile?». Debe responder «No
+   encuentro esa información en las normas indexadas.», sin fuentes. Es lo
+   esperado: el servicio dice que no sabe cuando las normas no cubren la
+   pregunta.
+5. Lo mismo, sin navegador. `POST /consultas` recibe `{"pregunta": "..."}`, con
+   3 a 500 caracteres:
 
    ```bash
    curl -s -X POST http://127.0.0.1:8000/consultas -H "Content-Type: application/json" -d '{"pregunta": "¿Qué es un productor de un producto prioritario?"}'
    ```
 
-   Debe devolver un JSON con `respuesta`, `fuentes` y `traza_id`.
+   Debe devolver un JSON con `respuesta`, `fuentes` y `traza_id`. Sin la
+   cabecera `Content-Type`, responde 422 aunque el cuerpo esté bien.
+6. El estado normativo de un producto que no tiene norma indexada:
 
-Opcional, con Python 3.12 y `pip install -r requirements-dev.txt` en un
-entorno virtual. Cada comando termina con una línea «N de N»:
+   ```bash
+   curl -s http://127.0.0.1:8000/estado/pilas
+   ```
+
+   Los identificadores válidos son `aceites-lubricantes`, `baterias`,
+   `textiles`, `aparatos-electricos-y-electronicos` y `pilas`. Otro responde
+   404 con `no_encontrado`.
+
+## Cómo detener
+
+Con Docker:
+
+```bash
+docker compose down
+```
+
+Elimina los contenedores y la red. Las imágenes quedan construidas; para
+borrarlas también, `docker compose down --rmi all`.
+
+Sin Docker, pulsa Ctrl+C en la terminal de uvicorn (y en la de la página, si
+la arrancaste).
+
+## Pruebas
+
+Con la instalación para desarrollo y desde la raíz del repositorio:
+
+```bash
+python -m pytest -q
+```
+
+Debe terminar con «passed» y algunas «skipped»: las que usan Docker o Gemini
+se saltan si no se piden. No necesitan red, clave ni el servicio en marcha.
+
+Los verificadores comprueban cada entrega. Cada uno termina con una línea
+«N de N»:
 
 | Comando | Qué comprueba | Necesita |
 | --- | --- | --- |
 | `python -m pytest -q` | Las pruebas de la API, la interfaz, las normas y cada componente. | Nada en marcha. |
+| `python -m verificacion.verificar_readme` | Ocho reglas de este README: secciones, variables, comandos, rutas, puertos, secretos, versión de Python y pruebas. | Nada en marcha. |
+| `python -m verificacion.probar_en_frio` | Sigue este README en un clon limpio: instala, ejecuta las pruebas, arranca sin Docker y pregunta. Con `--puerto`, usa otro puerto si el 8000 está ocupado. | Todo guardado en git, red para instalar y unos minutos. |
+| `python -m verificacion.contar_friccion` | Las fricciones del [diario de fricción](docs/diario_de_friccion.md) por sección. Con `--readme README.md`, que este README tenga cada sección. | Nada en marcha. |
 | `python -m verificacion.verificar_servicio` | Los criterios de aceptación CA-01 a CA-05. | Nada en marcha. |
 | `python -m verificacion.verificar_dockerfile` | Siete reglas del `Dockerfile`. Con `interfaz/Dockerfile` como argumento, las de la interfaz. | Nada en marcha. |
 | `python -m verificacion.buscar_secretos` | Que no haya claves en el repositorio. Con el nombre de una imagen como argumento, tampoco en ella. | Git. |
@@ -199,56 +300,6 @@ Resultados de hoy que no son «N de N»:
 - `ejecutar_matriz` cumple 14 de 17 escenarios: los otros 3 son limitaciones
   declaradas, y `verificar_matriz` da 6 de 6.
 
-## Cómo detener
-
-```bash
-docker compose down
-```
-
-Elimina los contenedores y la red. Las imágenes quedan construidas; para
-borrarlas también, `docker compose down --rmi all`.
-
-## Problemas frecuentes
-
-- **«Bind for 127.0.0.1:8000 failed: port is already allocated» o «address
-  already in use».** Otro programa usa el puerto. Detenlo, o elige otro puerto
-  en `.env` (por ejemplo `PUERTO_API=8010`) y vuelve a arrancar. La API queda
-  entonces en ese puerto. Con el 8080 pasa lo mismo y se cambia con
-  `PUERTO_INTERFAZ`.
-- **`/salud` dice «sin clave».** Es lo normal con el modelo simulado. Solo
-  importa si pediste `MODELO=real`.
-- **El servicio `api` queda en `unhealthy` tras poner `MODELO=real`.** Falta
-  `GEMINI_API_KEY` en `.env`: el servicio responde 503 en vez de inventar.
-  Mira el motivo con `curl -s http://127.0.0.1:8000/salud`. Para ejecutar de
-  todos modos con un reemplazo declarado, agrega `PERMITIR_RESPALDO=1`.
-- **Con `MODELO=real`, las consultas responden 503 con
-  `indice_no_disponible`.** La imagen solo trae el índice del modelo simulado.
-  El de Gemini usa cuota de tu clave y se construye aparte, con
-  `docker compose exec api python -m servicio.indexar --embeddings gemini --confirmar-consumo`.
-  Se pierde al recrear el contenedor. Este camino no se ha probado.
-- **La página dice «No se pudo contactar a la API».** La API no está
-  disponible. Revisa `docker compose ps` y `docker compose logs api`.
-- **Cambié el código y no se nota.** La imagen no se actualiza sola: vuelve a
-  ejecutar `docker compose up -d --build`.
-
-## Desarrollo sin contenedores
-
-Con Python 3.12 (probado con 3.12.13), desde la raíz del repositorio:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
-uvicorn servicio.main:app --port 8000
-```
-
-El índice de normas se construye solo al arrancar, en `indice_normas/`. Para
-la página, en otra terminal:
-
-```bash
-API_URL=http://127.0.0.1:8000 uvicorn interfaz.main:app --port 8080
-```
-
 Con el servicio en marcha, la tabla de casos se ejecuta desde fuera y deja su
 registro en [docs/registro_pruebas.md](docs/registro_pruebas.md):
 
@@ -266,17 +317,83 @@ preguntas propias, que todavía no existen.
 `python -m verificacion.diagnostico "una pregunta"` recorre la cadena paso a
 paso y muestra qué entrega cada componente.
 
+## Problemas frecuentes
+
+- **«Bind for 127.0.0.1:8000 failed: port is already allocated» o «address
+  already in use».** Otro programa usa el puerto. Detenlo, o elige otro
+  puerto. Con Docker, en `.env` (por ejemplo `PUERTO_API=8010`) y vuelve a
+  arrancar; con el 8080 pasa lo mismo y se cambia con `PUERTO_INTERFAZ`. Sin
+  Docker, cambia el número en el comando: `uvicorn servicio.main:app --port 8010`.
+  La API queda entonces en ese puerto.
+- **El puerto responde, pero «Not Found» o algo que no se parece a este
+  servicio.** Contesta otro programa en ese puerto. Comprueba con
+  `curl -s http://127.0.0.1:8000/salud`, que debe devolver `"estado":"ok"`.
+- **`/salud` dice «sin clave».** Es lo normal con el modelo simulado. Solo
+  importa si pediste `MODELO=real`.
+- **`ModuleNotFoundError: No module named 'servicio'`** (o `verificacion`). No
+  estás en la raíz del repositorio o el entorno virtual no está activo.
+- **El servicio `api` queda en `unhealthy` tras poner `MODELO=real`.** Falta
+  `GEMINI_API_KEY` en `.env`: el servicio responde 503 en vez de inventar.
+  Mira el motivo con `curl -s http://127.0.0.1:8000/salud`. Para ejecutar de
+  todos modos con un reemplazo declarado, agrega `PERMITIR_RESPALDO=1`.
+- **Con `MODELO=real`, las consultas responden 503 con
+  `indice_no_disponible`.** La imagen solo trae el índice del modelo simulado.
+  El de Gemini usa cuota de tu clave y se construye aparte, con
+  `docker compose exec api python -m servicio.indexar --embeddings gemini --confirmar-consumo`.
+  Se pierde al recrear el contenedor. Este camino no se ha probado.
+- **Con `MODELO=real`, una consulta responde 503 «cuota agotada».** El plan
+  gratuito de Gemini admite unas 10 respuestas por minuto. Espera un minuto.
+- **La página dice «No se pudo contactar a la API».** La API no está
+  disponible. Revisa `docker compose ps` y `docker compose logs api`.
+- **Cambié el código y no se nota.** La imagen no se actualiza sola: vuelve a
+  ejecutar `docker compose up -d --build`.
+
+## Decisiones técnicas
+
+Cada una dice qué se decidió, por qué y qué cuesta. El detalle está en la
+[ficha de diseño](docs/ficha_diseno_funcional.md).
+
+- **Responder solo desde tres normas oficiales, citando el artículo.** Quien
+  debe cumplir la Ley REP necesita saber de dónde sale cada respuesta. El
+  costo: lo que esas normas no dicen recibe «No encuentro esa información».
+- **Modelo simulado por omisión.** Las pruebas, la demostración y la revisión
+  no dependen de red, clave ni cuota. El costo: no redacta ni entiende, y su
+  respuesta es el comienzo de los fragmentos más cercanos. Gemini se activa
+  con `MODELO=real`.
+- **Fallar a la vista antes que responder con otro modelo.** Con `MODELO=real`
+  y sin clave o sin cuota, el servicio responde 503. El respaldo solo entra con
+  `PERMITIR_RESPALDO=1`, y `/salud` lo declara. El costo: sin clave no hay
+  respuestas.
+- **Índice por palabras, local.** Es repetible, no usa clave y queda construido
+  en la imagen. El costo: no entiende el sentido (escenarios MP-15 y MP-17 en
+  Limitaciones). Con Gemini se usa otro índice, de embeddings, que gasta cuota.
+- **Un registro de estado para los productos sin norma indexada.** El estado
+  de aceites, baterías, textiles, aparatos eléctricos y pilas cambia con actos
+  que no son artículos de ley; se responde desde un registro con fecha y
+  enlace. El costo: reconoce el producto por palabras (MP-16) y se actualiza a
+  mano.
+- **Defensa en capas, no solo instrucciones.** Un filtro revisa la entrada,
+  otro los fragmentos, otro la salida, y unas reglas descartan lo que los
+  fragmentos no respaldan. Los registros guardan longitudes y conteos, nunca
+  la pregunta. El costo: las reglas son mecánicas y no ven todo.
+- **Dos contenedores, solo desde tu equipo.** La interfaz solo llama a la API
+  y no tiene la clave. Los puertos se publican en 127.0.0.1 porque el servicio
+  no tiene autenticación. El costo: no está listo para publicarse en una red.
+- **Los verificadores van en `verificacion/` y se ejecutan con `python -m`.**
+  Las actividades del programa los dejan en la raíz; aquí son más de 40 y se
+  separan del servicio.
+
 ## Estructura del repositorio
 
 | Ruta | Contenido |
 | --- | --- |
 | `servicio/` | La API: rutas (`servicio/main.py`), contrato (`servicio/esquemas.py`), errores, configuración, cadena de respuesta (`servicio/cadena.py`), modelos y registros sin contenido. |
 | `servicio/normas/` | Catálogo de normas, corte en fragmentos, embeddings e índice Chroma. |
-| `interfaz/` | La página web y su imagen. Solo habla con la API. |
+| `interfaz/` | La página web y su imagen. Solo habla con la API, y es opcional: la API funciona sin ella. |
 | `datos/` | Las normas del corpus y el registro de estado. Su procedencia está en [datos/README.md](datos/README.md). |
 | `ingesta/` | Los programas que convierten el PDF oficial de cada norma en el texto que lee el servicio. |
 | `tests/` | Pruebas por HTTP y por componente (`tests/parciales/`). |
-| `verificacion/` | Tabla de casos, escenarios de extremo a extremo y comprobaciones ejecutables de cada entrega. |
+| `verificacion/` | Tabla de casos, escenarios de extremo a extremo y comprobaciones ejecutables de cada entrega, que se ejecutan con `python -m` (la sección «Pruebas» dice qué hace cada una). No hacen falta para usar el servicio. |
 | `docs/` | Diseño, registros, las matrices de pruebas y de riesgos y, más adelante, la defensa. El índice está en [docs/README.md](docs/README.md). |
 | `Dockerfile`, `compose.yaml`, `.env.example` | La imagen de la API, la composición de los dos servicios y las variables que acepta. |
 

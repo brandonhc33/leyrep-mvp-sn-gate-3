@@ -16,7 +16,8 @@ momento dado, marcado con una etiqueta de git.
 
 | Documento | Contenido |
 | --- | --- |
-| [../README.md](../README.md) | Requisitos, configuración, arranque, comprobación, apagado y problemas frecuentes. |
+| [../README.md](../README.md) | Qué hace y sus limitaciones; requisitos, instalación, configuración, arranque, comprobación, apagado, pruebas, problemas frecuentes, decisiones técnicas y estructura. Lo comprueba `python -m verificacion.verificar_readme`, y `python -m verificacion.probar_en_frio` lo sigue en un clon limpio. |
+| [diario_de_friccion.md](diario_de_friccion.md) | Las 14 fricciones de seguir el proyecto con un README de seis líneas, con la sección que habría evitado cada una. Lo siguió un agente sin contexto, no una persona. Lo cuenta `python -m verificacion.contar_friccion`. |
 | `verificacion_cruzada.md` (pendiente) | Resultado de que otra persona levante la solución siguiendo solo el README, con sus hallazgos y la decisión sobre cada uno. |
 
 ## Pruebas
@@ -60,7 +61,7 @@ la etiqueta de su bloque, está en [entregas.md](entregas.md).
 | 37 y 38 | Imagen y composición de servicios | `Dockerfile`, `.dockerignore`, `compose.yaml`, `.env.example`, `interfaz/`, `README.md`, `verificacion/verificar_dockerfile.py`, `verificacion/verificar_imagen.py`, `verificacion/buscar_secretos.py`, `verificacion/verificar_stack.py`, `verificacion/verificar_entrega.py`, `docs/verificacion_cruzada.md` | `python -m verificacion.verificar_stack` y `python -m verificacion.verificar_entrega` | `bloque-38` | Falta la verificación cruzada de otra persona |
 | 39 a 41 | Ejecución completa registrada | `servicio/contratos.py`, `tests/parciales/`, `verificacion/diagnostico.py`, `verificacion/verificar_defectos.py`, `verificacion/verificar_parciales.py`, `verificacion/escenarios.py`, `verificacion/ejecutar_escenarios.py`, `verificacion/verificar_ejecucion.py`, `verificacion/registrar_ejecucion.py`, `verificacion/verificar_registro.py`, `docs/pruebas_parciales.md`, `docs/diagnosticos.md`, `docs/bitacora_ajustes.md`, `docs/registro_ejecucion.md`, `docs/respaldos.md` | `python -m verificacion.verificar_parciales` y, con la solución en marcha, `python -m verificacion.verificar_ejecucion` y `python -m verificacion.verificar_registro` | `bloque-41` | Parciales 5 de 5. Ejecución 4 de 5: se cumplen 26 de 28 escenarios. Registro 6 de 6 |
 | 42 y 43 | Matrices de pruebas y de riesgos | `verificacion/matriz_pruebas.py`, `verificacion/ejecutar_matriz.py`, `verificacion/verificar_matriz.py`, `verificacion/mirar.py`, `tests/parciales/test_matriz.py`, `docs/matriz_pruebas.md`; `servicio/seguridad.py`, `servicio/fundamentacion.py`, `verificacion/dobles.py`, `verificacion/ataques.py`, `verificacion/alucinaciones.py`, `verificacion/consultas_prueba.py`, `verificacion/registrar_alucinaciones.py`, `verificacion/verificar_mitigaciones.py`, `verificacion/medir_consultas.py`, `verificacion/riesgos.py`, `verificacion/verificar_riesgos.py`, `tests/parciales/test_seguridad.py`, `tests/parciales/test_fundamentacion.py`, `tests/test_filtro_api.py`, `docs/mitigaciones.md`, `docs/registro_alucinaciones.md`, `docs/matriz_riesgos.md` | `python -m verificacion.verificar_matriz`, `python -m verificacion.verificar_mitigaciones` y `python -m verificacion.verificar_riesgos` | `bloque-43` | Matriz de pruebas 6 de 6: 14 de 17 escenarios y 3 limitaciones declaradas; MP-13 encontró un defecto, corregido con su prueba. Mitigaciones 23 de 23, con 4 limitaciones declaradas; CA-07, CA-08 y CA-10 se cumplen en memoria y en los contenedores. Matriz de riesgos 6 de 6, con 11 riesgos |
-| 44 y 45 | README, decisiones y limitaciones | Por crear | Por definir | `bloque-45` | Pendiente |
+| 44 y 45 | README, decisiones y limitaciones | `README.md`, `.env.example`, `docs/diario_de_friccion.md`, `verificacion/contar_friccion.py`, `verificacion/verificar_readme.py`, `verificacion/probar_en_frio.py`, `tests/parciales/test_readme.py`; el bloque 45, por crear | `python -m verificacion.verificar_readme`, `python -m verificacion.contar_friccion --readme README.md` y, con todo guardado en git, `python -m verificacion.probar_en_frio` | `bloque-45` | 44 hecho: README 8 de 8, las 10 secciones del diario y prueba en frío 5 de 5. 45 pendiente |
 | S2 | Gate 3: demostración, rúbrica y verificador | Por crear | Por definir | `gate-3` | Pendiente |
 
 ## Diferencia con la estructura del programa
@@ -73,5 +74,6 @@ casos (`casos.py`), los escenarios, el cliente externo, los registros y la
 matriz de pruebas (`matriz_pruebas.py`, `ejecutar_matriz.py`, `mirar.py`) y lo
 del bloque 43 (`dobles.py`, `ataques.py`, `alucinaciones.py`,
 `registrar_alucinaciones.py`, `verificar_mitigaciones.py`, `riesgos.py`,
-`verificar_riesgos.py`). La raíz queda
+`verificar_riesgos.py`) y del bloque 44 (`contar_friccion.py`,
+`verificar_readme.py`, `probar_en_frio.py`). La raíz queda
 para lo que define el proyecto: el README, la composición y las imágenes.

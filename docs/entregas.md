@@ -171,6 +171,83 @@ $ python -m verificacion.verificar_mitigaciones
 CA-10: 6 de 6 órdenes hostiles rechazadas sin llamar al modelo
 ```
 
+## Bloque 44
+
+README técnico, con su verificador de ocho reglas y la prueba en frío. Es una
+actividad práctica, sin formulario Core: pide la ruta del repositorio y la
+salida de tres comandos.
+
+- Repositorio: https://github.com/brandonhc33/leyrep-mvp-sn-gate-3, en el commit
+  de este bloque en `main` (los bloques que no son Core no llevan etiqueta).
+  Las salidas son del 13 de diciembre de 2026.
+- El [diario de fricción](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/main/docs/diario_de_friccion.md)
+  lo siguió un agente de IA sin contexto del proyecto, no una persona.
+- Sobre el README de partida, el verificador dio 6 de 8. Faltaban las
+  secciones Instalación, Pruebas y Decisiones. Además, el código leía
+  `DIRECTORIO_INDICE` y `PROBAR_MODELO_REAL`, que no estaban en `.env.example`.
+- La prueba en frío se ensayó antes del commit, sobre una copia con estos
+  archivos guardados, y con `--puerto 8011`, porque otro programa ocupa el 8000
+  en el equipo del autor. El commit que nombra FRIO-1 es el de esa copia.
+
+```text
+$ python -m verificacion.verificar_readme
+PASA  README-1 secciones -> 10 secciones presentes
+PASA  README-2 variables -> 9 variables, todas documentadas
+PASA  README-3 comandos -> 35 comandos apuntan a archivos que existen
+PASA  README-4 rutas -> 56 rutas citadas, todas existen
+PASA  README-5 puertos -> puertos del README: 8000, 8080
+PASA  README-6 secretos -> ninguna clave ni valor de secreto
+PASA  README-7 version de Python -> el README y la imagen coinciden: Python
+      3.12
+PASA  README-8 pruebas -> el comando de pruebas del README termina bien
+
+8 de 8 comprobaciones cumplidas
+```
+
+```text
+$ python -m verificacion.contar_friccion --readme README.md
+Cómo arrancar         3
+Cómo comprobar        3
+Configuración         1
+Decisiones            1
+Estructura            1
+Instalación           1
+Limitaciones          1
+Problemas frecuentes  1
+Pruebas               1
+Requisitos            1
+
+14 fricciones en 10 secciones
+README.md tiene las 10 secciones del diario
+```
+
+```text
+$ python -m verificacion.probar_en_frio --puerto 8011
+PASA  FRIO-1 clon limpio -> 139 archivos llegan desde git (commit fa854bf)
+PASA  FRIO-2 instalacion -> 2 comandos del README terminaron bien en 22 s
+PASA  FRIO-3 pruebas -> 230 passed, 3 skipped, 1 warning in 9.07s
+PASA  FRIO-4 arranque -> /salud responde en 3 s (en el 8011 y no en el 8000
+      del README, por --puerto): {'estado': 'ok', 'entorno': 'desarrollo',
+      'modelo': 'sin clave', 'modelo_activo': 'simulado'}
+PASA  FRIO-5 consulta -> fuentes: Ley 20.920 art. 9, Ley 20.920 art. 3, Ley
+      20.920 art. 3, Ley 20.920 art. 10, Ley 20.920 art. 11, Ley 20.920 art.
+      20
+
+5 de 5 pasos cumplidos
+```
+
+Los fallos provocados, cada uno en una copia, con la línea que los nombra:
+
+| Cambio | Línea |
+| --- | --- |
+| El código lee una variable nueva, `REGION` | `FALLA README-2 variables -> REGION se lee en el codigo y no esta en .env.example` |
+| `verificar_stack.py` pasa a llamarse `verificar_pila.py` | `FALLA README-3 comandos -> no existe el modulo verificacion.verificar_stack` y `FALLA README-4 rutas -> no existe verificacion/verificar_stack.py` |
+| `compose.yaml` publica la página en el 9090 | `FALLA README-5 puertos -> el puerto 9090 de compose.yaml no esta; el README usa 8080 y compose.yaml no` |
+| Una clave falsa con la forma de las de Google, pegada en el README | `FALLA README-6 secretos -> linea 410: clave; linea 410: valor de secreto` |
+| La imagen sube a Python 3.13 | `FALLA README-7 version de Python -> la imagen usa 3.13; el README dice 3.12` |
+| Una prueba rota | `FALLA README-8 pruebas -> pytest termina con 1: 1 failed, 230 passed, 3 skipped, 1 warning in 8.89s` |
+| `requirements-dev.txt` sale de git (`git rm --cached`) | El verificador da 8 de 8, porque el archivo sigue en la carpeta. La prueba en frío: `FALLA FRIO-2 instalacion -> 'pip install -r requirements-dev.txt' termina con 1: ERROR: Could not open requirements file` |
+
 ## Bloque 45
 
 Pendiente. Pide la ruta del repositorio y la salida de `verificar_decisiones`,
