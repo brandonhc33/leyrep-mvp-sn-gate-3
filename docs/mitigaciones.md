@@ -134,16 +134,17 @@ La matriz está en [matriz_riesgos.md](matriz_riesgos.md): 13 riesgos, de los
 que 2 quedan parciales y 5 aceptados, cada uno con su nota. Su verificador
 ejecuta la evidencia de cada riesgo. En el bloque 45 se revisó con la prueba
 con Gemini y la prueba de transferencia: R-06 sube, y se suman R-12 y R-13.
-Salida del 13 de diciembre de 2026:
+Después, la medición de las 24 preguntas propias sumó un caso a R-09 y tres a
+R-11, con una prueba que los fija. Salida del 13 de diciembre de 2026:
 
 ```text
 $ python -m verificacion.verificar_riesgos
 PASA  RIE-1 estructura -> 13 riesgos completos
 PASA  RIE-2 residual coherente -> ninguna mitigación sube ni deja igual el riesgo
-PASA  RIE-3 evidencia -> 38 evidencias ejecutadas, todas como se declaró
-PASA  RIE-4 limitaciones -> 11 limitaciones, cada una cubierta por un riesgo
+PASA  RIE-3 evidencia -> 40 evidencias ejecutadas, todas como se declaró
+PASA  RIE-4 limitaciones -> 15 limitaciones, cada una cubierta por un riesgo
 PASA  RIE-5 supervisión -> los riesgos altos que quedan tienen supervisión
-PASA  RIE-6 registro vigente -> registro de la matriz 9f685de70e8a
+PASA  RIE-6 registro vigente -> registro de la matriz dc728f2fc3d6
 
 6 de 6 comprobaciones cumplidas
 ```

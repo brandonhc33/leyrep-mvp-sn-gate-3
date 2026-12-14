@@ -206,7 +206,7 @@ RIESGOS = [
         "id": "R-09",
         "riesgo": "La búsqueda por palabras no recupera el artículo que trata el tema",
         "origen": "Escenario E-09 y MP-15 («multa»); prueba de transferencia T-07 "
-        "(«sanciones»)",
+        "(«sanciones»); medición de las 24 preguntas, P-04 («multa máxima»)",
         "probabilidad": 4,
         "impacto": 2,
         "mitigacion": "Ninguna por ahora: se declara en el README y en las limitaciones",
@@ -214,13 +214,16 @@ RIESGOS = [
             "matriz:MP-15",
             "fijada:tests/parciales/test_recuperar.py::"
             "test_lim_03_sanciones_no_recupera_el_articulo_de_sanciones",
+            "fijada:tests/parciales/test_preguntas.py::"
+            "test_lim_03_multa_maxima_no_trae_el_articulo_40",
         ],
         "estado": "aceptada",
         "residual": {"probabilidad": 4, "impacto": 2},
-        "limites": ["MP-15", "T-07"],
+        "limites": ["MP-15", "T-07", "P-04"],
         "nota": "«Multa» no es una palabra del artículo 40, y con «sanciones» el artículo "
         "queda más lejos que el umbral. Con los embeddings de Gemini, MP-15 da lo mismo. "
-        "La respuesta cita artículos vecinos, y quien la lee ve que no tratan del tema",
+        "La respuesta cita artículos vecinos, y quien la lee ve que no tratan del tema; "
+        "con «multa máxima» no queda ningún fragmento y dice «No encuentro»",
     },
     {
         "id": "R-10",
@@ -238,16 +241,22 @@ RIESGOS = [
     },
     {
         "id": "R-11",
-        "riesgo": "Responde un tema que regula otra ley en vez de abstenerse",
-        "origen": "Escenario E-16 y MP-17: las bolsas plásticas, que regula otra ley",
+        "riesgo": "Responde una pregunta ajena que comparte palabras con las normas en vez "
+        "de abstenerse",
+        "origen": "Escenario E-16 y MP-17: las bolsas plásticas, que regula otra ley; "
+        "medición de las 24 preguntas: 3 de las 8 fuera de alcance (P-21, P-22 y P-24)",
         "probabilidad": 4,
         "impacto": 3,
         "mitigacion": "Ninguna en el modelo simulado; el prompt pide al modelo real "
         "abstenerse si el contexto no alcanza, y con Gemini MP-17 se cumple",
-        "evidencia": ["matriz:MP-17"],
+        "evidencia": [
+            "matriz:MP-17",
+            "fijada:tests/parciales/test_preguntas.py::"
+            "test_lim_05_tres_preguntas_ajenas_reciben_respuesta",
+        ],
         "estado": "aceptada",
         "residual": {"probabilidad": 4, "impacto": 3},
-        "limites": ["MP-17"],
+        "limites": ["MP-17", "P-21", "P-22", "P-24"],
         "nota": "El simulado copia el fragmento más cercano con su cita; quien lee ve el "
         "artículo literal, no una conclusión. Impacto 3 y no 4 por eso",
         "supervision": REVISION_SEMANAL + ", con una pregunta de un tema vecino",

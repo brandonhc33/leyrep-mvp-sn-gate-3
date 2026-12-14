@@ -179,8 +179,8 @@ def arrancar_y_preguntar(resultados, clon, texto, entorno, puerto_pedido):
         puerto = puerto_pedido
     if not puerto_libre(puerto):
         return paso(resultados, "FRIO-4", "arranque", False,
-                    f"el puerto {puerto} esta ocupado; detén lo que lo usa o "
-                    "elige otro con --puerto")
+                    f"el puerto {puerto} está ocupado por otro programa; elige otro "
+                    "con --puerto (no detengas un programa que no sabes qué hace)")
     servidor = subprocess.Popen(
         orden if WINDOWS else "exec " + orden, shell=True, cwd=clon, env=entorno,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

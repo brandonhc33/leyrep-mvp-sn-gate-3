@@ -32,10 +32,14 @@ En construcción. Al 13 de diciembre de 2026:
   [prueba de transferencia](docs/prueba_transferencia.md): un lector sin
   contexto llegó a la primera respuesta solo con este README y esa referencia.
   Las [decisiones técnicas](docs/decisiones.md) y las
-  [limitaciones](docs/limitaciones.md), comprobadas contra el código.
-- **Falta:** la medición con las 24 preguntas propias y la documentación de
-  cierre. El plan por hitos está en la sección 5 de la
-  [ficha](docs/ficha_diseno_funcional.md).
+  [limitaciones](docs/limitaciones.md), comprobadas contra el código. La
+  [verificación cruzada](docs/verificacion_cruzada.md) del despliegue, hecha
+  por un agente sin contexto con solo este README, y la
+  [medición de las 24 preguntas propias](docs/medicion_preguntas.md), que
+  cumple CA-11.
+- **Falta:** el cierre del Gate 3: el guion de la defensa, el ensayo de la
+  demostración y el verificador del Gate. El plan por hitos está en la sección 5
+  de la [ficha](docs/ficha_diseno_funcional.md).
 - **Modelo real:** Gemini se probó fuera de los contenedores con las 10
   consultas de prueba y la matriz de pruebas. Encontró cinco problemas que el
   simulado no mostraba; cuatro están corregidos con su prueba y uno queda
@@ -157,7 +161,7 @@ Para cambiar algo:
 | --- | --- | --- |
 | `MODELO` | Configuración | `simulado` (por omisión) o `real`, que usa Gemini. |
 | `PERMITIR_RESPALDO` | Configuración | `1` permite que un respaldo, igual al modelo simulado, atienda cuando se pidió `MODELO=real` y falta la clave. `/salud` lo muestra como `respaldo`. Por omisión `0`: sin el modelo real, el servicio falla a la vista. |
-| `GEMINI_API_KEY` | Secreto | Clave de la API de Gemini, de Google AI Studio. Solo hace falta con el modelo real. Puede quedar vacía. |
+| `GEMINI_API_KEY` | Secreto | Clave de la API de Gemini. Se crea con una cuenta de Google en https://aistudio.google.com/apikey. Solo hace falta con el modelo real. Puede quedar vacía. |
 | `MODELO_GEMINI` | Configuración | Nombre del modelo de Gemini. Vacía usa `gemini-3.5-flash-lite`. |
 | `ENTORNO` | Configuración | Etiqueta que devuelve `/salud`: `desarrollo` (por omisión) o `produccion`. |
 | `PUERTO_API` | Configuración | Puerto de tu equipo para la API con Docker. Por omisión, 8000. |
@@ -293,6 +297,7 @@ Los verificadores comprueban cada entrega. Cada uno termina con una línea
 | `python -m verificacion.verificar_matriz` | Que la matriz tiene los tres tipos, cubre los requisitos imprescindibles, su registro está vigente y sus fallas están declaradas. | Nada en marcha. |
 | `python -m verificacion.verificar_mitigaciones` | 13 ataques, 7 alucinaciones y 3 fugas contra el servicio en memoria, con modelos de prueba que se portan mal; incluye CA-08 y CA-10. Con `--solo-salida`, sin el filtro de entrada. | Nada en marcha. |
 | `python -m verificacion.registrar_alucinaciones` | Qué alucinaciones ve el detector y qué decisión tiene cada una que escapa. Con `--escribir`, deja el registro. | Nada en marcha. |
+| `python -m verificacion.medir_preguntas` | CA-11: las 24 preguntas propias, en memoria y con el modelo simulado, y que las que no cumplen sean las limitaciones declaradas. Con `--escribir`, deja el [registro](docs/medicion_preguntas.md). | Nada en marcha. |
 | `python -m verificacion.medir_consultas` | CA-07: los tiempos de las 10 consultas de prueba. Con `--url`, contra la solución en marcha; con `--registros`, revisa además un archivo de registros (CA-08). | Nada en marcha. |
 | `python -m verificacion.riesgos` | La matriz de riesgos ordenada por lo que queda. Con `--escribir`, deja el registro. | Nada en marcha. |
 | `python -m verificacion.verificar_riesgos` | Que la matriz de riesgos es coherente y que la evidencia de cada riesgo se cumple al ejecutarla. | Git. |
@@ -307,8 +312,6 @@ verificacion.ejecutar_escenarios`): leen los puertos de la composición.
 
 Resultados de hoy que no son «N de N»:
 
-- `verificar_entrega`, 6 de 7: falta la verificación cruzada, que debe
-  escribir otra persona.
 - `verificar_ejecucion`, 4 de 5: se cumplen 26 de los 28 escenarios.
 - `verificar_registro`, 5 de 6: el registro de ejecución es del 10 de
   diciembre y el código cambió después; se regenera al cierre.
@@ -316,7 +319,9 @@ Resultados de hoy que no son «N de N»:
   declaradas, y `verificar_matriz` da 6 de 6.
 
 Con el servicio en marcha, la tabla de casos se ejecuta desde fuera y deja su
-registro en [docs/registro_pruebas.md](docs/registro_pruebas.md):
+registro en [docs/registro_pruebas.md](docs/registro_pruebas.md). Necesita la
+instalación para desarrollo, con el entorno activo, aunque el servicio corra en
+Docker:
 
 ```bash
 python -m verificacion.cliente_externo http://127.0.0.1:8000
@@ -326,8 +331,8 @@ python -m verificacion.registrar_pruebas http://127.0.0.1:8000
 `python -m verificacion.medir_umbral` comprueba que el modelo simulado separa
 las preguntas que las normas cubren de las ajenas. El margen es estrecho: la
 pregunta ajena más cercana queda a 0,802 de distancia y el umbral es 0,80. No
-mide si el fragmento recuperado es el correcto: eso se medirá con las 24
-preguntas propias, que todavía no existen.
+mide si el fragmento recuperado es el correcto: eso lo mide `medir_preguntas`
+con las 24 preguntas propias, escritas después de fijar el umbral.
 
 `python -m verificacion.diagnostico "una pregunta"` recorre la cadena paso a
 paso y muestra qué entrega cada componente.
@@ -423,8 +428,10 @@ las alternativas descartadas, está en [docs/decisiones.md](docs/decisiones.md).
 
 ## Verificación cruzada
 
-Pendiente. Otra persona debe levantar la solución siguiendo solo este README
-y dejar su registro en la carpeta de documentos.
+Hecha el 13 de diciembre de 2026, en dos pasadas: un agente de IA sin contexto,
+no una persona, levantó, comprobó y apagó la solución siguiendo solo este
+README. Los seis criterios pasan. Sus hallazgos y la decisión sobre cada uno
+están en [docs/verificacion_cruzada.md](docs/verificacion_cruzada.md).
 
 ## Procedencia
 

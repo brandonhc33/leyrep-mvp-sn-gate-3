@@ -5,8 +5,8 @@ Uso:
 
 Se ejecuta desde la raíz del repositorio. Las limitaciones no se leen del documento
 para saber cuáles hay: se preguntan al código (ataques, sondas, matriz de pruebas,
-prueba de transferencia y prueba con el modelo real), y el documento tiene que
-registrarlas todas.
+prueba de transferencia, prueba con el modelo real y medición de las 24 preguntas), y
+el documento tiene que registrarlas todas.
 
 Adaptado de la actividad del bloque 45.
 """
@@ -20,6 +20,7 @@ from verificacion import riesgos, transferencia
 from verificacion.alucinaciones import SONDAS
 from verificacion.ataques import ATAQUES
 from verificacion.ejecutar_matriz import cargar
+from verificacion.preguntas_propias import LIMITACIONES as LIMITACIONES_PREGUNTAS
 from verificacion.probar_modelo_real import LIMITACIONES as LIMITACIONES_MODELO_REAL
 
 DECISIONES = Path("docs/decisiones.md")
@@ -85,6 +86,7 @@ def declaradas():
         if o["causa"] == "producto"
     }
     origenes |= {f"modelo_real:{g['id']}" for g in LIMITACIONES_MODELO_REAL}
+    origenes |= {f"preguntas:{p['id']}" for p in LIMITACIONES_PREGUNTAS}
     return origenes
 
 

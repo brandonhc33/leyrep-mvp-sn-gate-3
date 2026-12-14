@@ -61,8 +61,15 @@ Imagen de la API, composición de los dos servicios y procedimiento en el README
 - Repositorio: https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/tree/bloque-38 (commit `48a1066`).
 - La actividad pide el commit y el push con la verificación cruzada y sin el
   `.env`.
-- Falta la verificación cruzada: debe escribirla otra persona que levante la
-  solución siguiendo solo el README (ENT-6).
+- La verificación cruzada se hizo después de la etiqueta, el 13 de diciembre
+  de 2026, y está en
+  [verificacion_cruzada.md](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/main/docs/verificacion_cruzada.md).
+  La hizo un agente de IA sin contexto, no un compañero, porque el proyecto es
+  individual (D-10). Los seis criterios pasan en las dos pasadas. De sus ocho
+  hallazgos se aceptaron tres, arreglados en el README; la segunda pasada,
+  desde un clon nuevo, comprobó los dos primeros arreglos. Las salidas de abajo
+  son las de la etiqueta, salvo la última, que es la de `verificar_entrega` con
+  la verificación cruzada.
 - ENT-4 falla en esta etiqueta: el README de ese commit ya nombraba archivos que
   llegaron en los bloques 39 a 41. En el estado actual del repositorio ENT-4
   pasa.
@@ -102,6 +109,21 @@ FALLA ENT-6 verificación cruzada registrada -> no existe docs/verificacion_cruz
 PASA  ENT-7 sin secretos -> 5 de 5 comprobaciones cumplidas
 
 5 de 7 comprobaciones cumplidas
+```
+
+Con la verificación cruzada, el 13 de diciembre de 2026:
+
+```text
+$ python -m verificacion.verificar_entrega
+PASA  ENT-1 composición con dos servicios -> servicios ['api', 'interfaz'] con depends_on
+PASA  ENT-2 README con las secciones -> las 6 secciones están
+PASA  ENT-3 variables explicadas -> el README explica ['MODELO', 'PERMITIR_RESPALDO', 'GEMINI_API_KEY', 'MODELO_GEMINI', 'ENTORNO', 'PUERTO_API', 'PUERTO_INTERFAZ', 'DIRECTORIO_INDICE', 'PROBAR_MODELO_REAL']
+PASA  ENT-4 archivos citados existen -> existen los 69 archivos que cita
+PASA  ENT-5 puertos documentados -> el README documenta los puertos ['8000', '8080']
+PASA  ENT-6 verificación cruzada registrada -> 6 criterios y 8 hallazgos
+PASA  ENT-7 sin secretos -> 5 de 5 comprobaciones cumplidas
+
+7 de 7 comprobaciones cumplidas
 ```
 
 ## Bloque 41
