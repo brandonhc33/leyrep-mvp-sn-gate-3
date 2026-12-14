@@ -288,9 +288,9 @@ RIESGOS = [
         "estado": "aceptada",
         "residual": {"probabilidad": 5, "impacto": 2},
         "limites": ["G-01"],
-        "nota": "Quien pregunta recibe «No encuentro» y no una cita falsa: la regla hace "
-        "su trabajo con un artículo que el contexto no trae. Bloquear de más se prefiere "
-        "a citar mal (D-03 y D-06)",
+        "nota": "Quien pregunta recibe «No encuentro» y no una cita falsa: la regla "
+        "bloquea, como debe, un artículo que el contexto no trae. Se prefiere bloquear "
+        "de más a citar mal (D-06)",
         "supervision": REVISION_SEMANAL + ", contando las respuestas que bloquea la regla "
         "de artículos",
     },

@@ -4,9 +4,10 @@ Qué pide cada formulario de entrega Core y dónde está en este repositorio. Ca
 sección enlaza la etiqueta de su bloque, que es el estado del repositorio al
 entregar, y copia la salida de sus verificadores.
 
-Las salidas son del 12 de diciembre de 2026. Las de los bloques 34 a 41 se
-obtuvieron sobre una copia de su etiqueta (`git clone --branch bloque-NN`), no
-sobre el estado actual. Las que usan Docker se ejecutaron con `PUERTO_API=8010`.
+Las salidas de los bloques 34 a 43 son del 12 de diciembre de 2026, y las de
+los bloques 44 y 45, del 13. Las de los bloques 34 a 41 se obtuvieron sobre
+una copia de su etiqueta (`git clone --branch bloque-NN`), no sobre el estado
+actual. Las que usan Docker se ejecutaron con `PUERTO_API=8010`.
 
 En el formulario de cada bloque basta el enlace a su sección de este archivo.
 
@@ -263,20 +264,28 @@ un commit cada una; la etiqueta marca la última.
   son del 13 de diciembre de 2026.
 - Archivos: [referencia de la API](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/api.md),
   [prueba de transferencia](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/prueba_transferencia.md),
-  [decisiones](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/decisiones.md)
-  y [limitaciones](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/limitaciones.md).
+  [decisiones](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/decisiones.md),
+  [limitaciones](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/limitaciones.md)
+  y [matriz de riesgos](https://github.com/brandonhc33/leyrep-mvp-sn-gate-3/blob/bloque-45/docs/matriz_riesgos.md).
 - La prueba de transferencia la hizo un agente de IA sin contexto, una
   instancia nueva en cada pasada, y no un compañero: el proyecto es individual.
   Así lo dice `LECTOR`. Sus tiempos son del agente y no se comparan con los de
   una persona.
-- La primera pasada ya cumplió la meta: el README venía corregido por el
-  diario de fricción del bloque 44. Aun así dejó tres arreglos de
-  documentación, hechos en el generador y en el README, y una limitación. La
-  segunda pasada encontró dos limitaciones más. Las tres están en
-  `docs/limitaciones.md`, y cada una tiene una prueba que la fija.
+- La primera pasada ya cumplió la meta, porque el diario de fricción del
+  bloque 44 había corregido el README. Aun así dejó tres arreglos de
+  documentación, hechos en el generador y en el README, y una limitación
+  nueva: con el modelo simulado no se ve la parte del fragmento que responde
+  (LIM-06). La segunda pasada partió de un clon con esos arreglos. Encontró
+  otro caso de LIM-06 y uno nuevo de LIM-03: al preguntar por «sanciones», la
+  búsqueda no recupera el artículo que las establece. Las dos limitaciones
+  están en `docs/limitaciones.md`, y cada una tiene una prueba que la fija.
 - La matriz de riesgos se revisó con la prueba con Gemini y la de
-  transferencia: R-06 sube a 5 antes de mitigar y a 4 después, R-09 suma el
-  caso de «sanciones», y se agregan R-12 y R-13.
+  transferencia, y pasa de 11 a 13 riesgos: 2 parciales, 5 aceptados y 6
+  verificados. La probabilidad de R-06 sube a 5 antes de mitigar y a 4
+  después, porque una respuesta con un artículo mal atribuido ya pasó con las
+  reglas activas: su riesgo residual queda en 16, crítico, con una revisión a
+  mano cada viernes. R-09 suma el caso de «sanciones», y se agregan R-12
+  (LIM-06) y R-13 (LIM-07).
 
 ```text
 $ python -m verificacion.generar_api_md
@@ -326,7 +335,7 @@ PASA  RIE-2 residual coherente -> ninguna mitigación sube ni deja igual el ries
 PASA  RIE-3 evidencia -> 38 evidencias ejecutadas, todas como se declaró
 PASA  RIE-4 limitaciones -> 11 limitaciones, cada una cubierta por un riesgo
 PASA  RIE-5 supervisión -> los riesgos altos que quedan tienen supervisión
-PASA  RIE-6 registro vigente -> registro de la matriz bd7a44a1a226
+PASA  RIE-6 registro vigente -> registro de la matriz 9f685de70e8a
 
 6 de 6 comprobaciones cumplidas
 ```

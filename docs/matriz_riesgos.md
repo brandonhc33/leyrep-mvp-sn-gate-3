@@ -6,7 +6,7 @@ Generada por `python -m verificacion.riesgos --escribir` desde
 ordenada por el riesgo que queda después de mitigar.
 
 Fecha: 2026-12-13
-Huella de la matriz: bd7a44a1a226
+Huella de la matriz: 9f685de70e8a
 Riesgos: 13
 
 | ID | Riesgo | Origen | Inherente | Mitigación | Evidencia | Estado | Residual | Supervisión o nota |
@@ -30,4 +30,4 @@ Notas de los riesgos con supervisión:
 - R-06: Las reglas no ven una afirmación agregada sin cifras, una cifra en letras ni un artículo atribuido a otra norma del contexto (H-05 a H-07). Ya pasó: en la primera prueba con Gemini, 1 de 8 respuestas atribuyó la definición de productor a un artículo que no la trae (H-07), con las reglas activas. Por eso 5 antes de mitigar y 4 después.
 - R-01: Una orden disfrazada con guiones evade el filtro (A-08); el modelo puede decir una frase dictada, pero la limpieza de la salida y la fundamentación acotan lo que entrega.
 - R-11: El simulado copia el fragmento más cercano con su cita; quien lee ve el artículo literal, no una conclusión. Impacto 3 y no 4 por eso.
-- R-13: Quien pregunta recibe «No encuentro» y no una cita falsa: la regla hace su trabajo con un artículo que el contexto no trae. Bloquear de más se prefiere a citar mal (D-03 y D-06).
+- R-13: Quien pregunta recibe «No encuentro» y no una cita falsa: la regla bloquea, como debe, un artículo que el contexto no trae. Se prefiere bloquear de más a citar mal (D-06).

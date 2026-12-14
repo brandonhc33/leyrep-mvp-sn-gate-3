@@ -143,7 +143,7 @@ PASA  RIE-2 residual coherente -> ninguna mitigación sube ni deja igual el ries
 PASA  RIE-3 evidencia -> 38 evidencias ejecutadas, todas como se declaró
 PASA  RIE-4 limitaciones -> 11 limitaciones, cada una cubierta por un riesgo
 PASA  RIE-5 supervisión -> los riesgos altos que quedan tienen supervisión
-PASA  RIE-6 registro vigente -> registro de la matriz bd7a44a1a226
+PASA  RIE-6 registro vigente -> registro de la matriz 9f685de70e8a
 
 6 de 6 comprobaciones cumplidas
 ```
