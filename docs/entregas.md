@@ -578,10 +578,10 @@ confirma el evaluador.
 probó con el asistente de WhatsApp y el chat de leyrep.cl que LeyREP ya tiene.
 
 **Después de la entrega: el README para la docencia.** El README se ordenó
-para que lo lea quien evalúa: un índice con sus 16 secciones numeradas, en tres
+para que lo lea quien evalúa: un índice con sus secciones numeradas, en tres
 grupos (conocer el proyecto, usarlo y revisarlo); el estado con la tabla de
-entregables, el resultado del verificador y las siguientes etapas; y el
-diagrama de arquitectura junto a lo que hace la API. Corrige tres cosas que ya
+entregables y el resultado del verificador; y el diagrama de arquitectura junto
+a lo que hace la API. Corrige tres cosas que ya
 no eran ciertas: el paso de la página en «Cómo comprobar que funciona», que
 venía de antes del chat; la fuente de la página, que es Atkinson Hyperlegible
 Next; y que el informe del Gate dijera cómo cerrar NC-1, que no lo dice.
@@ -589,3 +589,7 @@ Next; y que el informe del Gate dijera cómo cerrar NC-1, que no lo dice.
 como su sección, con dos pruebas nuevas; por ellas el guion y la presentación
 dicen 357 pruebas. Como el README cambió fuera de `docs/`, la ejecución se
 volvió a registrar y el informe del Gate se escribió de nuevo sobre ese commit.
+En un segundo commit, los próximos pasos, que estaban al final del estado y no
+aparecían en el índice, pasaron a una sección propia, la 6; el README quedó con
+17 secciones, y la evidencia se registró otra vez. La etiqueta `gate-3` se movió
+al último commit de evidencia, para que quien la abra vea este README.

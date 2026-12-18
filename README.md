@@ -18,23 +18,24 @@ en otro repositorio.
 3. [Qué hace y cómo funciona](#3-qué-hace-y-cómo-funciona)
 4. [Decisiones técnicas](#4-decisiones-técnicas)
 5. [Limitaciones conocidas](#5-limitaciones-conocidas)
+6. [Próximos pasos](#6-próximos-pasos)
 
 **Usarlo**
 
-6. [Requisitos](#6-requisitos)
-7. [Instalación para desarrollo](#7-instalación-para-desarrollo)
-8. [Configuración](#8-configuración)
-9. [Cómo arrancar](#9-cómo-arrancar)
-10. [Cómo comprobar que funciona](#10-cómo-comprobar-que-funciona)
-11. [Cómo detener](#11-cómo-detener)
-12. [Problemas frecuentes](#12-problemas-frecuentes)
+7. [Requisitos](#7-requisitos)
+8. [Instalación para desarrollo](#8-instalación-para-desarrollo)
+9. [Configuración](#9-configuración)
+10. [Cómo arrancar](#10-cómo-arrancar)
+11. [Cómo comprobar que funciona](#11-cómo-comprobar-que-funciona)
+12. [Cómo detener](#12-cómo-detener)
+13. [Problemas frecuentes](#13-problemas-frecuentes)
 
 **Revisarlo**
 
-13. [Pruebas](#13-pruebas)
-14. [Estructura del repositorio](#14-estructura-del-repositorio)
-15. [Verificación cruzada](#15-verificación-cruzada)
-16. [Procedencia](#16-procedencia)
+14. [Pruebas](#14-pruebas)
+15. [Estructura del repositorio](#15-estructura-del-repositorio)
+16. [Verificación cruzada](#16-verificación-cruzada)
+17. [Procedencia](#17-procedencia)
 
 ## 1. La demo en video
 
@@ -84,8 +85,8 @@ Prototipo terminado para el Gate 3. La versión entregada está en la etiqueta
 | --- | --- |
 | Problema, requerimientos, arquitectura y plan | La [ficha de diseño funcional](docs/ficha_diseno_funcional.md) y su [diagrama](docs/diagrama_arquitectura.png) |
 | La API, el RAG sobre tres normas y la página web | `servicio/` e `interfaz/`; cada ruta, en la [referencia de la API](docs/api.md) |
-| Los dos contenedores | `Dockerfile`, `interfaz/Dockerfile` y `compose.yaml`, que se levantan con un comando ([9. Cómo arrancar](#9-cómo-arrancar)) |
-| Pruebas | Las pruebas automáticas y los verificadores ([13. Pruebas](#13-pruebas)), la [matriz de pruebas](docs/matriz_pruebas.md) y la [ejecución completa](docs/registro_ejecucion.md) en los contenedores |
+| Los dos contenedores | `Dockerfile`, `interfaz/Dockerfile` y `compose.yaml`, que se levantan con un comando ([10. Cómo arrancar](#10-cómo-arrancar)) |
+| Pruebas | Las pruebas automáticas y los verificadores ([14. Pruebas](#14-pruebas)), la [matriz de pruebas](docs/matriz_pruebas.md) y la [ejecución completa](docs/registro_ejecucion.md) en los contenedores |
 | Seguridad y riesgos | Las [mitigaciones](docs/mitigaciones.md), probadas con 13 ataques y 7 alucinaciones hechas a propósito, y la [matriz de riesgos](docs/matriz_riesgos.md), con 13 riesgos |
 | Calidad de las respuestas | La [medición de las 24 preguntas propias](docs/medicion_preguntas.md), la [prueba con Gemini](docs/prueba_modelo_real.md) y la [comparación de modelos](docs/comparacion_modelos.md) |
 | Decisiones y limitaciones | Las [decisiones técnicas](docs/decisiones.md) y las [limitaciones](docs/limitaciones.md), comprobadas contra el código |
@@ -105,11 +106,13 @@ contenedores, que cuenta para el criterio no compensable NC-1, cumple 26 de los
 pregunta sobre bolsas plásticas, que regula otra ley. Fallan con el modelo
 simulado, porque su búsqueda compara palabras y no sentido; las dos fallas están
 declaradas (LIM-03 y LIM-05), y los ajustes que se probaron, en la
-[bitácora de ajustes](docs/bitacora_ajustes.md).
+[bitácora de ajustes](docs/bitacora_ajustes.md). Cerrarlo es el primero de los
+[próximos pasos](#6-próximos-pasos).
 
 **Requerimientos.** Se cumplen los 11 criterios de aceptación, de CA-01 a
 CA-11. De los requerimientos deseables, RF-06 está hecho: la página es un chat.
-RF-07, RF-08 y RF-09 quedan para la siguiente etapa.
+RF-07, RF-08 y RF-09 quedan para los
+[próximos pasos](#6-próximos-pasos).
 
 **Modelo real.** Gemini se probó con las 10 consultas de prueba y la matriz de
 pruebas, fuera y dentro de los contenedores. Encontró cinco problemas que el
@@ -122,28 +125,6 @@ declarado. Una comparación de cinco configuraciones eligió el modelo de la dem
 hizo como autorrevisión, y lo que el programa pide a un compañero (el diario de
 fricción, la prueba de transferencia, la verificación cruzada y la lectura del
 guion) lo hizo un agente de IA sin contexto, y así se declara.
-
-**Siguientes etapas.** Lo que queda abierto, en orden. El detalle, junto con la
-integración al asistente que LeyREP ya tiene, está en los
-[próximos pasos](docs/proximos_pasos.md).
-
-1. **Cerrar NC-1 con el modelo real.** Repetir en los contenedores, con
-   Gemini, los 28 escenarios, entre ellos E-09 y E-16, y las 24 preguntas
-   propias.
-2. **Buscar por sentido.** La búsqueda por palabras del modo sin clave causa
-   LIM-03 y LIM-05. Un glosario se probó y se descartó (iteración 12 de la
-   bitácora); buscar por significado queda para la versión 2.
-3. **Partir las normas sin perder de quién es cada obligación (LIM-08).**
-   Repetir el encabezado de un artículo largo en cada uno de sus fragmentos.
-4. **Los requerimientos deseables que faltan.** Un panel de estado de solo
-   lectura (RF-07), el DS 22/2025 y la Res. Ex. 240/2022 en el corpus (RF-08),
-   y que una persona apruebe cada norma nueva antes de que el servicio la use
-   (RF-09).
-5. **Antes de abrirlo al público.** Autenticación y un límite de consultas por
-   persona (D-07), y una persona que revise cada semana una muestra de
-   respuestas reales contra lo que citan (R-06).
-6. **Integrarlo con el asistente de LeyREP** en leyrep.cl y WhatsApp: una sola
-   base de normas, las mismas reglas y la cita en cada respuesta.
 
 ## 3. Qué hace y cómo funciona
 
@@ -282,19 +263,43 @@ Cada una, con su origen, su efecto y lo que se decidió, está en
   obliga a los sistemas de gestión, se atribuyó al productor (LIM-08,
   [comparación de modelos](docs/comparacion_modelos.md)).
 
-## 6. Requisitos
+## 6. Próximos pasos
+
+Lo que queda abierto, en orden. El detalle, junto con la integración al
+asistente que LeyREP ya tiene, está en
+[docs/proximos_pasos.md](docs/proximos_pasos.md).
+
+1. **Cerrar NC-1 con el modelo real.** Repetir en los contenedores, con
+   Gemini, los 28 escenarios, entre ellos E-09 y E-16, y las 24 preguntas
+   propias.
+2. **Buscar por sentido.** La búsqueda por palabras del modo sin clave causa
+   LIM-03 y LIM-05. Un glosario se probó y se descartó (iteración 12 de la
+   bitácora); buscar por significado queda para la versión 2.
+3. **Partir las normas sin perder de quién es cada obligación (LIM-08).**
+   Repetir el encabezado de un artículo largo en cada uno de sus fragmentos.
+4. **Los requerimientos deseables que faltan.** Un panel de estado de solo
+   lectura (RF-07), el DS 22/2025 y la Res. Ex. 240/2022 en el corpus (RF-08),
+   y que una persona apruebe cada norma nueva antes de que el servicio la use
+   (RF-09).
+5. **Antes de abrirlo al público.** Autenticación y un límite de consultas por
+   persona (D-07), y una persona que revise cada semana una muestra de
+   respuestas reales contra lo que citan (R-06).
+6. **Integrarlo con el asistente de LeyREP** en leyrep.cl y WhatsApp: una sola
+   base de normas, las mismas reglas y la cita en cada respuesta.
+
+## 7. Requisitos
 
 - Docker con Compose, para el camino principal. Comprueba con
   `docker compose version`.
 - Los puertos 8000 y 8080 libres en tu equipo. Si alguno está ocupado, se
-  cambia con una variable (ver [8. Configuración](#8-configuración) y
-  [12. Problemas frecuentes](#12-problemas-frecuentes)).
+  cambia con una variable (ver [9. Configuración](#9-configuración) y
+  [13. Problemas frecuentes](#13-problemas-frecuentes)).
 - Conexión a internet la primera vez, para descargar la imagen base y las
   librerías. Después, con el modelo simulado, no se usa la red.
 - Sin Docker, o para ejecutar las pruebas y los verificadores: Python 3.12, la
   misma versión que usa la imagen.
 
-## 7. Instalación para desarrollo
+## 8. Instalación para desarrollo
 
 Solo hace falta para ejecutar las pruebas o arrancar sin Docker. Desde la raíz
 del repositorio, la carpeta que contiene `servicio/` y `requirements-dev.txt`:
@@ -314,7 +319,7 @@ servicio, y agrega pytest, el cliente HTTP de las pruebas y las librerías que
 convierten los PDF de las normas. La instalación tarda unos minutos: trae el
 índice Chroma y sus dependencias.
 
-## 8. Configuración
+## 9. Configuración
 
 No hace falta configurar nada para arrancar: sin archivo `.env`, la solución
 usa el modelo simulado en los puertos 8000 y 8080.
@@ -344,7 +349,7 @@ entorno no la trae.
 
 Después de cambiar `.env`, vuelve a ejecutar el comando de arranque.
 
-## 9. Cómo arrancar
+## 10. Cómo arrancar
 
 Desde la raíz del repositorio:
 
@@ -376,7 +381,7 @@ terminal:
 API_URL=http://127.0.0.1:8000 uvicorn interfaz.main:app --port 8080
 ```
 
-## 10. Cómo comprobar que funciona
+## 11. Cómo comprobar que funciona
 
 1. Con Docker, ejecuta `docker compose ps`. Los servicios `api` e `interfaz`
    deben aparecer con el estado `healthy`.
@@ -417,7 +422,7 @@ API_URL=http://127.0.0.1:8000 uvicorn interfaz.main:app --port 8080
    `textiles`, `aparatos-electricos-y-electronicos` y `pilas`. Otro responde
    404 con `no_encontrado`.
 
-## 11. Cómo detener
+## 12. Cómo detener
 
 Con Docker:
 
@@ -431,7 +436,7 @@ borrarlas también, `docker compose down --rmi all`.
 Sin Docker, pulsa Ctrl+C en la terminal de uvicorn (y en la de la página, si
 la arrancaste).
 
-## 12. Problemas frecuentes
+## 13. Problemas frecuentes
 
 - **«Bind for 127.0.0.1:8000 failed: port is already allocated» o «address
   already in use».** Otro programa usa el puerto. Elige otro puerto (no
@@ -475,7 +480,7 @@ la arrancaste).
 - **Cambié el código y no se nota.** La imagen no se actualiza sola: vuelve a
   ejecutar `docker compose up -d --build`.
 
-## 13. Pruebas
+## 14. Pruebas
 
 Con la instalación para desarrollo y desde la raíz del repositorio:
 
@@ -535,7 +540,7 @@ Resultados de hoy que no son «N de N»:
   anterior: la ejecución es una de las fuentes del criterio no compensable
   NC-1, que no se compensa con el resto del puntaje. El
   [informe del Gate 3](docs/gate3.md) muestra cada criterio; cerrarlo es la
-  primera de las [siguientes etapas](#2-estado-y-entregables).
+  primero de los [próximos pasos](#6-próximos-pasos).
 - `verificar_registro` da 6 de 6 en el commit de la evidencia del Gate 3. Si
   después cambia algo fuera de `docs/`, da 5 de 6 hasta que se vuelve a
   registrar la ejecución, con la solución en marcha:
@@ -562,7 +567,7 @@ con las 24 preguntas propias, escritas después de fijar el umbral.
 `python -m verificacion.diagnostico "una pregunta"` recorre la cadena paso a
 paso y muestra qué entrega cada componente.
 
-## 14. Estructura del repositorio
+## 15. Estructura del repositorio
 
 | Ruta | Contenido |
 | --- | --- |
@@ -572,18 +577,18 @@ paso y muestra qué entrega cada componente.
 | `datos/` | Las normas del corpus y el registro de estado. Su procedencia está en [datos/README.md](datos/README.md). |
 | `ingesta/` | Los programas que convierten el PDF oficial de cada norma en el texto que lee el servicio. |
 | `tests/` | Pruebas por HTTP y por componente (`tests/parciales/`). |
-| `verificacion/` | Tabla de casos, escenarios de extremo a extremo y comprobaciones ejecutables de cada entrega, que se ejecutan con `python -m` ([13. Pruebas](#13-pruebas) dice qué hace cada una). No hacen falta para usar el servicio. |
+| `verificacion/` | Tabla de casos, escenarios de extremo a extremo y comprobaciones ejecutables de cada entrega, que se ejecutan con `python -m` ([14. Pruebas](#14-pruebas) dice qué hace cada una). No hacen falta para usar el servicio. |
 | `docs/` | Diseño, registros, las matrices de pruebas y de riesgos, el guion, la presentación y el video de la defensa, el informe del Gate 3 y las imágenes de este README (`docs/img/`). El índice está en [docs/README.md](docs/README.md). |
 | `Dockerfile`, `compose.yaml`, `.env.example` | La imagen de la API, la composición de los dos servicios y las variables que acepta. |
 
-## 15. Verificación cruzada
+## 16. Verificación cruzada
 
 Hecha el 13 de diciembre de 2026, en dos pasadas: un agente de IA sin contexto,
 no una persona, levantó, comprobó y apagó la solución siguiendo solo este
 README. Los seis criterios pasan. Sus hallazgos y la decisión sobre cada uno
 están en [docs/verificacion_cruzada.md](docs/verificacion_cruzada.md).
 
-## 16. Procedencia
+## 17. Procedencia
 
 - Las normas del corpus son textos oficiales y públicos. No hay datos de
   empresas ni de personas.
