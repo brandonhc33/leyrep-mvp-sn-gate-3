@@ -3,13 +3,13 @@
 Uso:
     python -m verificacion.medir_guion
 
-Se ejecuta desde la raíz del repositorio. Comprueba ocho reglas sobre
+Se ejecuta desde la raíz del repositorio. Comprueba nueve reglas sobre
 docs/defensa.md: las cinco partes y sus minutos, que cada parte quepa en su tiempo
 a 130 palabras por minuto, que cada identificador citado exista, que la parte de
 riesgos nombre los de mayor riesgo residual, que las cifras coincidan con las del
 proyecto, que cada tecnología nombrada esté en el código o la configuración, la
-tabla de diapositivas, y que no queden pendientes ni secretos. Termina con código
-0 solo si se cumplen todas.
+tabla de diapositivas, que la demo liste los mismos pasos que ensayo_demo, y que no
+queden pendientes ni secretos. Termina con código 0 solo si se cumplen todas.
 
 Adaptado de la actividad del bloque S2 (unidad 3.7). Además de R, D, LIM, T y A,
 reconoce los identificadores de las alucinaciones (H), la matriz de pruebas (MP),
@@ -35,9 +35,11 @@ GUION = Path("docs/defensa.md")
 DECISIONES = Path("docs/decisiones.md")
 LIMITACIONES = Path("docs/limitaciones.md")
 PALABRAS_POR_MINUTO = 130
-MINUTOS_TOTALES = 8
+# El curso fija 8 minutos y 8 diapositivas. Esta defensa usa 9 de cada uno: la parte
+# de riesgos tiene un minuto y una diapositiva más, para mostrar la matriz completa.
+MINUTOS_TOTALES = 9
 CLAVES = ("problema", "arquitectura", "riesgos", "demo", "cierre")
-MAX_DIAPOSITIVAS = 8
+MAX_DIAPOSITIVAS = 9
 TECNOLOGIAS = (
     "FastAPI", "Docker", "Gemini", "Chroma", "LangChain", "LangGraph", "Redis",
     "PostgreSQL", "Kubernetes", "uvicorn", "pydantic",
@@ -230,6 +232,22 @@ def diapositivas(texto):
     return True, f"{len(filas)} diapositivas cubren las 5 secciones"
 
 
+def demo_coincide(texto):
+    """La demo del guion y la que se ensaya son la misma: mismos pasos, mismo orden."""
+    from verificacion import ensayo_demo  # aquí: ensayo_demo importa de este módulo
+
+    listados = re.findall(r"^- (PASO-\d+) (.+)$", cuerpo_de(texto, "demo"), re.M)
+    if not listados:
+        return False, "la sección Demo no lista pasos PASO-n"
+    reales = [(p["id"], p["titulo"]) for p in ensayo_demo.PASOS]
+    if len(listados) != len(reales):
+        return False, f"el guion lista {len(listados)} pasos y la demo tiene {len(reales)}"
+    for (id_g, t_g), (id_d, t_d) in zip(listados, reales):
+        if id_g != id_d or normal(t_g.strip()) != normal(t_d):
+            return False, f"{id_g} dice '{t_g.strip()}' y la demo '{id_d} {t_d}'"
+    return True, f"los {len(reales)} pasos coinciden con ensayo_demo"
+
+
 def pendientes_y_secretos(texto):
     if PENDIENTE.search(texto):
         return False, "quedan marcas de pendiente en el guion"
@@ -246,7 +264,8 @@ def comprobaciones(texto):
         ("GUION-5", "cifras", cifras(texto)),
         ("GUION-6", "tecnologías", tecnologias(texto)),
         ("GUION-7", "diapositivas", diapositivas(texto)),
-        ("GUION-8", "pendientes y secretos", pendientes_y_secretos(texto)),
+        ("GUION-8", "demo", demo_coincide(texto)),
+        ("GUION-9", "pendientes y secretos", pendientes_y_secretos(texto)),
     ]
 
 

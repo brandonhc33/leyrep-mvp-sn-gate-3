@@ -24,6 +24,7 @@ from verificacion.alucinaciones import SONDAS
 from verificacion.ataques import ATAQUES
 from verificacion import transferencia
 from verificacion.ejecutar_matriz import abrir_cliente, cargar, ejecutar
+from verificacion.comparar_modelos import LIMITACIONES as LIMITACIONES_COMPARACION
 from verificacion.preguntas_propias import LIMITACIONES as LIMITACIONES_PREGUNTAS
 from verificacion.probar_modelo_real import LIMITACIONES as LIMITACIONES_MODELO_REAL
 from verificacion.verificar_mitigaciones import FUGAS, contener_alucinaciones, correr_ataque
@@ -160,6 +161,7 @@ def limitaciones_en_codigo():
     en_codigo |= {o["id"] for o in transferencia.OBSERVACIONES if o["causa"] == "producto"}
     en_codigo |= {g["id"] for g in LIMITACIONES_MODELO_REAL}
     en_codigo |= {p["id"] for p in LIMITACIONES_PREGUNTAS}
+    en_codigo |= {c["id"] for c in LIMITACIONES_COMPARACION}
     return en_codigo
 
 

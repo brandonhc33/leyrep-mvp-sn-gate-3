@@ -40,6 +40,18 @@ def nombre_modelo_real() -> str:
     return _variable("MODELO_GEMINI", "gemini-3.5-flash-lite")
 
 
+NIVELES_DE_RAZONAMIENTO = ("minimal", "low", "medium", "high")
+
+
+def razonamiento_modelo_real() -> str:
+    """Cuánto razona Gemini antes de responder. Vacía deja el que trae cada modelo.
+
+    Más razonamiento suele dar mejores respuestas, pero más lentas y caras. Ver
+    `docs/comparacion_modelos.md`.
+    """
+    return _variable("RAZONAMIENTO_GEMINI", "").lower()
+
+
 def modelo_configurado() -> bool:
     """Dice si hay clave, nunca cuál es."""
     return bool(os.environ.get("GEMINI_API_KEY", "").strip())
@@ -53,7 +65,7 @@ def clave_modelo() -> str:
     return clave
 
 
-VARIABLES_DE_GEMINI = ("GEMINI_API_KEY", "MODELO_GEMINI")
+VARIABLES_DE_GEMINI = ("GEMINI_API_KEY", "MODELO_GEMINI", "RAZONAMIENTO_GEMINI")
 
 
 def leer_env_local(ruta: Path | None = None) -> list[str]:

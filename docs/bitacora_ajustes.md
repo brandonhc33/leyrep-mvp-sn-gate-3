@@ -42,6 +42,7 @@ Medida el 4 de diciembre de 2026, antes de tocar nada:
 | 9 | E-11 (empate) | componente: índice | La búsqueda pide 5 fragmentos de más y ordena los empates de distancia por identificador, para que el último puesto no dependa de cómo se construyó el índice. E-11 deja de pasar: el empate se resuelve a favor del artículo 45 del DS 12/2020. Se conserva porque sin esto la cifra cambia de una construcción a otra | 19 de 21 | 18 de 21 | conservar |
 | 10 | E-11 | configuración: fragmentos recuperados | La cadena recupera 6 fragmentos en vez de 5, para que una pregunta sobre dos temas reciba contexto de ambos. Con 8, E-12 mezclaba normas (medido fuera de los contenedores) | 18 de 21 | 19 de 21 | conservar |
 | 11 | Ninguno: se añaden controles | escenarios: controles | Siete escenarios de control (E-22 a E-28), escritos después de ajustar y con preguntas que no se usaron para ajustar. Los siete pasaron en su primera ejecución. No se cambió el servicio | 19 de 21 | 26 de 28 | conservar |
+| 12 | E-09 | componente: búsqueda (glosario) | Un glosario amplía la pregunta con los términos de las normas: «Ley REP» con «responsabilidad extendida del productor» y «multa» con «sanciones». Con «multa» pasa E-09, pero la pregunta propia P-23 («¿Qué multa tiene pasarse una luz roja?») pasa a citar el artículo 40 de la ley. Con «REP» deja de pasar E-05: las palabras agregadas pesan más que «fiscaliza». Medido el 18 de diciembre de 2026, en memoria y directo a la API. Se revirtió; buscar por significado queda para la versión 2 ([próximos pasos](proximos_pasos.md)) | 26 de 28 | 27 de 28 | descartar |
 
 ## Estado al cerrar
 
@@ -59,7 +60,14 @@ correctas y el servicio no las cumple con el modelo simulado:
 
 Qué se haría: repetir los 28 escenarios con el modelo real (Gemini), cuyos
 embeddings comparan significado y cuyo prompt le pide decir que no hay
-información suficiente. Ese modo no se ha probado.
+información suficiente. Se probó el 18 de diciembre, una vez, por la página y
+dentro de los contenedores, con `gemini-3.5-flash` y razonamiento low (D-11):
+25 de 28, uno menos que con el simulado. E-16 pasa, porque Gemini se abstiene
+con las bolsas plásticas. E-09 sigue sin el artículo 40, porque la búsqueda con
+Gemini tampoco lo trae a esa pregunta. Fallan además E-11 (metas de neumáticos y
+quién las fiscaliza), que quedó sin citas, y E-13, que pasó de los 15 s que
+espera el ejecutor. Los escenarios se escribieron para el simulado, y la
+evidencia del Gate sigue midiéndose con él.
 
 ## Cambios de datos después del cierre
 
@@ -90,3 +98,22 @@ cambiaron porque hay actos oficiales nuevos.
 - 28 de 28 no sería una medida de calidad: diría que se cumple lo escrito, no
   que se escribió lo suficiente. La medición de calidad son las 24 preguntas
   propias, que todavía no existen.
+
+## Ajuste de las instrucciones del modelo real
+
+El 18 de diciembre de 2026 se reescribieron las instrucciones que recibe
+Gemini, para que las respuestas se entiendan sin formación legal. No es una
+iteración de esta tabla: el modelo simulado no lee las instrucciones, así que
+los escenarios no pueden medirlo y siguen en 26 de 28. Se midió con Gemini, en
+cinco rondas de 15 preguntas, y se revisó a mano. Las rondas, las cifras y lo
+que se descartó están en [prueba_modelo_real.md](prueba_modelo_real.md).
+
+## Elección del modelo real
+
+El mismo día se compararon cinco configuraciones de Gemini con las 15
+preguntas de esas rondas, ya con las instrucciones nuevas. Tampoco es una
+iteración de esta tabla: el servicio no cambia de comportamiento, solo de
+modelo, y el modelo se elige con una variable. La demo usa
+`gemini-3.5-flash` con razonamiento low, que respondió 12 de 14 preguntas
+contra 11 de `gemini-3.5-flash-lite`, sin acercarse al límite de 30 s (D-11). Las cifras, la revisión a mano y lo descartado
+están en [comparacion_modelos.md](comparacion_modelos.md).

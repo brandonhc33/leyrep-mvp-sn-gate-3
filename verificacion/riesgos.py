@@ -157,7 +157,7 @@ RIESGOS = [
         "riesgo": "Respuesta con una cifra, una norma o un artículo que el contexto no "
         "respalda",
         "origen": "Sondas H-01 a H-07; requisito RF-02 de la ficha; prueba con el modelo "
-        "real del 13 de diciembre",
+        "real del 13 de diciembre; comparación de modelos del 18 de diciembre (C-01)",
         "probabilidad": 5,
         "impacto": 4,
         "mitigacion": "Revisión de citas y reglas de fundamentación en la salida "
@@ -171,12 +171,14 @@ RIESGOS = [
         ],
         "estado": "parcial",
         "residual": {"probabilidad": 4, "impacto": 4},
-        "limites": ["H-05", "H-06", "H-07"],
+        "limites": ["H-05", "H-06", "H-07", "C-01"],
         "nota": "Las reglas no ven una afirmación agregada sin cifras, una cifra en letras "
         "ni un artículo atribuido a otra norma del contexto (H-05 a H-07). Ya pasó: en "
         "la primera prueba con Gemini, 1 de 8 respuestas atribuyó la definición de "
-        "productor a un artículo que no la trae (H-07), con las reglas activas. Por eso "
-        "5 antes de mitigar y 4 después",
+        "productor a un artículo que no la trae (H-07), con las reglas activas. Y en la "
+        "comparación de modelos, 4 de 5 configuraciones atribuyeron al productor una "
+        "obligación de los sistemas de gestión, porque el fragmento no trae el "
+        "encabezado del artículo (C-01). Por eso 5 antes de mitigar y 4 después",
         "supervision": REVISION_SEMANAL,
     },
     {
@@ -220,10 +222,13 @@ RIESGOS = [
         "estado": "aceptada",
         "residual": {"probabilidad": 4, "impacto": 2},
         "limites": ["MP-15", "T-07", "P-04"],
-        "nota": "«Multa» no es una palabra del artículo 40, y con «sanciones» el artículo "
-        "queda más lejos que el umbral. Con los embeddings de Gemini, MP-15 da lo mismo. "
-        "La respuesta cita artículos vecinos, y quien la lee ve que no tratan del tema; "
-        "con «multa máxima» no queda ningún fragmento y dice «No encuentro»",
+        "nota": "«Multa» sí está en el artículo 40, pero el artículo es largo y una sola "
+        "palabra en común pesa poco. Con la pregunta de E-09 queda a 0,87, en el puesto 46, "
+        "detrás de los artículos de metas, que comparten «cumplir» y «metas»; con "
+        "«sanciones» y con «multa máxima» queda a 0,83, sobre el umbral de 0,80 (medido el "
+        "18 de diciembre). Con los embeddings de Gemini, MP-15 da lo mismo. La respuesta "
+        "cita artículos vecinos, y quien la lee ve que no tratan del tema; con «multa "
+        "máxima» no queda ningún fragmento y dice «No encuentro»",
     },
     {
         "id": "R-10",

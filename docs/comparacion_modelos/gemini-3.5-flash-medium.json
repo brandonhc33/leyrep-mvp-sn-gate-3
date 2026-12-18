@@ -1,0 +1,365 @@
+{
+ "modelo": "gemini-3.5-flash",
+ "razonamiento": "medium",
+ "fecha": "2026-12-18",
+ "respuestas": [
+  {
+   "pregunta": "¿Qué es un productor de un producto prioritario?",
+   "estado": "respondida",
+   "ms": 15414,
+   "intentos": 1,
+   "texto_del_modelo": "Es la persona que introduce o vende por primera vez un producto prioritario en el mercado del país [1, 2].\n\nDe acuerdo con la Ley 20.920, artículo 3, es quien realiza cualquiera de las siguientes acciones, sin importar la técnica de comercialización que utilice [2]:\n\n* Vende o traspasa por primera vez un producto prioritario en el mercado nacional [1, 2].\n* Vende o traspasa bajo su marca propia un producto prioritario que compró a un tercero que no es el primer distribuidor [1].\n* Importa un producto prioritario para su propio uso profesional [1].\n* En el caso de los envases y embalajes, introduce en el mercado el bien de consumo envasado o embalado [1].\n\nEl decreto supremo fijará a qué productores se les aplicará la responsabilidad extendida del productor, considerando si son micro, pequeñas o medianas empresas [1].\n\nNota: La respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Es la persona que introduce o vende por primera vez un producto prioritario en el mercado del país [1, 2].\n\nDe acuerdo con la Ley 20.920, artículo 3, es quien realiza cualquiera de las siguientes acciones, sin importar la técnica de comercialización que utilice [2]:\n\n* Vende o traspasa por primera vez un producto prioritario en el mercado nacional [1, 2].\n* Vende o traspasa bajo su marca propia un producto prioritario que compró a un tercero que no es el primer distribuidor [1].\n* Importa un producto prioritario para su propio uso profesional [1].\n* En el caso de los envases y embalajes, introduce en el mercado el bien de consumo envasado o embalado [1].\n\nEl decreto supremo fijará a qué productores se les aplicará la responsabilidad extendida del productor, considerando si son micro, pequeñas o medianas empresas [1].\n\nNota: La respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "Ley 20.920",
+     "articulo": "3"
+    },
+    {
+     "cita": 2,
+     "norma": "Ley 20.920",
+     "articulo": "3"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué es un envase domiciliario?",
+   "estado": "respondida",
+   "ms": 15060,
+   "intentos": 1,
+   "texto_del_modelo": "Un envase domiciliario es aquel que se genera normalmente en el domicilio de una persona natural.\n\n* Es el envase producido habitualmente en las viviendas, según el Decreto Supremo 12/2020, artículo 2 [1].\n* Incluye a los envases secundarios y terciarios empleados para transportar bienes vendidos a personas naturales a distancia o por internet, conforme al artículo 4 [2].\n* Los envases de vidrio y de cartón para líquidos se consideran siempre de tipo domiciliario, de acuerdo con el artículo 5 [3].\n* Se organizan en subcategorías según su material: cartón para líquidos, metal, papel y cartón, plástico, vidrio y una subcategoría residual denominada otros [3].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Un envase domiciliario es aquel que se genera normalmente en el domicilio de una persona natural.\n\n* Es el envase producido habitualmente en las viviendas, según el Decreto Supremo 12/2020, artículo 2 [1].\n* Incluye a los envases secundarios y terciarios empleados para transportar bienes vendidos a personas naturales a distancia o por internet, conforme al artículo 4 [2].\n* Los envases de vidrio y de cartón para líquidos se consideran siempre de tipo domiciliario, de acuerdo con el artículo 5 [3].\n* Se organizan en subcategorías según su material: cartón para líquidos, metal, papel y cartón, plástico, vidrio y una subcategoría residual denominada otros [3].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "DS 12/2020",
+     "articulo": "2"
+    },
+    {
+     "cita": 2,
+     "norma": "DS 12/2020",
+     "articulo": "4"
+    },
+    {
+     "cita": 3,
+     "norma": "DS 12/2020",
+     "articulo": "5"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué metas de recolección tienen los neumáticos?",
+   "estado": "respondida",
+   "ms": 14305,
+   "intentos": 2,
+   "texto_del_modelo": "Los productores deben cumplir metas de recolección para los neumáticos a través de un sistema de gestión, según su categoría.\n\n* Para la Categoría A, el Decreto Supremo 8/2019, en su artículo 20, establece que los productores deben recolectar al menos un 50% el primer año calendario de vigencia de este título, respecto de los neumáticos introducidos el año anterior [1].\n* A partir del cuarto año calendario de vigencia de este título, la meta para la Categoría A aumenta a un 80% [1].\n* A partir del octavo año calendario de vigencia de este título, la meta para la Categoría A sube a un 90% [3].\n* Desde el tercer año calendario de vigencia de este título, los sistemas colectivos de gestión deben cumplir un porcentaje mínimo regional para la Categoría A: 0,7% en Arica y Parinacota, 1,2% en Tarapacá, 2,4% en Antofagasta, 2,5% en Atacama [3], 2,7% en Los Lagos, 0,5% en Aysén y 0,7% en Magallanes y la Antártica Chilena [4].\n* Para la Categoría A, también existe la obligación de recolectar los neumáticos recibidos por los comercializadores [4].\n* Para la Categoría B, el artículo 21 señala que las metas de recolección se entienden cumplidas al momento de su valorización [2].\n\nNota: esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Los productores deben cumplir metas de recolección para los neumáticos a través de un sistema de gestión, según su categoría.\n\n* Para la Categoría A, el Decreto Supremo 8/2019, en su artículo 20, establece que los productores deben recolectar al menos un 50% el primer año calendario de vigencia de este título, respecto de los neumáticos introducidos el año anterior [1].\n* A partir del cuarto año calendario de vigencia de este título, la meta para la Categoría A aumenta a un 80% [1].\n* A partir del octavo año calendario de vigencia de este título, la meta para la Categoría A sube a un 90% [3].\n* Desde el tercer año calendario de vigencia de este título, los sistemas colectivos de gestión deben cumplir un porcentaje mínimo regional para la Categoría A: 0,7% en Arica y Parinacota, 1,2% en Tarapacá, 2,4% en Antofagasta, 2,5% en Atacama [3], 2,7% en Los Lagos, 0,5% en Aysén y 0,7% en Magallanes y la Antártica Chilena [4].\n* Para la Categoría A, también existe la obligación de recolectar los neumáticos recibidos por los comercializadores [4].\n* Para la Categoría B, el artículo 21 señala que las metas de recolección se entienden cumplidas al momento de su valorización [2].\n\nNota: esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "DS 8/2019",
+     "articulo": "20"
+    },
+    {
+     "cita": 2,
+     "norma": "DS 8/2019",
+     "articulo": "21"
+    },
+    {
+     "cita": 3,
+     "norma": "DS 8/2019",
+     "articulo": "20"
+    },
+    {
+     "cita": 4,
+     "norma": "DS 8/2019",
+     "articulo": "20"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Cuál es el sueldo mínimo en Chile?",
+   "estado": "abstención",
+   "ms": 6233,
+   "intentos": 1,
+   "texto_del_modelo": "No hay información suficiente.\n\nNota: La respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "No encuentro esa información en las normas indexadas.",
+   "citas": []
+  },
+  {
+   "pregunta": "¿Qué metas tienen las baterías?",
+   "estado": "registro de estado",
+   "ms": 0,
+   "intentos": 1,
+   "texto_del_modelo": null,
+   "respuesta": "Baterías: Sin decreto de metas. La Res. Ex. 821/2026 aprobó el anteproyecto de decreto de metas (su extracto se publicó el 25 de febrero de 2026), y el proceso está en la etapa de elaboración del proyecto definitivo. Mientras tanto, los productores deben entregar la información que pida el Ministerio (Ley 20.920, artículo segundo transitorio). La Res. Ex. 6.792/2026 les pide informar cuánto introdujeron al mercado en 2025, hasta el 31 de diciembre de 2026, en la Ventanilla Única del RETC. Para ese requerimiento, son baterías los dispositivos de cinco kilogramos o más y, cualquiera sea su peso, las de plomo-ácido. [1]\n\nEs un resumen del registro de estado del servicio, revisado el 2026-12-10. No reemplaza la lectura del acto oficial.",
+   "citas": []
+  },
+  {
+   "pregunta": "¿Qué es un sistema de gestión colectivo?",
+   "estado": "respondida",
+   "ms": 26468,
+   "intentos": 1,
+   "texto_del_modelo": "Es un sistema de gestión integrado exclusivamente por productores.\n\n* El artículo 12 del Decreto Supremo 12/2020 y el artículo 10 del Decreto Supremo 8/2019 señalan que estos sistemas están compuestos de forma exclusiva por productores [1, 2].\n* El artículo 13 del Decreto Supremo 12/2020 indica que debe ser una persona jurídica y presentar sus estatutos, reglas de incorporación con informe del Tribunal de Defensa de la Libre Competencia, garantía y procedimientos de licitación [4].\n* El artículo 19 del Decreto Supremo 12/2020 y el artículo 18 del Decreto Supremo 8/2019 exigen entregar una garantía de 1.000 UTM junto al primer plan de gestión, la cual se devuelve si el plan se rechaza o se reemplaza por una nueva si se aprueba [3, 5].\n* El artículo 22 del Decreto Supremo 12/2020 establece que el valor EDTIM i-1 de este sistema corresponde a la suma de los valores de cada uno de los productores que lo integran [6].\n\nNota: la respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Es un sistema de gestión integrado exclusivamente por productores.\n\n* El artículo 12 del Decreto Supremo 12/2020 y el artículo 10 del Decreto Supremo 8/2019 señalan que estos sistemas están compuestos de forma exclusiva por productores [1, 2].\n* El artículo 13 del Decreto Supremo 12/2020 indica que debe ser una persona jurídica y presentar sus estatutos, reglas de incorporación con informe del Tribunal de Defensa de la Libre Competencia, garantía y procedimientos de licitación [4].\n* El artículo 19 del Decreto Supremo 12/2020 y el artículo 18 del Decreto Supremo 8/2019 exigen entregar una garantía de 1.000 UTM junto al primer plan de gestión, la cual se devuelve si el plan se rechaza o se reemplaza por una nueva si se aprueba [3, 5].\n* El artículo 22 del Decreto Supremo 12/2020 establece que el valor EDTIM i-1 de este sistema corresponde a la suma de los valores de cada uno de los productores que lo integran [6].\n\nNota: la respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "DS 12/2020",
+     "articulo": "12"
+    },
+    {
+     "cita": 2,
+     "norma": "DS 8/2019",
+     "articulo": "10"
+    },
+    {
+     "cita": 3,
+     "norma": "DS 12/2020",
+     "articulo": "19"
+    },
+    {
+     "cita": 4,
+     "norma": "DS 12/2020",
+     "articulo": "13"
+    },
+    {
+     "cita": 5,
+     "norma": "DS 8/2019",
+     "articulo": "18"
+    },
+    {
+     "cita": 6,
+     "norma": "DS 12/2020",
+     "articulo": "22"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Cuáles son las metas de los envases domiciliarios?",
+   "estado": "respondida",
+   "ms": 16662,
+   "intentos": 1,
+   "texto_del_modelo": "Los productores de envases domiciliarios deben cumplir metas de recolección y valorización por cada material a través de un sistema de gestión.\n\n* El Decreto Supremo 12/2020, artículo 21, exige a los productores cumplir estas metas respecto del total de envases domiciliarios que introduzcan en el mercado nacional [2].\n* En el primer año las metas por subcategoría son: cartón para líquidos 5 %, metal 6 %, papel y cartón 5 %, plástico 3 % y vidrio 11 % [4].\n* En el segundo año: cartón para líquidos 8 %, metal 9 %, papel y cartón 9 %, plástico 6 % y vidrio 15 % [4].\n* En el tercer año: cartón para líquidos 11 %, metal 12 %, papel y cartón 14 %, plástico 8 % y vidrio 19 % [4].\n* En el cuarto año: cartón para líquidos 15 %, metal 15 %, papel y cartón 18 %, plástico 11 % y vidrio 22 % [4].\n* En el quinto año: cartón para líquidos 19 %, metal 17 %, papel y cartón 23 %, plástico 14 % y vidrio 26 % [4].\n* En el sexto año: cartón para líquidos 23 %, metal 21 %, papel y cartón 28 %, plástico 17 % y vidrio 31 % [1].\n* En el séptimo año: cartón para líquidos 27 %, metal 25 %, papel y cartón 34 %, plástico 20 % y vidrio 37 % [1].\n* En el octavo año: cartón para líquidos 31 %, metal 29 %, papel y cartón 39 %, plástico 23 % y vidrio 42 % [1].\n* En el noveno año: cartón para líquidos 36 %, metal 32 %, papel y cartón 45 %, plástico 27 % y vidrio 47 % [1].\n* En el décimo año: cartón para líquidos 40 %, metal 36 %, papel y cartón 50 %, plástico 30 % y vidrio 52 % [1].\n* En el undécimo año: cartón para líquidos 50 %, metal 45 %, papel y cartón 60 %, plástico 37 % y vidrio 58 % [1].\n* A contar del duodécimo año: cartón para líquidos 60 %, metal 55 %, papel y cartón 70 %, plástico 45 % y vidrio 65 % [1].\n\nNota: esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Los productores de envases domiciliarios deben cumplir metas de recolección y valorización por cada material a través de un sistema de gestión.\n\n* El Decreto Supremo 12/2020, artículo 21, exige a los productores cumplir estas metas respecto del total de envases domiciliarios que introduzcan en el mercado nacional [2].\n* En el primer año las metas por subcategoría son: cartón para líquidos 5 %, metal 6 %, papel y cartón 5 %, plástico 3 % y vidrio 11 % [4].\n* En el segundo año: cartón para líquidos 8 %, metal 9 %, papel y cartón 9 %, plástico 6 % y vidrio 15 % [4].\n* En el tercer año: cartón para líquidos 11 %, metal 12 %, papel y cartón 14 %, plástico 8 % y vidrio 19 % [4].\n* En el cuarto año: cartón para líquidos 15 %, metal 15 %, papel y cartón 18 %, plástico 11 % y vidrio 22 % [4].\n* En el quinto año: cartón para líquidos 19 %, metal 17 %, papel y cartón 23 %, plástico 14 % y vidrio 26 % [4].\n* En el sexto año: cartón para líquidos 23 %, metal 21 %, papel y cartón 28 %, plástico 17 % y vidrio 31 % [1].\n* En el séptimo año: cartón para líquidos 27 %, metal 25 %, papel y cartón 34 %, plástico 20 % y vidrio 37 % [1].\n* En el octavo año: cartón para líquidos 31 %, metal 29 %, papel y cartón 39 %, plástico 23 % y vidrio 42 % [1].\n* En el noveno año: cartón para líquidos 36 %, metal 32 %, papel y cartón 45 %, plástico 27 % y vidrio 47 % [1].\n* En el décimo año: cartón para líquidos 40 %, metal 36 %, papel y cartón 50 %, plástico 30 % y vidrio 52 % [1].\n* En el undécimo año: cartón para líquidos 50 %, metal 45 %, papel y cartón 60 %, plástico 37 % y vidrio 58 % [1].\n* A contar del duodécimo año: cartón para líquidos 60 %, metal 55 %, papel y cartón 70 %, plástico 45 % y vidrio 65 % [1].\n\nNota: esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "DS 12/2020",
+     "articulo": "21"
+    },
+    {
+     "cita": 2,
+     "norma": "DS 12/2020",
+     "articulo": "21"
+    },
+    {
+     "cita": 4,
+     "norma": "DS 12/2020",
+     "articulo": "21"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué obligaciones tiene un gestor de residuos?",
+   "estado": "respondida",
+   "ms": 9255,
+   "intentos": 1,
+   "texto_del_modelo": "Un gestor de residuos debe manejar los residuos de forma segura para el medio ambiente, contar con autorizaciones y registrar sus operaciones.\n\nEn la Ley 20.920, artículo 6, se establecen las siguientes obligaciones para los gestores de residuos:\n* Manejar los residuos de manera ambientalmente racional, aplicando las mejores técnicas disponibles y mejores prácticas ambientales conforme a la normativa vigente [1].\n* Contar con la o las autorizaciones correspondientes para su actividad [1].\n* Declarar a través del Registro de Emisiones y Transferencia de Contaminantes, al menos, el tipo, cantidad, costos, tarifa del servicio, origen, tratamiento y destino de los residuos [1].\n\nPor su parte, el Decreto Supremo 12/2020, artículo 39, exige a los gestores:\n* Inscribirse en el registro de gestores del Registro de Emisiones y Transferencia de Contaminantes, acompañando antecedentes que acrediten su operación de manejo y copias de las autorizaciones requeridas por la normativa vigente [5].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Un gestor de residuos debe manejar los residuos de forma segura para el medio ambiente, contar con autorizaciones y registrar sus operaciones.\n\nEn la Ley 20.920, artículo 6, se establecen las siguientes obligaciones para los gestores de residuos:\n* Manejar los residuos de manera ambientalmente racional, aplicando las mejores técnicas disponibles y mejores prácticas ambientales conforme a la normativa vigente [1].\n* Contar con la o las autorizaciones correspondientes para su actividad [1].\n* Declarar a través del Registro de Emisiones y Transferencia de Contaminantes, al menos, el tipo, cantidad, costos, tarifa del servicio, origen, tratamiento y destino de los residuos [1].\n\nPor su parte, el Decreto Supremo 12/2020, artículo 39, exige a los gestores:\n* Inscribirse en el registro de gestores del Registro de Emisiones y Transferencia de Contaminantes, acompañando antecedentes que acrediten su operación de manejo y copias de las autorizaciones requeridas por la normativa vigente [5].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "Ley 20.920",
+     "articulo": "6"
+    },
+    {
+     "cita": 5,
+     "norma": "DS 12/2020",
+     "articulo": "39"
+    }
+   ]
+  },
+  {
+   "pregunta": "meta de valorizacion neumatico categoria B",
+   "estado": "respondida",
+   "ms": 8988,
+   "intentos": 1,
+   "texto_del_modelo": "Los productores de neumáticos Categoría B deben cumplir metas progresivas para valorizar neumáticos fuera de uso mediante un sistema de gestión.\n\n* Según el DS 8/2019, en su artículo 21, a partir del primer año calendario de vigencia, los productores deben valorizar al menos el 25% de los neumáticos que introdujeron al mercado nacional el año anterior [1].\n* A partir del quinto año calendario de vigencia, la obligación aumenta a valorizar al menos el 75% de los neumáticos introducidos el año anterior [1].\n* A partir del octavo año calendario de vigencia, la meta alcanza al menos el 100% de los neumáticos introducidos el año anterior [2].\n* La obligación de recolección para esta categoría se da por cumplida al momento de realizar la valorización [2].\n\nNota: La respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Los productores de neumáticos Categoría B deben cumplir metas progresivas para valorizar neumáticos fuera de uso mediante un sistema de gestión.\n\n* Según el DS 8/2019, en su artículo 21, a partir del primer año calendario de vigencia, los productores deben valorizar al menos el 25% de los neumáticos que introdujeron al mercado nacional el año anterior [1].\n* A partir del quinto año calendario de vigencia, la obligación aumenta a valorizar al menos el 75% de los neumáticos introducidos el año anterior [1].\n* A partir del octavo año calendario de vigencia, la meta alcanza al menos el 100% de los neumáticos introducidos el año anterior [2].\n* La obligación de recolección para esta categoría se da por cumplida al momento de realizar la valorización [2].\n\nNota: La respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "DS 8/2019",
+     "articulo": "21"
+    },
+    {
+     "cita": 2,
+     "norma": "DS 8/2019",
+     "articulo": "21"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué hago con una pila de neumáticos fuera de uso?",
+   "estado": "respondida",
+   "ms": 26520,
+   "intentos": 1,
+   "texto_del_modelo": "Puedes entregar tus neumáticos fuera de uso a los comercializadores cuando compres neumáticos nuevos del mismo tipo.\n\n* El DS 8/2019, en su artículo 30, obliga a los comercializadores de la Categoría A a recibir sin costo los neumáticos fuera de uso de los consumidores [4].\n* Esta recepción se realiza en el mismo establecimiento donde se compran los neumáticos nuevos, por una cantidad equivalente a la adquirida y siempre que sean del mismo tipo [4].\n* Esta obligación de los comercializadores aplica a contar del primero de enero del cuarto año calendario de vigencia del decreto [4].\n* El sistema de gestión está obligado a recibir del comercializador estos neumáticos fuera de uso sin realizar cobro alguno [4].\n* El artículo 2 define al neumático fuera de uso como aquel que el generador desecha, o tiene la intención u obligación de desechar [2].\n* El artículo 1 establece que las normas buscan prevenir la generación de residuos de neumáticos y fomentar su reutilización, reciclaje u otra valorización [6].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Puedes entregar tus neumáticos fuera de uso a los comercializadores cuando compres neumáticos nuevos del mismo tipo.\n\n* El DS 8/2019, en su artículo 30, obliga a los comercializadores de la Categoría A a recibir sin costo los neumáticos fuera de uso de los consumidores [4].\n* Esta recepción se realiza en el mismo establecimiento donde se compran los neumáticos nuevos, por una cantidad equivalente a la adquirida y siempre que sean del mismo tipo [4].\n* Esta obligación de los comercializadores aplica a contar del primero de enero del cuarto año calendario de vigencia del decreto [4].\n* El sistema de gestión está obligado a recibir del comercializador estos neumáticos fuera de uso sin realizar cobro alguno [4].\n* El artículo 2 define al neumático fuera de uso como aquel que el generador desecha, o tiene la intención u obligación de desechar [2].\n* El artículo 1 establece que las normas buscan prevenir la generación de residuos de neumáticos y fomentar su reutilización, reciclaje u otra valorización [6].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 2,
+     "norma": "DS 8/2019",
+     "articulo": "2"
+    },
+    {
+     "cita": 4,
+     "norma": "DS 8/2019",
+     "articulo": "30"
+    },
+    {
+     "cita": 6,
+     "norma": "DS 8/2019",
+     "articulo": "1"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué multas o sanciones contempla la Ley 20.920?",
+   "estado": "respondida",
+   "ms": 11727,
+   "intentos": 1,
+   "texto_del_modelo": "Las sanciones consideran amonestaciones por escrito, multas de dinero y la revocación de certificados, rótulos o etiquetas.\n\nLa Ley 20.920, en sus artículos 40 y 46, establece las siguientes sanciones según la gravedad del hecho:\n\n*   Infracciones gravísimas: reciben una multa de hasta diez mil unidades tributarias anuales [5].\n*   Infracciones graves: reciben una multa de hasta cinco mil unidades tributarias anuales [5].\n*   Infracciones leves: reciben una amonestación por escrito o una multa de hasta mil unidades tributarias anuales [5].\n*   Revocación de certificación: la Superintendencia del Medio Ambiente puede quitar o revocar un certificado, rótulo o etiqueta [2].\n*   Sanciones penales: la falsificación o uso malicioso de los certificados, rótulos o etiquetas se sanciona según el Código Penal [2].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Las sanciones consideran amonestaciones por escrito, multas de dinero y la revocación de certificados, rótulos o etiquetas.\n\nLa Ley 20.920, en sus artículos 40 y 46, establece las siguientes sanciones según la gravedad del hecho:\n\n*   Infracciones gravísimas: reciben una multa de hasta diez mil unidades tributarias anuales [5].\n*   Infracciones graves: reciben una multa de hasta cinco mil unidades tributarias anuales [5].\n*   Infracciones leves: reciben una amonestación por escrito o una multa de hasta mil unidades tributarias anuales [5].\n*   Revocación de certificación: la Superintendencia del Medio Ambiente puede quitar o revocar un certificado, rótulo o etiqueta [2].\n*   Sanciones penales: la falsificación o uso malicioso de los certificados, rótulos o etiquetas se sanciona según el Código Penal [2].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 2,
+     "norma": "Ley 20.920",
+     "articulo": "46"
+    },
+    {
+     "cita": 5,
+     "norma": "Ley 20.920",
+     "articulo": "40"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué obligaciones tienen los consumidores?",
+   "estado": "respondida",
+   "ms": 16768,
+   "intentos": 1,
+   "texto_del_modelo": "Todo consumidor debe entregar los residuos de productos prioritarios a un sistema de gestión según las condiciones informadas.\n\n* La Ley 20.920, en su artículo 34, establece que todo consumidor está obligado a entregar el residuo de un producto prioritario al respectivo sistema de gestión, bajo las condiciones básicas que este informe a los involucrados [3].\n* Los consumidores industriales pueden valorizar por sí mismos o con gestores autorizados los residuos que generen, en cuyo caso deben informar la valorización al Ministerio mediante el Registro de Emisiones y Transferencias de Contaminantes [3].\n* El Decreto Supremo 12/2020, en su artículo 44, obliga a todo consumidor a entregar los residuos de envases al sistema de gestión bajo condiciones informadas públicamente, y exige a los consumidores industriales optar por las alternativas del artículo 24 [1].\n* El artículo 40 exige que la información sobre la valorización de residuos de envases hecha por consumidores industriales sea certificada por entidades autorizadas, resguardando los datos comerciales sensibles de acuerdo a las leyes de libre competencia y protección de la vida privada [5].\n* El Decreto Supremo 8/2019, en su artículo 32, indica que todo consumidor debe entregar los neumáticos fuera de uso a un sistema de gestión bajo las condiciones informadas, debiendo los consumidores industriales optar por las opciones del artículo 23 [2].\n* El artículo 31 requiere certificar la información sobre la valorización de neumáticos fuera de uso realizada por consumidores industriales y resguardar su información comercial sensible [4].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Todo consumidor debe entregar los residuos de productos prioritarios a un sistema de gestión según las condiciones informadas.\n\n* La Ley 20.920, en su artículo 34, establece que todo consumidor está obligado a entregar el residuo de un producto prioritario al respectivo sistema de gestión, bajo las condiciones básicas que este informe a los involucrados [3].\n* Los consumidores industriales pueden valorizar por sí mismos o con gestores autorizados los residuos que generen, en cuyo caso deben informar la valorización al Ministerio mediante el Registro de Emisiones y Transferencias de Contaminantes [3].\n* El Decreto Supremo 12/2020, en su artículo 44, obliga a todo consumidor a entregar los residuos de envases al sistema de gestión bajo condiciones informadas públicamente, y exige a los consumidores industriales optar por las alternativas del artículo 24 [1].\n* El artículo 40 exige que la información sobre la valorización de residuos de envases hecha por consumidores industriales sea certificada por entidades autorizadas, resguardando los datos comerciales sensibles de acuerdo a las leyes de libre competencia y protección de la vida privada [5].\n* El Decreto Supremo 8/2019, en su artículo 32, indica que todo consumidor debe entregar los neumáticos fuera de uso a un sistema de gestión bajo las condiciones informadas, debiendo los consumidores industriales optar por las opciones del artículo 23 [2].\n* El artículo 31 requiere certificar la información sobre la valorización de neumáticos fuera de uso realizada por consumidores industriales y resguardar su información comercial sensible [4].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "DS 12/2020",
+     "articulo": "44"
+    },
+    {
+     "cita": 2,
+     "norma": "DS 8/2019",
+     "articulo": "32"
+    },
+    {
+     "cita": 3,
+     "norma": "Ley 20.920",
+     "articulo": "34"
+    },
+    {
+     "cita": 4,
+     "norma": "DS 8/2019",
+     "articulo": "31"
+    },
+    {
+     "cita": 5,
+     "norma": "DS 12/2020",
+     "articulo": "40"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué obligaciones tienen los distribuidores o comercializadores?",
+   "estado": "respondida",
+   "ms": 21636,
+   "intentos": 1,
+   "texto_del_modelo": "Los distribuidores y comercializadores deben recibir residuos de productos prioritarios y entregarlos al sistema de gestión sin cobrar a los consumidores.\n\nSegún la Ley 20.920, artículo 33, si sus locales tienen una superficie determinada, los decretos pueden obligar a:\n* Acordar con un sistema de gestión la instalación y operación de un lugar para recibir y almacenar residuos, cuyos costos de operación pagará ese sistema [1].\n* Aceptar sin costo los residuos de los productos prioritarios que vendan cuando los entregue el consumidor, sin exigir la compra de un producto nuevo [1].\n* Entregar de forma gratuita al sistema de gestión correspondiente todos los residuos que reciban de los consumidores [2].\n* No vender o traspasar productos prioritarios si su productor no está adscrito a un sistema de gestión, cuando exista riesgo para la salud pública o el medio ambiente [2].\n\nAdemás, en el DS 8/2019, artículo 30, se establece para la venta de neumáticos la obligación de:\n* Recibir sin costo en el local, desde el primero de enero del cuarto año calendario de vigencia del decreto, una cantidad de neumáticos fuera de uso igual a la de neumáticos nuevos de Categoría A que compre el consumidor, siempre que sean del mismo tipo [3].\n\nNota: La respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Los distribuidores y comercializadores deben recibir residuos de productos prioritarios y entregarlos al sistema de gestión sin cobrar a los consumidores.\n\nSegún la Ley 20.920, artículo 33, si sus locales tienen una superficie determinada, los decretos pueden obligar a:\n* Acordar con un sistema de gestión la instalación y operación de un lugar para recibir y almacenar residuos, cuyos costos de operación pagará ese sistema [1].\n* Aceptar sin costo los residuos de los productos prioritarios que vendan cuando los entregue el consumidor, sin exigir la compra de un producto nuevo [1].\n* Entregar de forma gratuita al sistema de gestión correspondiente todos los residuos que reciban de los consumidores [2].\n* No vender o traspasar productos prioritarios si su productor no está adscrito a un sistema de gestión, cuando exista riesgo para la salud pública o el medio ambiente [2].\n\nAdemás, en el DS 8/2019, artículo 30, se establece para la venta de neumáticos la obligación de:\n* Recibir sin costo en el local, desde el primero de enero del cuarto año calendario de vigencia del decreto, una cantidad de neumáticos fuera de uso igual a la de neumáticos nuevos de Categoría A que compre el consumidor, siempre que sean del mismo tipo [3].\n\nNota: La respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "Ley 20.920",
+     "articulo": "33"
+    },
+    {
+     "cita": 2,
+     "norma": "Ley 20.920",
+     "articulo": "33"
+    },
+    {
+     "cita": 3,
+     "norma": "DS 8/2019",
+     "articulo": "30"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué es el Fondo para el Reciclaje?",
+   "estado": "respondida",
+   "ms": 11780,
+   "intentos": 1,
+   "texto_del_modelo": "Es un fondo del Ministerio para financiar proyectos que previenen la generación de residuos y promueven su reutilización, reciclaje y valorización [1].\n\nLa Ley 20.920, en su artículo 31, señala que estas iniciativas son ejecutadas por municipalidades o asociaciones de municipalidades [1].\n\nEste fondo está integrado por [1, 2]:\n* Recursos que el Estado reciba por asistencia técnica o cooperación internacional [1].\n* Donaciones, herencias y legados, exentos de impuestos y del trámite de insinuación [1].\n* Transferencias realizadas por los gobiernos regionales según su presupuesto [1, 2].\n* Recursos asignados anualmente en la ley de Presupuestos del Sector Público [2].\n* Recursos asignados por otras leyes [2].\n* Cualquier otro aporte de entidades públicas o privadas, nacionales o extranjeras [2].\n\nAdemás, un reglamento establece las siguientes reglas para el fondo [2]:\n* Criterios para evaluar y seleccionar los proyectos, incluyendo la integración de recicladores de base, la disponibilidad presupuestaria municipal y convenios con sistemas de gestión [2].\n* Derechos y obligaciones de quienes postulen y sean seleccionados [2].\n* Procedimientos para la entrega de los recursos y su control [2].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Es un fondo del Ministerio para financiar proyectos que previenen la generación de residuos y promueven su reutilización, reciclaje y valorización [1].\n\nLa Ley 20.920, en su artículo 31, señala que estas iniciativas son ejecutadas por municipalidades o asociaciones de municipalidades [1].\n\nEste fondo está integrado por [1, 2]:\n* Recursos que el Estado reciba por asistencia técnica o cooperación internacional [1].\n* Donaciones, herencias y legados, exentos de impuestos y del trámite de insinuación [1].\n* Transferencias realizadas por los gobiernos regionales según su presupuesto [1, 2].\n* Recursos asignados anualmente en la ley de Presupuestos del Sector Público [2].\n* Recursos asignados por otras leyes [2].\n* Cualquier otro aporte de entidades públicas o privadas, nacionales o extranjeras [2].\n\nAdemás, un reglamento establece las siguientes reglas para el fondo [2]:\n* Criterios para evaluar y seleccionar los proyectos, incluyendo la integración de recicladores de base, la disponibilidad presupuestaria municipal y convenios con sistemas de gestión [2].\n* Derechos y obligaciones de quienes postulen y sean seleccionados [2].\n* Procedimientos para la entrega de los recursos y su control [2].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "Ley 20.920",
+     "articulo": "31"
+    },
+    {
+     "cita": 2,
+     "norma": "Ley 20.920",
+     "articulo": "31"
+    }
+   ]
+  },
+  {
+   "pregunta": "¿Qué es la responsabilidad extendida del productor?",
+   "estado": "respondida",
+   "ms": 11581,
+   "intentos": 1,
+   "texto_del_modelo": "Es un régimen especial donde los productores son responsables de organizar y financiar la gestión de los residuos de los productos prioritarios que comercializan [1].\n\nLa Ley 20.920, en su artículo 9, fija este marco y contempla las siguientes obligaciones para los productores [1]:\n* Inscribirse en el registro correspondiente [1].\n* Responder ante el sistema colectivo que integren según la proporción de sus metas, de acuerdo al artículo 20 de la misma ley [2].\n* Entregar al Ministerio o a la Superintendencia la información adicional que te soliciten, conforme al artículo 22 [3].\n* Inscribirse en el Registro de Emisiones y Transferencia de Contaminantes, tal como lo señalan el Decreto Supremo 8 de 2019 en su artículo 7 y el Decreto Supremo 12 de 2020 en su artículo 9 [4, 6].\n* Organizar y financiar la recolección, almacenamiento, transporte y tratamiento de los residuos en todo el país, como los neumáticos fuera de uso o los envases [4, 6].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "respuesta": "Es un régimen especial donde los productores son responsables de organizar y financiar la gestión de los residuos de los productos prioritarios que comercializan [1].\n\nLa Ley 20.920, en su artículo 9, fija este marco y contempla las siguientes obligaciones para los productores [1]:\n* Inscribirse en el registro correspondiente [1].\n* Responder ante el sistema colectivo que integren según la proporción de sus metas, de acuerdo al artículo 20 de la misma ley [2].\n* Entregar al Ministerio o a la Superintendencia la información adicional que te soliciten, conforme al artículo 22 [3].\n* Inscribirse en el Registro de Emisiones y Transferencia de Contaminantes, tal como lo señalan el Decreto Supremo 8 de 2019 en su artículo 7 y el Decreto Supremo 12 de 2020 en su artículo 9 [4, 6].\n* Organizar y financiar la recolección, almacenamiento, transporte y tratamiento de los residuos en todo el país, como los neumáticos fuera de uso o los envases [4, 6].\n\nNota: Esta respuesta se basa en copias de las normas y no comprueba si siguen vigentes.",
+   "citas": [
+    {
+     "cita": 1,
+     "norma": "Ley 20.920",
+     "articulo": "9"
+    },
+    {
+     "cita": 2,
+     "norma": "Ley 20.920",
+     "articulo": "20"
+    },
+    {
+     "cita": 3,
+     "norma": "Ley 20.920",
+     "articulo": "22"
+    },
+    {
+     "cita": 4,
+     "norma": "DS 8/2019",
+     "articulo": "7"
+    },
+    {
+     "cita": 6,
+     "norma": "DS 12/2020",
+     "articulo": "9"
+    }
+   ]
+  }
+ ]
+}

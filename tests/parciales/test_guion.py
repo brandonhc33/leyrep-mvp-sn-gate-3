@@ -11,7 +11,8 @@ DICE = int(re.search(r"(\d+)\s+pruebas", TEXTO).group(1))
 def test_el_guion_del_proyecto_cumple_las_reglas_que_no_ejecutan_pruebas():
     for regla in (
         m.secciones_y_tiempo, m.palabras_por_seccion, m.identificadores,
-        m.riesgos_mayores, m.tecnologias, m.diapositivas, m.pendientes_y_secretos,
+        m.riesgos_mayores, m.tecnologias, m.diapositivas, m.demo_coincide,
+        m.pendientes_y_secretos,
     ):
         ok, evidencia = regla(TEXTO)
         assert ok, evidencia
@@ -99,10 +100,11 @@ def test_una_tecnologia_que_no_se_usa_falla():
 
 
 def test_demasiadas_diapositivas_falla():
-    filas = "".join(f"| {n} | Cierre | Otra |\n" for n in range(7, 10))
+    # Filas de más sobre las que ya tiene el guion, sean las que sean.
+    filas = "".join(f"| {n} | Cierre | Otra |\n" for n in range(20, 20 + m.MAX_DIAPOSITIVAS))
     ok, evidencia = m.diapositivas(TEXTO.rstrip("\n") + "\n" + filas)
     assert not ok
-    assert "9 diapositivas" in evidencia
+    assert f"el máximo es {m.MAX_DIAPOSITIVAS}" in evidencia
 
 
 def test_una_marca_de_pendiente_falla():
@@ -117,3 +119,22 @@ def test_una_clave_en_el_guion_falla_sin_mostrarla():
     assert not ok
     assert "clave" in evidencia
     assert clave not in evidencia
+
+
+def test_un_paso_que_no_coincide_falla():
+    ok, evidencia = m.demo_coincide(TEXTO.replace("- PASO-5 Un ataque rechazado", "- PASO-5 Otro paso"))
+    assert not ok
+    assert "PASO-5 dice 'Otro paso'" in evidencia
+
+
+def test_un_paso_de_menos_falla():
+    ok, evidencia = m.demo_coincide(TEXTO.replace("- PASO-7 Una falla honesta sin modelo\n", ""))
+    assert not ok
+    assert "lista 6 pasos" in evidencia
+
+
+def test_una_demo_sin_pasos_no_pasa_en_vacio():
+    demo = m.cuerpo_de(TEXTO, "demo")
+    ok, evidencia = m.demo_coincide(TEXTO.replace(demo, "\nSe muestra el servicio.\n\n"))
+    assert not ok
+    assert "no lista pasos" in evidencia

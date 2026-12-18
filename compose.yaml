@@ -8,6 +8,7 @@ services:
       MODELO: ${MODELO:-simulado}
       PERMITIR_RESPALDO: ${PERMITIR_RESPALDO:-0}
       MODELO_GEMINI: ${MODELO_GEMINI:-}
+      RAZONAMIENTO_GEMINI: ${RAZONAMIENTO_GEMINI:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       ENTORNO: ${ENTORNO:-desarrollo}
     ports:

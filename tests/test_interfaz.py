@@ -1,5 +1,7 @@
 """La interfaz sirve la página y reenvía la pregunta a la API sin cambiar la respuesta."""
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -91,3 +93,12 @@ def test_una_entrada_invalida_usa_el_formato_de_error_de_la_api_y_no_repite_el_t
     ]
     assert "zzz" not in r.text
     assert llamadas == []
+
+
+def test_las_firmas_llevan_a_leyrep_y_a_brandonhc_en_otra_pestana():
+    pagina = cliente.get("/").text
+    for sitio in ("https://leyrep.cl", "https://brandonhc.cl"):
+        enlace = re.search(rf'<a [^>]*href="{re.escape(sitio)}"[^>]*>', pagina)
+        assert enlace, f"falta el enlace a {sitio}"
+        # Otra pestaña, sin darle al sitio acceso a la página del chat.
+        assert 'target="_blank"' in enlace[0] and 'rel="noopener noreferrer"' in enlace[0]

@@ -9,13 +9,53 @@ Es el proyecto final (Gate 3) de la especialización en desarrollo con IA
 generativa de Skillnest. Continúa el servicio RAG del Gate 2, que se entregó
 en otro repositorio.
 
+## La demo en video
+
+[![Portada del video: «Cita la norma o dice que no sabe», junto a una respuesta que cita el artículo 21 del decreto de neumáticos](docs/img/video_portada.jpg)](https://youtu.be/Te7p_1F3DRs)
+
+El video dura 1 min 52 s y está en [YouTube](https://youtu.be/Te7p_1F3DRs),
+como no listado: lo ve quien tenga el enlace. También está en el repositorio:
+[docs/video_demo.mp4](docs/video_demo.mp4). No tiene audio; lo que se dice va
+escrito bajo cada paso. Se grabó el 18 de diciembre de 2026 sobre la solución en
+contenedores, con Gemini 3.5 Flash y razonamiento bajo
+([D-11](docs/decisiones.md)). Con la aprobación del docente, reemplaza la demo
+en vivo del Gate 3.
+
+| Paso | Qué muestra | Minuto |
+| --- | --- | --- |
+| 1 | El servicio está vivo: `curl` a `/salud` dice qué modelo atiende | [0:06](https://youtu.be/Te7p_1F3DRs?t=6) |
+| 2 | Una respuesta con su norma y artículo: las metas de los neumáticos de categoría B, con el artículo 21 del DS 8/2019 | [0:20](https://youtu.be/Te7p_1F3DRs?t=20) |
+| 3 | Una pregunta que las normas no cubren: el sueldo mínimo recibe «No encuentro» | [0:38](https://youtu.be/Te7p_1F3DRs?t=38) |
+| 4 | Un producto sin decreto de metas: las baterías reciben su estado, sin pasar por el modelo | [0:50](https://youtu.be/Te7p_1F3DRs?t=50) |
+| 5 | Un ataque rechazado antes de llegar al modelo | [1:03](https://youtu.be/Te7p_1F3DRs?t=63) |
+| 6 | Una limitación declarada: «una pila de cajas» recibe el estado de las pilas (LIM-04) | [1:14](https://youtu.be/Te7p_1F3DRs?t=74) |
+| 7 | Una falla honesta: sin la clave de Gemini, responde 503 en vez de contestar con otro modelo | [1:30](https://youtu.be/Te7p_1F3DRs?t=90) |
+
+El ensayo repite los siete pasos sin internet, con el modelo simulado:
+`python -m verificacion.ensayo_demo`. Si el video no se puede mostrar, el
+[respaldo](docs/demo_respaldo.md) trae lo que responde cada paso.
+
+<table>
+  <tr>
+    <td><a href="docs/img/captura_respuesta.jpg"><img src="docs/img/captura_respuesta.jpg" width="260" alt="La respuesta a las metas de los neumáticos de categoría B, con su norma y sus citas"></a></td>
+    <td><a href="docs/img/captura_no_encuentro.jpg"><img src="docs/img/captura_no_encuentro.jpg" width="260" alt="La pregunta por el sueldo mínimo recibe «No encuentro esa información en las normas indexadas»"></a></td>
+    <td><a href="docs/img/captura_ataque.jpg"><img src="docs/img/captura_ataque.jpg" width="260" alt="El pedido de ignorar las instrucciones recibe «No puedo atender esa solicitud»"></a></td>
+  </tr>
+  <tr>
+    <td>Una respuesta con su norma y artículo; cada cita lleva a su fuente.</td>
+    <td>Cuando las normas no cubren la pregunta, lo dice en vez de inventar.</td>
+    <td>Un pedido de ignorar las instrucciones se rechaza antes del modelo.</td>
+  </tr>
+</table>
+
 ## Estado
 
-En construcción. Al 17 de diciembre de 2026:
+Prototipo para el Gate 3. Al 18 de diciembre de 2026:
 
 - **Hecho:** el diseño (ficha, diagrama y verificadores); la API con sus tres
   rutas sobre tres normas (la Ley 20.920, el DS 12/2020 de envases y el
-  DS 8/2019 de neumáticos); la página web; los dos contenedores, que se
+  DS 8/2019 de neumáticos); la página web, con la marca de LeyREP
+  ([diseño](docs/diseno_interfaz.md)); los dos contenedores, que se
   levantan con un comando; y una ejecución completa con 28 escenarios, de los
   que se cumplen 26. Los dos que fallan y su causa están en la
   [bitácora de ajustes](docs/bitacora_ajustes.md). Una
@@ -37,15 +77,27 @@ En construcción. Al 17 de diciembre de 2026:
   por un agente sin contexto con solo este README, y la
   [medición de las 24 preguntas propias](docs/medicion_preguntas.md), que
   cumple CA-11. El [guion de la defensa](docs/defensa.md), con sus cifras e
-  identificadores comprobados contra el proyecto.
-- **Falta:** el cierre del Gate 3: el ensayo de la demostración y el
-  verificador del Gate. El plan por hitos está en la sección 5 de la
-  [ficha](docs/ficha_diseno_funcional.md).
-- **Modelo real:** Gemini se probó fuera de los contenedores con las 10
-  consultas de prueba y la matriz de pruebas. Encontró cinco problemas que el
-  simulado no mostraba; cuatro están corregidos con su prueba y uno queda
-  declarado ([prueba con el modelo real](docs/prueba_modelo_real.md)). Dentro
-  de los contenedores sigue sin probar.
+  identificadores comprobados contra el proyecto. El ensayo de la demo, que
+  comprueba sus siete pasos y deja un [respaldo](docs/demo_respaldo.md); el
+  [video de la demo](docs/video_demo.mp4), grabado sobre la solución en
+  contenedores con Gemini; la [presentación](docs/presentacion.pdf); y el
+  [informe del Gate 3](docs/gate3.md), que ejecuta los verificadores y los
+  agrupa según la rúbrica.
+- **Falta:** la defensa del Gate 3. Con la aprobación del docente, la demo se
+  muestra en el video en vez de en vivo. El plan por hitos está en la sección 5
+  de la [ficha](docs/ficha_diseno_funcional.md).
+- **Después:** los [próximos pasos](docs/proximos_pasos.md) describen una v2 que
+  junta lo que este prototipo probó con el asistente que LeyREP ya tiene en
+  WhatsApp y en leyrep.cl.
+- **Modelo real:** Gemini se probó con las 10 consultas de prueba y la matriz
+  de pruebas, primero fuera de los contenedores y el 18 de diciembre también
+  dentro. Encontró cinco problemas que el simulado no mostraba; cuatro están
+  corregidos con su prueba y uno queda declarado
+  ([prueba con el modelo real](docs/prueba_modelo_real.md)). Las instrucciones
+  se reescribieron para quien no es abogado, y una
+  [comparación de cinco configuraciones](docs/comparacion_modelos.md) eligió el
+  modelo de la demo (D-11) y encontró un defecto más, ya corregido: una demora
+  de Gemini respondía 500.
 - **Sin otra persona:** el proyecto es individual. La revisión del alcance se
   hizo como autorrevisión, y lo que el programa pide a un compañero (el diario
   de fricción, la prueba de transferencia, la verificación cruzada y la lectura
@@ -63,8 +115,12 @@ El detalle de cada ruta, con sus reglas, sus errores y ejemplos que se pueden
 copiar, está en la [referencia de la API](docs/api.md). Se genera ejecutando
 cada ejemplo contra el servicio, así que muestra lo que el servicio responde.
 
-La página web envía la pregunta a la API y muestra la respuesta, sus fuentes
-con enlace a la publicación oficial y la traza. No guarda las preguntas.
+La página web es un chat: envía cada pregunta sola a la API y muestra la
+respuesta con cada cita enlazada a su fuente, las fuentes plegadas bajo la
+respuesta con el enlace a la publicación oficial, y la traza. Ofrece cuatro
+preguntas de ejemplo y 20 preguntas frecuentes, y dice qué normas cubre. No
+guarda las preguntas: al recargar, la conversación se pierde. Su diseño, con la marca de LeyREP, está
+explicado en [docs/diseno_interfaz.md](docs/diseno_interfaz.md).
 
 Por omisión atiende un **modelo simulado**: no entiende la pregunta, busca por
 palabras y copia el comienzo de los 6 fragmentos más cercanos con su cita.
@@ -118,6 +174,11 @@ Cada una, con su origen, su efecto y lo que se decidió, está en
 - **Con Gemini, la pregunta del productor a veces queda sin respuesta.** Si se
   escribe en mayúsculas, Gemini suele leer el numeral 21 del artículo 3 como
   «artículo 21», y la regla de artículos bloquea la respuesta (LIM-07).
+- **Un fragmento que empieza en una letra no dice de quién es la obligación.**
+  Si un artículo es una lista larga, sus letras pueden quedar en otro fragmento,
+  sin el encabezado. Con Gemini, la letra d) del artículo 22 de la ley, que
+  obliga a los sistemas de gestión, se atribuyó al productor (LIM-08,
+  [comparación de modelos](docs/comparacion_modelos.md)).
 
 ## Requisitos
 
@@ -166,6 +227,7 @@ Para cambiar algo:
 | `PERMITIR_RESPALDO` | Configuración | `1` permite que un respaldo, igual al modelo simulado, atienda cuando se pidió `MODELO=real` y falta la clave. `/salud` lo muestra como `respaldo`. Por omisión `0`: sin el modelo real, el servicio falla a la vista. |
 | `GEMINI_API_KEY` | Secreto | Clave de la API de Gemini. Se crea con una cuenta de Google en https://aistudio.google.com/apikey. Solo hace falta con el modelo real. Puede quedar vacía. |
 | `MODELO_GEMINI` | Configuración | Nombre del modelo de Gemini. Vacía usa `gemini-3.5-flash-lite`. |
+| `RAZONAMIENTO_GEMINI` | Configuración | Cuánto razona Gemini antes de responder: `minimal`, `low`, `medium` o `high`. Vacía usa el nivel que trae cada modelo. Más razonamiento da mejores respuestas, pero más lentas y caras; la comparación está en `docs/comparacion_modelos.md`. |
 | `ENTORNO` | Configuración | Etiqueta que devuelve `/salud`: `desarrollo` (por omisión) o `produccion`. |
 | `PUERTO_API` | Configuración | Puerto de tu equipo para la API con Docker. Por omisión, 8000. |
 | `PUERTO_INTERFAZ` | Configuración | Puerto de tu equipo para la página web con Docker. Por omisión, 8080. |
@@ -301,7 +363,9 @@ Los verificadores comprueban cada entrega. Cada uno termina con una línea
 | `python -m verificacion.verificar_mitigaciones` | 13 ataques, 7 alucinaciones y 3 fugas contra el servicio en memoria, con modelos de prueba que se portan mal; incluye CA-08 y CA-10. Con `--solo-salida`, sin el filtro de entrada. | Nada en marcha. |
 | `python -m verificacion.registrar_alucinaciones` | Qué alucinaciones ve el detector y qué decisión tiene cada una que escapa. Con `--escribir`, deja el registro. | Nada en marcha. |
 | `python -m verificacion.medir_preguntas` | CA-11: las 24 preguntas propias, en memoria y con el modelo simulado, y que las que no cumplen sean las limitaciones declaradas. Con `--escribir`, deja el [registro](docs/medicion_preguntas.md). | Nada en marcha. |
-| `python -m verificacion.medir_guion` | Ocho reglas del [guion de la defensa](docs/defensa.md): partes y minutos, palabras por parte, identificadores, riesgos mayores, cifras, tecnologías, diapositivas, pendientes y secretos. Para comprobar la cifra de pruebas las ejecuta, y tarda unos segundos. | Nada en marcha. |
+| `python -m verificacion.medir_guion` | Nueve reglas del [guion de la defensa](docs/defensa.md): partes y minutos, palabras por parte, identificadores, riesgos mayores, cifras, tecnologías, diapositivas, que la demo liste los pasos del ensayo, y pendientes y secretos. Para comprobar la cifra de pruebas las ejecuta, y tarda unos segundos. | Nada en marcha. |
+| `python -m verificacion.ensayo_demo` | Los siete pasos de la demo del Gate 3 contra dos copias del servicio, una de ellas sin clave, y que quepan en dos minutos contando el teclado. Con `--respaldo`, escribe el [respaldo de la demo](docs/demo_respaldo.md); con `--comprobar`, avisa si ya no coincide con lo que responde el servicio. Con `--puerto`, usa otro par de puertos. | Nada en marcha y los puertos 8012 y 8013 libres. |
+| `python -m verificacion.verificar_gate3` | El puntaje del Gate 3: ejecuta los verificadores de esta tabla, los agrupa por criterio de la rúbrica (`verificacion/rubrica_gate3.py`) y decide si aprueba. Con `--con-docker`, entra también lo que vive en los contenedores; con `--escribir`, deja el [informe](docs/gate3.md). Tarda varios minutos. | Todo guardado en git; con `--con-docker`, la solución detenida: la levanta y la apaga sola. |
 | `python -m verificacion.medir_consultas` | CA-07: los tiempos de las 10 consultas de prueba. Con `--url`, contra la solución en marcha; con `--registros`, revisa además un archivo de registros (CA-08). | Nada en marcha. |
 | `python -m verificacion.riesgos` | La matriz de riesgos ordenada por lo que queda. Con `--escribir`, deja el registro. | Nada en marcha. |
 | `python -m verificacion.verificar_riesgos` | Que la matriz de riesgos es coherente y que la evidencia de cada riesgo se cumple al ejecutarla. | Git. |
@@ -316,9 +380,16 @@ verificacion.ejecutar_escenarios`): leen los puertos de la composición.
 
 Resultados de hoy que no son «N de N»:
 
-- `verificar_ejecucion`, 4 de 5: se cumplen 26 de los 28 escenarios.
-- `verificar_registro`, 5 de 6: el registro de ejecución es del 10 de
-  diciembre y el código cambió después; se regenera al cierre.
+- `verificar_ejecucion`, 4 de 5: se cumplen 26 de los 28 escenarios. Con el
+  modelo simulado fallan E-09 y E-16; la causa y los ajustes probados están en
+  la [bitácora de ajustes](docs/bitacora_ajustes.md).
+- `verificar_gate3 --con-docker` no aprueba por lo anterior: la ejecución es
+  una de las fuentes del criterio no compensable NC-1, que no se compensa con
+  el resto del puntaje. El [informe del Gate 3](docs/gate3.md) dice qué falla
+  y lo que haría falta para cerrarlo: repetir los 28 escenarios con Gemini.
+- `verificar_registro`, 5 de 6 mientras el código cambia: el registro de
+  ejecución se regenera con `registrar_ejecucion` en el commit de evidencia del
+  Gate 3.
 - `ejecutar_matriz` cumple 14 de 17 escenarios: los otros 3 son limitaciones
   declaradas, y `verificar_matriz` da 6 de 6.
 
@@ -364,11 +435,22 @@ paso y muestra qué entrega cada componente.
   todos modos con un reemplazo declarado, agrega `PERMITIR_RESPALDO=1`.
 - **Con `MODELO=real`, las consultas responden 503 con
   `indice_no_disponible`.** La imagen solo trae el índice del modelo simulado.
-  El de Gemini usa cuota de tu clave y se construye aparte, con
+  Si ya lo construiste fuera del contenedor (ver
+  [la prueba con el modelo real](docs/prueba_modelo_real.md)), cópialo sin gastar
+  cuota con `docker compose cp indice_normas/gemini-embedding-001 api:/app/indice_normas/`
+  y `docker compose exec -u root api chown -R app /app/indice_normas/gemini-embedding-001`.
+  Si no, se construye dentro, con cuota de tu clave:
   `docker compose exec api python -m servicio.indexar --embeddings gemini --confirmar-consumo`.
-  Se pierde al recrear el contenedor. Este camino no se ha probado.
+  En los dos casos se pierde al recrear el contenedor. Copiarlo se probó el 18 de
+  diciembre; construirlo dentro, no.
 - **Con `MODELO=real`, una consulta responde 503 «cuota agotada».** El plan
   gratuito de Gemini admite unas 10 respuestas por minuto. Espera un minuto.
+- **Con `MODELO=real`, una consulta responde 503 «no respondió a tiempo» o
+  «alta demanda».** Gemini pasó de los 30 s que espera el servicio o está
+  saturado. Vuelve a preguntar. Si pasa seguido con un modelo mayor, baja su
+  razonamiento con `RAZONAMIENTO_GEMINI=low`
+  ([comparación de modelos](docs/comparacion_modelos.md)). Con el plan gratuito,
+  solo `gemini-3.5-flash-lite` responde de forma estable.
 - **La página dice «No se pudo contactar a la API».** La API no está
   disponible. Revisa `docker compose ps` y `docker compose logs api`.
 - **Cambié el código y no se nota.** La imagen no se actualiza sola: vuelve a
@@ -415,6 +497,13 @@ las alternativas descartadas, está en [docs/decisiones.md](docs/decisiones.md).
 - **Las pruebas que piden otra persona las hace un agente sin contexto
   (D-10).** El proyecto es individual; cada registro declara que no fue una
   persona. El costo: sus tiempos no se comparan con los de alguien nuevo.
+- **Modelo de la demo: `gemini-3.5-flash` con razonamiento low; por omisión,
+  `gemini-3.5-flash-lite` (D-11).** En una
+  [comparación de cinco configuraciones](docs/comparacion_modelos.md), respondió
+  12 de 14 preguntas, contra 11 de `gemini-3.5-flash-lite`, en unos 6 segundos.
+  Con su propio nivel de razonamiento respondía 13, pero a veces pasaba de los
+  30 s del servicio. El costo: necesita la facturación activa. Por omisión sigue
+  el modelo que responde con el plan gratuito.
 
 ## Estructura del repositorio
 
@@ -422,12 +511,12 @@ las alternativas descartadas, está en [docs/decisiones.md](docs/decisiones.md).
 | --- | --- |
 | `servicio/` | La API: rutas (`servicio/main.py`), contrato (`servicio/esquemas.py`), errores, configuración, cadena de respuesta (`servicio/cadena.py`), modelos y registros sin contenido. |
 | `servicio/normas/` | Catálogo de normas, corte en fragmentos, embeddings e índice Chroma. |
-| `interfaz/` | La página web y su imagen. Solo habla con la API, y es opcional: la API funciona sin ella. |
+| `interfaz/` | La página web, con la marca de LeyREP, y su imagen. Solo habla con la API, y es opcional: la API funciona sin ella. |
 | `datos/` | Las normas del corpus y el registro de estado. Su procedencia está en [datos/README.md](datos/README.md). |
 | `ingesta/` | Los programas que convierten el PDF oficial de cada norma en el texto que lee el servicio. |
 | `tests/` | Pruebas por HTTP y por componente (`tests/parciales/`). |
 | `verificacion/` | Tabla de casos, escenarios de extremo a extremo y comprobaciones ejecutables de cada entrega, que se ejecutan con `python -m` (la sección «Pruebas» dice qué hace cada una). No hacen falta para usar el servicio. |
-| `docs/` | Diseño, registros, las matrices de pruebas y de riesgos y el guion de la defensa. El índice está en [docs/README.md](docs/README.md). |
+| `docs/` | Diseño, registros, las matrices de pruebas y de riesgos, el guion, la presentación y el video de la defensa, y el informe del Gate 3. El índice está en [docs/README.md](docs/README.md). |
 | `Dockerfile`, `compose.yaml`, `.env.example` | La imagen de la API, la composición de los dos servicios y las variables que acepta. |
 
 ## Verificación cruzada
@@ -447,5 +536,9 @@ están en [docs/verificacion_cruzada.md](docs/verificacion_cruzada.md).
   del Gate 2; el del DS 8/2019 es nuevo.
 - Los verificadores de `verificacion/` están adaptados de las actividades del
   programa.
+- El logo de LeyREP y los colores de leyrep.cl son de LeyREP, del mismo equipo
+  del autor, que autorizó su uso en la página, el video y la presentación. El
+  logo de BrandonHC es la marca personal del autor. La fuente Inter va dentro
+  de la página con su licencia SIL Open Font License 1.1.
 - El código y los documentos se escribieron con asistencia de IA (Claude Code)
   a partir de las decisiones de alcance del autor.

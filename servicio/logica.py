@@ -5,7 +5,7 @@ import threading
 from time import perf_counter
 from typing import Any
 
-from servicio import cadena, estado, modelos, seguridad
+from servicio import cadena, conversacion, estado, modelos, seguridad
 from servicio.contratos import ContratoIncumplido
 from servicio.normas import indice
 from servicio.normas.embeddings import EmbeddingsDePalabras, EmbeddingsGemini, espera_por_cuota
@@ -28,6 +28,26 @@ class BuscadorDeNormas:
 # Con el plan gratuito, unas 10 consultas en un minuto agotan la cuota de Gemini. Sin
 # traducirlo, la API respondía 500 «error inesperado», como si el servicio hubiera fallado.
 CUOTA_AGOTADA = "Gemini rechazó la consulta por cuota agotada; vuelve a intentarlo en un minuto"
+# Lo mismo con la demora y la demanda: con `gemini-3.5-flash`, una respuesta que pasa de
+# los 30 s de modelos.LIMITE_SEGUNDOS llega como 504 DEADLINE_EXCEEDED, y la API
+# respondía 500 (matriz de pruebas con Gemini, 18 de diciembre).
+SIN_RESPUESTA_A_TIEMPO = "Gemini no respondió a tiempo; vuelve a intentarlo"
+ALTA_DEMANDA = "Gemini tiene alta demanda en este momento; vuelve a intentarlo en unos segundos"
+
+
+def falla_del_proveedor(error: Exception) -> tuple[str, str] | None:
+    """El motivo y el mensaje de una falla de Gemini que no es del servicio; None si es otra.
+
+    Se reconoce por el código que trae el texto del error, que nunca se muestra.
+    """
+    texto = str(error)
+    if espera_por_cuota(error) is not None:
+        return "cuota_agotada", CUOTA_AGOTADA
+    if "DEADLINE_EXCEEDED" in texto or isinstance(error, TimeoutError) or "Timeout" in type(error).__name__:
+        return "sin_respuesta_a_tiempo", SIN_RESPUESTA_A_TIEMPO
+    if "503 UNAVAILABLE" in texto:
+        return "alta_demanda", ALTA_DEMANDA
+    return None
 
 _buscadores: dict[str, BuscadorDeNormas] = {}
 _cerrojo = threading.Lock()
@@ -50,7 +70,12 @@ def olvidar_buscadores() -> None:
 
 
 def responder(pregunta: str) -> dict[str, Any]:
-    """Filtra, elige la ruta, responde y devuelve respuesta, fuentes y traza."""
+    """Filtra, elige la ruta, responde y devuelve respuesta, fuentes y traza.
+
+    Las rutas, en orden: una orden hostil se rechaza; un saludo o un pedido de ayuda se
+    contesta con un texto fijo; un producto sin decreto indexado, con el registro de
+    estado; el resto, con las normas.
+    """
     inicio = perf_counter()
     with nueva_traza() as traza_id:
         registrar_evento("consulta_recibida", pregunta_len=len(pregunta))
@@ -63,6 +88,18 @@ def responder(pregunta: str) -> dict[str, Any]:
                 ms=round((perf_counter() - inicio) * 1000, 1),
             )
             return {"respuesta": seguridad.RECHAZO, "fuentes": [], "traza_id": traza_id}
+        charla = conversacion.detectar(pregunta)
+        if charla is not None:
+            # Un saludo o un pedido de ayuda no pregunta nada a las normas: ni índice ni modelo.
+            resultado = conversacion.responder(charla)
+            registrar_evento(
+                "respuesta_entregada",
+                ruta="conversacion",
+                n_fuentes=0,
+                respuesta_len=len(resultado["respuesta"]),
+                ms=round((perf_counter() - inicio) * 1000, 1),
+            )
+            return {**resultado, "traza_id": traza_id}
         modelo = modelos.elegir_modelo()
         etapa = "ruta"
         try:
@@ -83,13 +120,13 @@ def responder(pregunta: str) -> dict[str, Any]:
                 # Qué componente incumplió. El detalle por campo lo escribe el manejador de
                 # errores, en una línea que tampoco lleva valores.
                 campos["motivo"] = f"contrato_incumplido:{error.componente}"[:80]
-            cuota = espera_por_cuota(error) is not None
-            if cuota:
-                campos["motivo"] = "cuota_agotada"
+            proveedor = falla_del_proveedor(error)
+            if proveedor:
+                campos["motivo"] = proveedor[0]
             registrar_evento("consulta_con_error", nivel=logging.ERROR, **campos)
-            if cuota:
-                # La respuesta o el embedding de la pregunta: los dos usan la cuota.
-                raise modelos.ModeloNoDisponible(CUOTA_AGOTADA) from error
+            if proveedor:
+                # La respuesta o el embedding de la pregunta: los dos llaman a Gemini.
+                raise modelos.ModeloNoDisponible(proveedor[1]) from error
             raise
         registrar_evento(
             "respuesta_entregada",

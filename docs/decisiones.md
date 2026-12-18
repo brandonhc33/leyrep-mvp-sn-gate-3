@@ -172,3 +172,32 @@ cuál reemplaza.
 - **Costo:** Sus tiempos no son comparables con los de una persona. Lee rápido y
   conoce proyectos parecidos, así que puede pasar por alto lo que detendría a
   alguien nuevo.
+
+## D-11 Modelo de la demo: `gemini-3.5-flash` con razonamiento low; por omisión, `gemini-3.5-flash-lite`
+
+- **Estado:** vigente
+- **Contexto:** Con `gemini-3.5-flash-lite`, 3 de 14 preguntas recibían «No
+  encuentro», y dos de ellas tenían respuesta en los artículos que entregaba la
+  búsqueda: el sistema colectivo de gestión y la pila de neumáticos. El 18 de
+  diciembre se compararon cinco configuraciones con las mismas preguntas,
+  instrucciones e índice, y se corrió la matriz de pruebas con dos de ellas
+  ([comparación de modelos](comparacion_modelos.md)).
+- **Decisión:** El video de la demo usa `gemini-3.5-flash` con razonamiento
+  low, elegidos con `MODELO_GEMINI` y la variable nueva `RAZONAMIENTO_GEMINI`,
+  sin cambiar el código. El ensayo (`ensayo_demo`) sigue con el simulado, para
+  repetirse sin internet. Respondió 12 de 14 preguntas y 14 de 17 escenarios,
+  con 11 s de máximo: lejos de los 30 s que espera el servicio. El código sigue
+  usando `gemini-3.5-flash-lite` por omisión.
+- **Alternativas descartadas:** `gemini-3.5-flash` con su propio nivel de
+  razonamiento: las mejores respuestas (13 de 14), pero 18 s de mediana, y en la
+  matriz 2 de 10 respuestas pasaron de 30 s y fallaron. Con razonamiento medium:
+  casi tan lento, y le habló a quien pregunta como si fuera el productor.
+  `gemini-pro-latest`: la misma calidad que `flash`, más lento y con fallas por
+  tiempo. `gemini-3.5-flash` por omisión en el código: con el plan gratuito no
+  responde, y quien revise el proyecto con su clave gratuita se quedaría sin
+  modelo.
+- **Costo:** Necesita la facturación activa y cobra por cada consulta. Con
+  razonamiento low, la pila de neumáticos recibe «No encuentro» y una respuesta
+  salió con letras de otro alfabeto: las respuestas del video se revisan antes
+  de grabar. El cambio de modelo no corrige lo que viene de cómo se parten las
+  normas (LIM-08).

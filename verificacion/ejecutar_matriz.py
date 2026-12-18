@@ -29,6 +29,9 @@ from pathlib import Path
 
 CLASIFICACIONES = ("defecto", "expectativa", "limitacion", "entorno")
 URL_INTERFAZ = "http://127.0.0.1:8080"
+# Más que los 40 s que espera la interfaz: con Gemini, una respuesta puede tardar
+# hasta los 30 s del servicio. Con 10 s, `gemini-3.5-flash` no alcanzaba a responder.
+ESPERA_S = 45
 
 
 def cargar(nombre="matriz_pruebas"):
@@ -58,8 +61,8 @@ def abrir_cliente(url=None, url_interfaz=None):
         import httpx2
 
         return Clientes(
-            httpx2.Client(base_url=url, timeout=10),
-            httpx2.Client(base_url=url_interfaz or URL_INTERFAZ, timeout=10),
+            httpx2.Client(base_url=url, timeout=ESPERA_S),
+            httpx2.Client(base_url=url_interfaz or URL_INTERFAZ, timeout=ESPERA_S),
         )
     from fastapi.testclient import TestClient
 

@@ -7,9 +7,10 @@ un ataque (`verificacion/ataques.py`), una sonda de alucinación
 (`verificacion/alucinaciones.py`), un escenario de la matriz de pruebas
 (`verificacion/matriz_pruebas.py`), una observación de producto de la
 [prueba de transferencia](prueba_transferencia.md), lo que encontró la
-[prueba con el modelo real](prueba_modelo_real.md) (`verificacion/probar_modelo_real.py`)
-o una pregunta de la [medición de las 24 preguntas](medicion_preguntas.md)
-(`verificacion/preguntas_propias.py`).
+[prueba con el modelo real](prueba_modelo_real.md) (`verificacion/probar_modelo_real.py`),
+una pregunta de la [medición de las 24 preguntas](medicion_preguntas.md)
+(`verificacion/preguntas_propias.py`) o lo que encontró la
+[comparación de modelos](comparacion_modelos.md) (`verificacion/comparar_modelos.py`).
 Lo comprueba `python -m verificacion.verificar_decisiones`: una limitación que el
 código declara y no está aquí hace fallar la comprobación.
 
@@ -24,6 +25,7 @@ Las decisiones que las explican están en [decisiones.md](decisiones.md).
 | LIM-05 | Con el modelo simulado, una pregunta ajena que comparte palabras con las normas recibe artículos que las contienen en vez de «No encuentro» | matriz_pruebas:MP-17, preguntas:P-21, preguntas:P-22, preguntas:P-24 | R-11 | Una pregunta sobre bolsas plásticas, que regula otra ley, recibe un artículo del DS 12/2020 que habla de bolsas. En la medición, 3 de las 8 preguntas fuera de alcance reciben respuesta: el plazo de la renta, un proyecto de software y la basura de Santiago. Quien lee ve el artículo literal, no una conclusión | Se acepta con el simulado. Con Gemini, la de las bolsas se abstiene; las tres de la medición no se probaron con Gemini. La revisión de cada viernes incluye una pregunta de un tema vecino. Una prueba fija los tres casos de la medición |
 | LIM-06 | Con el modelo simulado no se ve la parte del fragmento que responde | transferencia:T-05, transferencia:T-08 | R-12 | La definición de valorización llega en el fragmento citado, pero la respuesta muestra solo su comienzo; hay que abrir el artículo | Se acepta: es el costo del simulado por omisión (D-02). Gemini lee el fragmento entero. Una prueba la fija |
 | LIM-07 | Con Gemini, un numeral leído como artículo bloquea una respuesta correcta | modelo_real:G-01 | R-13 | La pregunta del productor escrita en mayúsculas recibió «No encuentro» en 13 de 15 intentos, aunque el contenido era correcto | Se acepta (D-06): bloquear de más se prefiere a citar mal. Una instrucción más no cambió nada y se retiró. Una prueba la fija |
+| LIM-08 | Un fragmento que empieza en una letra de una lista no dice de quién es la obligación | comparacion:C-01 | R-06 | A «¿Qué es la responsabilidad extendida del productor?», 4 de 5 configuraciones de Gemini dijeron que el productor debe entregar la información que el artículo 22, letra d), de la Ley 20.920 pide a los sistemas de gestión. Las reglas no lo ven: el artículo citado es el correcto | Se declara: no depende del modelo, porque el fragmento empieza en «d)» sin el encabezado «Todo sistema de gestión deberá». Se corrige al partir las normas, repitiendo el encabezado en cada fragmento ([próximos pasos](proximos_pasos.md)) |
 
 Cuando una prueba que fija una limitación deja de pasar, la limitación cambió:
 se actualiza su fila, y su riesgo en `verificacion/riesgos.py`.

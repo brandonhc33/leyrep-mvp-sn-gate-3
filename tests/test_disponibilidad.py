@@ -50,3 +50,34 @@ def test_sin_cuota_de_gemini_responde_503_y_lo_dice(monkeypatch):
     assert r.status_code == 503
     assert r.json()["codigo"] == "modelo_no_disponible"
     assert "cuota" in r.json()["mensaje"] and "RESOURCE_EXHAUSTED" not in r.json()["mensaje"]
+
+
+@pytest.mark.parametrize(
+    "falla, dice",
+    [
+        # Con gemini-3.5-flash, la matriz de pruebas recibió 500 por estas dos.
+        (RuntimeError("504 DEADLINE_EXCEEDED. Deadline expired before operation could complete."), "a tiempo"),
+        (TimeoutError("The read operation timed out"), "a tiempo"),
+        (RuntimeError("503 UNAVAILABLE. This model is currently experiencing high demand."), "alta demanda"),
+    ],
+    ids=["504", "tiempo", "503"],
+)
+def test_una_demora_o_la_demanda_de_gemini_responden_503_y_lo_dicen(monkeypatch, falla, dice):
+    def fallar(pregunta, modelo, buscador):
+        raise falla
+
+    monkeypatch.setattr("servicio.cadena.ejecutar", fallar)
+    r = cliente.post("/consultas", json={"pregunta": "¿Qué es un envase domiciliario?"})
+    assert r.status_code == 503
+    assert r.json()["codigo"] == "modelo_no_disponible"
+    assert dice in r.json()["mensaje"]
+    assert "DEADLINE" not in r.json()["mensaje"] and "UNAVAILABLE" not in r.json()["mensaje"]
+
+
+def test_otro_error_sigue_siendo_interno(monkeypatch):
+    def fallar(pregunta, modelo, buscador):
+        raise ValueError("503 en otro contexto, sin la palabra que lo marca")
+
+    monkeypatch.setattr("servicio.cadena.ejecutar", fallar)
+    r = cliente.post("/consultas", json={"pregunta": "¿Qué es un envase domiciliario?"})
+    assert r.status_code == 500

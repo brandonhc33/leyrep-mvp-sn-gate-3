@@ -475,5 +475,104 @@ PASA  GUION-8 pendientes y secretos -> sin pendientes; ninguna clave ni valor
 
 ### Gate 3: demostración, rúbrica y verificador
 
-Pendiente. Pide la ruta del repositorio, el informe `docs/gate3.md`, la salida
-de `verificar_gate3 --con-docker` y la presentación ejecutiva.
+- Repositorio: https://github.com/brandonhc33/leyrep-mvp-sn-gate-3, en los
+  commits «Gate 3: demostracion, rubrica y verificador» y «evidencia del Gate
+  3», con la etiqueta `gate-3`.
+- La actividad pide la ruta del repositorio, el informe, la salida de
+  `verificar_gate3 --con-docker` y la presentación ejecutiva. El informe es
+  [gate3.md](gate3.md): lo escribe el mismo comando con `--escribir`, y trae lo
+  que imprime, con el commit evaluado. La presentación es
+  [presentacion.pdf](presentacion.pdf).
+- Archivos nuevos: `verificacion/ensayo_demo.py`, `verificacion/rubrica_gate3.py`,
+  `verificacion/verificar_gate3.py`, sus pruebas en `tests/parciales/`, el
+  [respaldo de la demo](demo_respaldo.md), el [video](video_demo.mp4) con las
+  imágenes del README en `docs/img/`, la
+  presentación, el informe, el [diseño de la página](diseno_interfaz.md) y los
+  [próximos pasos](proximos_pasos.md), la [comparación de modelos](comparacion_modelos.md)
+  con su script `verificacion/comparar_modelos.py`. Cambian el guion, su medidor
+  (la regla de la demo), la página web, las instrucciones de Gemini, la
+  configuración (`RAZONAMIENTO_GEMINI`), los errores de Gemini que ahora
+  responden 503, la decisión D-11 y la limitación LIM-08.
+
+**La defensa dura 9 minutos.** El curso fija 8 minutos y 8 diapositivas. La
+parte de riesgos tiene un minuto y una diapositiva más, para mostrar la matriz
+completa, que el curso pide tener a la vista en esa parte, con cada riesgo antes
+y después de mitigar. El autor decidió pasarse ese minuto, y `medir_guion` lo
+comprueba con 9 de cada uno.
+Después de la diapositiva 9, un anexo de 4 que no se presenta responde las
+preguntas probables: los requerimientos y lo que se cumplió, las pruebas, el
+RAG por dentro y la comparación de modelos. El guion lista esas preguntas y
+dónde está cada respuesta.
+
+**La rúbrica.** `verificacion/rubrica_gate3.py` trae los ocho criterios de la
+actividad con sus pesos, el umbral de 60 puntos y los cuatro criterios que no
+se compensan con el resto del puntaje. Cada criterio sale de verificadores que
+ya existían: ninguno se escribió para el Gate. Dos cosas no las puede
+comprobar un programa y las confirma el evaluador: que el docente aprobó el
+video en vez de la demo en vivo (NC-3) y que el corpus no tenga datos de
+personas ni de empresas (parte de NC-4).
+
+**La demo.** Con la aprobación del docente, la demo se muestra en un video.
+`python -m verificacion.ensayo_demo` comprueba los siete pasos contra una copia
+del servicio (8 de 8, 114 segundos de los 120 que caben) y deja el respaldo.
+El video se grabó el 18 de diciembre sobre la solución en contenedores, con
+`gemini-3.5-flash` y razonamiento low (D-11): el paso 1 con `curl` a la API,
+los pasos 2 a 6 en una sola conversación de la página web y el 7 con el ensayo,
+que repite la demo sin internet con el simulado y levanta una copia sin clave.
+Con Gemini, la pregunta de la renta recibe «No encuentro», así que el paso 6 del
+video muestra otra limitación: «una pila de cajas» recibe el estado de las pilas
+(LIM-04). El ensayo y el respaldo conservan la de la renta, que es del simulado
+(LIM-05). Los comandos se ejecutan de verdad mientras se graba, y antes de
+seguir se comprueba que cada respuesta de Gemini diga lo que se narra. Lo que
+se dice va en una banda bajo cada paso. El video también está en YouTube, como
+no listado: https://youtu.be/Te7p_1F3DRs. El README lo muestra con una portada
+que lo abre, los siete pasos con su minuto y tres capturas de la página.
+
+**La página, el video y la presentación, con la marca de LeyREP.** La página de consultas se rediseñó con los colores y el logo de leyrep.cl, que
+LeyREP autorizó, y pasó a ser un chat (RF-06): cada cita lleva a su fuente, y
+las fuentes se pliegan bajo cada respuesta ([diseño](diseno_interfaz.md)).
+RF-06 es deseable y entró antes de que el verificador apruebe, a pedido del
+autor; los escenarios de la ejecución consultan la API, no la página. La ruta
+`/preguntar` y lo que la API responde a una consulta sobre las normas no
+cambiaron; un saludo o un pedido de ayuda recibe ahora una presentación fija,
+sin modelo ni citas. El video y las capturas de la presentación se hicieron
+después, sobre esa página y con Gemini.
+
+**El resultado: no aprueba, por un criterio no compensable.** La ejecución
+completa da 4 de 5: se cumplen 26 de los 28 escenarios, y con el modelo
+simulado fallan E-09 (la multa de quien no cumple las metas) y E-16 (las
+bolsas plásticas, que regula otra ley). La ejecución es una de las fuentes de
+NC-1, y un no compensable que falla no se compensa con el resto del puntaje:
+el informe dice NO APRUEBA aunque el puntaje pase el umbral. No se cambió la
+rúbrica ni el verificador para que el resultado cambie. La
+[bitácora de ajustes](bitacora_ajustes.md) proponía repetir los 28 escenarios
+con Gemini. Se probó el 18 de diciembre dentro de los contenedores, con el
+modelo de la demo: 25 de 28, uno menos que con el simulado. Gemini se abstiene
+con las bolsas plásticas (E-16), pero la búsqueda tampoco trae el artículo 40 a
+la pregunta de la multa (E-09). Cambiar de modelo no habría cambiado el
+resultado.
+
+**Fallos provocados**, cada uno en una copia del repositorio, con
+`python -m verificacion.verificar_gate3` sin Docker:
+
+| Qué se provoca en la copia | Qué dice el verificador |
+| --- | --- |
+| Una clave de Gemini falsa pegada en `docs/nota_suelta.md` (no compensable) | `FALLA secretos -> 4 de 5: SEC-1 archivos sin secretos -> 2 hallazgos`, con la clave enmascarada; bajan C4 y C6 y el puntaje queda en 97,6, pero `FALLA NC-4 ... -> falla secretos` y `Resultado: NO APRUEBA` |
+| La ruta `/consultas` renombrada a `/consulta` (no compensable) | Fallan la prueba en frío, la demo, el respaldo, las mitigaciones, el servicio, la referencia de la API, 29 pruebas, la matriz, los riesgos, el README y el guion. Puntaje 59,3, bajo el umbral; `FALLA NC-1 ... -> falla frio, demo`, `FALLA NC-2 ... -> falla servicio` y `Resultado: NO APRUEBA` |
+| Una respuesta del respaldo de la demo cambiada a mano (compensable) | `FALLA respaldo -> 8 de 9: docs/demo_respaldo.md está desactualizado`; C8 baja a 9,6 y el puntaje a 99,6; los no compensables pasan y, sin Docker, `Resultado: PROVISIONAL` |
+| Sin `docs/presentacion.pdf` | `FALTA Presentación ejecutiva -> docs/presentacion.pdf` y `1 de 5 entregables incompletos: no hay nada que evaluar`; termina con 1 sin ejecutar ningún verificador |
+
+El segundo fallo encontró un defecto del verificador: 59,3 puntos se
+imprimían como nota 4,0, que se lee como aprobado aunque el puntaje no llegue
+al umbral. La nota bajo el umbral ahora se trunca a un decimal (3,9), con su
+prueba en `tests/parciales/test_gate3.py`. No cambia ninguna decisión: el
+resultado sale del puntaje y de los no compensables, no de la nota.
+
+**Lo que el informe no demuestra**, y dice: que la presentación y el video
+digan lo correcto (de ellos solo comprueba que existen; lo que se dice se mide
+en el guion), que el tiempo de la demo sea el de una persona y lo que solo
+confirma el evaluador.
+
+**Los próximos pasos** van en la presentación y en
+[proximos_pasos.md](proximos_pasos.md): una v2 que junta lo que este prototipo
+probó con el asistente de WhatsApp y el chat de leyrep.cl que LeyREP ya tiene.

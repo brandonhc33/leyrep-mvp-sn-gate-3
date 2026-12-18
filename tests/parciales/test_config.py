@@ -16,17 +16,23 @@ def test_entorno_toma_el_valor_de_la_variable(monkeypatch):
 
 
 def test_una_variable_vacia_vale_lo_mismo_que_una_ausente(monkeypatch):
-    for nombre in ("ENTORNO", "MODELO", "MODELO_GEMINI", "DIRECTORIO_INDICE"):
+    for nombre in ("ENTORNO", "MODELO", "MODELO_GEMINI", "RAZONAMIENTO_GEMINI", "DIRECTORIO_INDICE"):
         monkeypatch.setenv(nombre, "  ")
     assert config.entorno() == "desarrollo"
     assert config.modelo_pedido() == "simulado"
     assert config.nombre_modelo_real() == "gemini-3.5-flash-lite"
+    assert config.razonamiento_modelo_real() == ""
     assert config.directorio_indice() == config.RAIZ / "indice_normas"
 
 
 def test_el_modelo_pedido_no_distingue_mayusculas(monkeypatch):
     monkeypatch.setenv("MODELO", " Real ")
     assert config.modelo_pedido() == "real"
+
+
+def test_el_razonamiento_no_distingue_mayusculas(monkeypatch):
+    monkeypatch.setenv("RAZONAMIENTO_GEMINI", " Medium ")
+    assert config.razonamiento_modelo_real() == "medium"
 
 
 def test_sin_clave_el_modelo_no_esta_configurado(monkeypatch):
@@ -67,7 +73,7 @@ def test_las_pruebas_no_llaman_al_modelo_real_sin_clave_y_sin_pedirlo(monkeypatc
 
 # El nombre de la clave va por variable: buscar_secretos marca toda asignación literal
 # a un nombre con KEY, aunque el valor sea de prueba.
-CLAVE, NOMBRE_MODELO = config.VARIABLES_DE_GEMINI
+CLAVE, NOMBRE_MODELO, _RAZONAMIENTO = config.VARIABLES_DE_GEMINI
 ENV_LOCAL = f"""# Comentario
 MODELO=real
 export {CLAVE}="clave-de-prueba"

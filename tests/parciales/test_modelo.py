@@ -39,6 +39,51 @@ def test_un_valor_desconocido_de_modelo_no_se_adivina(monkeypatch):
         modelos.elegir_modelo()
 
 
+def _real_con_razonamiento(monkeypatch, nivel):
+    monkeypatch.setenv("MODELO", "real")
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-de-prueba")
+    monkeypatch.setenv("RAZONAMIENTO_GEMINI", nivel)
+
+
+def test_un_nivel_de_razonamiento_desconocido_falla_a_la_vista(monkeypatch):
+    _real_con_razonamiento(monkeypatch, "muchisimo")
+    with pytest.raises(modelos.ModeloNoDisponible, match="RAZONAMIENTO_GEMINI"):
+        modelos.elegir_modelo()
+
+
+def test_cambiar_el_razonamiento_cambia_el_modelo_que_atiende(monkeypatch):
+    _real_con_razonamiento(monkeypatch, "medium")
+    medio = modelos.elegir_modelo()
+    assert medio.razonamiento == "medium"
+    assert modelos.elegir_modelo() is medio
+    monkeypatch.setenv("RAZONAMIENTO_GEMINI", "")
+    assert modelos.elegir_modelo().razonamiento == ""
+
+
+class _ConectorFalso:
+    """Guarda con qué se creó el conector de Gemini, sin llamar a la red."""
+
+    creado_con: dict = {}
+
+    def __init__(self, **opciones):
+        _ConectorFalso.creado_con = opciones
+
+    def invoke(self, mensajes):
+        return type("Mensaje", (), {"text": "respuesta"})()
+
+
+@pytest.mark.parametrize("nivel, enviado", [("medium", {"reasoning_effort": "medium"}), ("", {})])
+def test_el_nivel_de_razonamiento_solo_se_envia_si_se_pidio(monkeypatch, nivel, enviado):
+    import langchain_google_genai
+
+    monkeypatch.setattr(langchain_google_genai, "ChatGoogleGenerativeAI", _ConectorFalso)
+    modelo = modelos.ModeloGemini("gemini-de-prueba", "clave-de-prueba", nivel)
+    assert modelo.generar(_prompt()) == "respuesta"
+    opciones = _ConectorFalso.creado_con
+    assert {k: v for k, v in opciones.items() if k == "reasoning_effort"} == enviado
+    assert opciones["model"] == "gemini-de-prueba"
+
+
 def test_el_simulado_solo_cita_numeros_del_contexto():
     texto = modelos.ModeloSimulado().generar(_prompt(cantidad=2))
     assert {int(n) for n in re.findall(r"\[(\d+)\]", texto)} == {1, 2}
