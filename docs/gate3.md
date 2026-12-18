@@ -5,7 +5,7 @@ entra también lo que vive en los contenedores.
 
 - Fecha: 2026-12-18
 - Modo: con Docker
-- Commit evaluado: 7ff4026 (sin cambios de código)
+- Commit evaluado: 5f71650 (sin cambios de código)
 - Huella de la evidencia: 6f2a808f788e
 - Puntaje: 98.8 de 100 (umbral 60)
 - Nota: 6.9 (escala 1 a 7; 60 puntos dan 4.0)

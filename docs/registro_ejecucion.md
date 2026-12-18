@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-18 17:50:08 |
-| Commit del código | 7ff4026 (sin cambios) |
+| Fecha (UTC) | 2026-12-18 18:18:17 |
+| Commit del código | 5f71650 (sin cambios) |
 | Python | 3.12.13 |
 | Imágenes | asistente-ley-rep/api:0.1.0 (healthy), asistente-ley-rep/interfaz:0.1.0 (healthy) |
 
