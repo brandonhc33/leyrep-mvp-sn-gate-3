@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-12 04:43:11 |
-| Commit del código | 7983ce0 (sin cambios) |
+| Fecha (UTC) | 2026-12-18 17:21:56 |
+| Commit del código | 7577ef2 (sin cambios) |
 | Python | 3.12.13 |
 | Imágenes | asistente-ley-rep/api:0.1.0 (healthy), asistente-ley-rep/interfaz:0.1.0 (healthy) |
 
@@ -25,8 +25,8 @@
 ## Resultados
 
 - Escenarios: 26 de 28 cumplidos (por la interfaz).
-- Pruebas automáticas: 150 pasan, 0 fallan, 3 se omiten.
-- Ajustes: 11 iteraciones, 9 conservadas (ver docs/bitacora_ajustes.md).
+- Pruebas automáticas: 355 pasan, 0 fallan, 3 se omiten.
+- Ajustes: 12 iteraciones, 9 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
 |---|---|---|
@@ -85,12 +85,17 @@ comienzo de los fragmentos recuperados y no redacta ni decide si alcanzan para
 responder. Tampoco se probó la búsqueda con los embeddings de Gemini: el
 índice de esta ejecución compara palabras. Las 26 respuestas cumplidas no
 dicen nada de cómo responde Gemini ni de si sus citas son fieles al texto.
+Gemini se probó aparte, con las 10 consultas de prueba y la matriz de pruebas
+(docs/prueba_modelo_real.md), y es el modelo del video de la demo (D-11).
 
-No se probó con más de una persona a la vez, ni en otro equipo, ni partiendo
-de una copia limpia del repositorio. El texto del DS 8/2019 no lo ha leído una
-persona. El código no estaba confirmado en git al ejecutar.
+No se probó con más de una persona a la vez ni en otro equipo. Esta ejecución
+corrió en la carpeta de trabajo, con el código igual al commit; la copia limpia
+del repositorio la prueba aparte `python -m verificacion.probar_en_frio`. El
+texto del DS 8/2019 no lo ha leído una persona.
 
 ## Siguiente paso
 
-Confirmar el código en un commit y generar este registro de nuevo, para que
-identifique el código que se ejecutó.
+Generar este registro de nuevo cada vez que cambie el código, con
+`python -m verificacion.registrar_ejecucion`, para que siga nombrando el commit
+que se ejecutó. E-09 y E-16 quedan declarados como limitaciones (LIM-03 y
+LIM-05, en docs/limitaciones.md).

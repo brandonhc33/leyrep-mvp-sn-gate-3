@@ -3,24 +3,24 @@
 Lo escribe `python -m verificacion.verificar_gate3 --escribir`; con `--con-docker`
 entra también lo que vive en los contenedores.
 
-- Fecha: 2026-12-17
-- Modo: sin Docker
-- Commit evaluado: ce51b62 (con código sin guardar: README.md, interfaz/pagina.html, tests/parciales/test_ensayo_demo.py)
-- Huella de la evidencia: 1eb307fb89f0
-- Puntaje: 100.0 de 100 (umbral 60)
-- Nota: 7.0 (escala 1 a 7; 60 puntos dan 4.0)
-- Resultado: PROVISIONAL (faltan las comprobaciones con Docker: stack, ejecucion, registro)
+- Fecha: 2026-12-18
+- Modo: con Docker
+- Commit evaluado: 7577ef2 (sin cambios de código)
+- Huella de la evidencia: 276e009effc4
+- Puntaje: 98.8 de 100 (umbral 60)
+- Nota: 6.9 (escala 1 a 7; 60 puntos dan 4.0)
+- Resultado: NO APRUEBA (un criterio no compensable falla)
 
 ## Criterios
 
 | ID | Criterio | Peso | Puntos | Evidencia |
 | --- | --- | --- | --- | --- |
 | C1 | Problema, requerimientos y arquitectura | 10 | 10.0 | ficha 1/1, decisiones 7/7 |
-| C2 | Funcionamiento end-to-end | 25 | 25.0 | frio 5/5, demo 8/8 |
-| C3 | Integración IA, orquestación y RAG | 15 | 15.0 | mitigaciones 23/23, ia 67/67 |
+| C2 | Funcionamiento end-to-end | 25 | 23.8 | frio 5/5, demo 8/8, stack 7/7, ejecucion 4/5 |
+| C3 | Integración IA, orquestación y RAG | 15 | 15.0 | mitigaciones 23/23, ia 71/71 |
 | C4 | Backend FastAPI y Docker | 15 | 15.0 | servicio 7/7, api_md 1/1, dockerfile 7/7, compose 7/7 |
-| C5 | QA, pruebas y evaluación de calidad | 10 | 10.0 | pytest 315/315, matriz 6/6, parciales 5/5 |
-| C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 6/6, secretos 5/5 |
+| C5 | QA, pruebas y evaluación de calidad | 10 | 10.0 | pytest 355/355, matriz 6/6, parciales 5/5 |
+| C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 6/6, secretos 5/5, registro 6/6 |
 | C7 | Documentación técnica | 5 | 5.0 | readme 8/8, transferencia 6/6 |
 | C8 | Demo y defensa técnica | 10 | 10.0 | guion 9/9, demo 8/8, respaldo 8/8 |
 
@@ -28,7 +28,7 @@ entra también lo que vive en los contenedores.
 
 | ID | Criterio | Estado |
 | --- | --- | --- |
-| NC-1 | La solución se ejecuta de punta a punta en el entorno contenerizado | cumple |
+| NC-1 | La solución se ejecuta de punta a punta en el entorno contenerizado | falla ejecucion |
 | NC-2 | El servicio expone endpoints funcionales y validados | cumple |
 | NC-3 | La demo se ejecuta en vivo sobre la solución construida, no sobre material grabado | lo confirma el evaluador |
 | NC-4 | Sin credenciales ni datos reales en el repositorio ni en el corpus | cumple |
