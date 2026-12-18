@@ -400,6 +400,80 @@ también hizo fallar a R-03; no es parte del fallo provocado.
 
 ## Bloque S2 (Gate 3)
 
+El Gate 3 cierra el programa con una defensa técnica de 8 minutos. Son dos
+actividades con un commit cada una: el guion de la defensa con su medidor
+(unidad 3.7) y la demostración, la rúbrica y el verificador del Gate. La
+demostración en vivo se reemplaza por un video, con la aprobación del docente.
+
+### Unidad 3.7: guion de la defensa
+
+- Repositorio: https://github.com/brandonhc33/leyrep-mvp-sn-gate-3, en el
+  commit «unidad 3.7: guion de la defensa y su medidor».
+- La actividad pide la ruta del repositorio y la salida de `medir_guion`. La
+  salida es del 17 de diciembre de 2026.
+- Archivos: [guion de la defensa](defensa.md), `verificacion/medir_guion.py` y
+  `tests/parciales/test_guion.py`.
+- Cada parte del guion trae sus puntos en una lista («En corto»), para repasar
+  y armar las diapositivas, y después el texto que se dice. El medidor cuenta
+  solo ese texto: las líneas de lista no se leen en voz alta.
+- Además de R, D, LIM, T y A, el medidor reconoce los identificadores de las
+  alucinaciones (H), la matriz de pruebas (MP), la prueba con Gemini (G) y las
+  preguntas propias (P), y comprueba también la cifra de ataques. Al buscar las
+  tecnologías no mira `.bloques/`, el índice construido ni las normas.
+- La primera medición dio 7 de 8: el problema tenía 132 palabras y en un minuto
+  caben 130. Después, las pruebas del medidor dejaron vieja la cifra del guion
+  («dice 266 pruebas y hay 283»), como anticipa la actividad.
+- La actividad pide que otra persona lea el guion y diga con sus palabras cuál
+  es el problema y cuál es el mayor riesgo. Lo hizo un agente de IA sin
+  contexto, con solo el guion, y no una persona (D-10). En la primera lectura
+  entendió el problema y el mayor riesgo (R-06, con su revisión de cada
+  viernes), pero señaló lo que no se entiende al oírlo: qué es la Ley REP,
+  «Chroma», «umbral de distancia», «numeral», «503», «riesgo residual» y unas
+  «veinticuatro preguntas» que el cierre nombraba sin presentar. El guion se
+  reescribió, y los identificadores entre paréntesis quedaron para las
+  diapositivas: no se dicen en voz alta. Una segunda lectura, de otra
+  instancia, dijo que el guion se entiende bien y dejó detalles menores. Se
+  corrigieron los que confundían: faltaba un ejemplo de orden al asistente,
+  qué hace el modelo simulado, de dónde salen las diez consultas con Gemini y
+  por qué un numeral leído como artículo bloquea una respuesta correcta. Los
+  demás, como repetir «No encuentro» en tres partes, se dejaron a propósito.
+- Fallos provocados en una copia, uno a la vez. En todos, el medidor señala la
+  regla que corresponde. GUION-5 falla además en cada caso, y con razón: las
+  pruebas de `test_guion.py` exigen que el guion real cumpla las reglas, así
+  que romperlo hace fallar una o dos pruebas y la cifra de 283 deja de
+  coincidir.
+
+| Qué se provoca en la copia | Qué dice el medidor |
+| --- | --- |
+| Agregar tres filas a la tabla de diapositivas | `FALLA GUION-7 diapositivas -> 9 diapositivas y el máximo es 8` |
+| Alargar el problema con doce frases de relleno | `FALLA GUION-2 palabras -> problema: 178 palabras y caben 130 en 1 min` |
+| Cambiar la arquitectura a «(3 min)» | `FALLA GUION-1 secciones y tiempo -> las secciones suman 9 min y la defensa dura 8` |
+| Cambiar R-06 por R-02 en la parte de riesgos | `FALLA GUION-4 riesgos mayores -> con residual 16, el más alto, no se nombra: R-06` |
+| Decir que las sesiones se guardan en Redis | `FALLA GUION-6 tecnologías -> Redis no aparece en el código ni en la configuración` |
+| Pegar una línea con una clave de ejemplo | `FALLA GUION-8 pendientes y secretos -> linea 155: clave` |
+| Citar una decisión que no existe | `FALLA GUION-3 identificadores -> D-11 no existe` |
+
+- Falta lo que ningún programa mide: leer el guion en voz alta con un reloj.
+  Se hace al ensayar el video.
+
+```
+$ python -m verificacion.medir_guion
+PASA  GUION-1 secciones y tiempo -> 5 secciones, 8 minutos en total
+PASA  GUION-2 palabras -> problema 130/130; arquitectura 254/260; riesgos
+      257/260; cierre 96/130
+PASA  GUION-3 identificadores -> 15 identificadores citados, todos existen
+PASA  GUION-4 riesgos mayores -> se nombran los de residual 16: R-06
+PASA  GUION-5 cifras -> 3 cifras citadas, todas coinciden
+PASA  GUION-6 tecnologías -> todas existen en el proyecto: FastAPI, Docker,
+      Gemini
+PASA  GUION-7 diapositivas -> 6 diapositivas cubren las 5 secciones
+PASA  GUION-8 pendientes y secretos -> sin pendientes; ninguna clave ni valor
+      de secreto
+
+8 de 8 comprobaciones cumplidas
+```
+
+### Gate 3: demostración, rúbrica y verificador
+
 Pendiente. Pide la ruta del repositorio, el informe `docs/gate3.md`, la salida
-de `verificar_gate3 --con-docker` y la presentación ejecutiva. La demostración
-en vivo se reemplaza por un video, con la aprobación del docente.
+de `verificar_gate3 --con-docker` y la presentación ejecutiva.

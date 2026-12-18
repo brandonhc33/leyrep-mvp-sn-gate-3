@@ -11,7 +11,7 @@ en otro repositorio.
 
 ## Estado
 
-En construcción. Al 13 de diciembre de 2026:
+En construcción. Al 17 de diciembre de 2026:
 
 - **Hecho:** el diseño (ficha, diagrama y verificadores); la API con sus tres
   rutas sobre tres normas (la Ley 20.920, el DS 12/2020 de envases y el
@@ -36,17 +36,20 @@ En construcción. Al 13 de diciembre de 2026:
   [verificación cruzada](docs/verificacion_cruzada.md) del despliegue, hecha
   por un agente sin contexto con solo este README, y la
   [medición de las 24 preguntas propias](docs/medicion_preguntas.md), que
-  cumple CA-11.
-- **Falta:** el cierre del Gate 3: el guion de la defensa, el ensayo de la
-  demostración y el verificador del Gate. El plan por hitos está en la sección 5
-  de la [ficha](docs/ficha_diseno_funcional.md).
+  cumple CA-11. El [guion de la defensa](docs/defensa.md), con sus cifras e
+  identificadores comprobados contra el proyecto.
+- **Falta:** el cierre del Gate 3: el ensayo de la demostración y el
+  verificador del Gate. El plan por hitos está en la sección 5 de la
+  [ficha](docs/ficha_diseno_funcional.md).
 - **Modelo real:** Gemini se probó fuera de los contenedores con las 10
   consultas de prueba y la matriz de pruebas. Encontró cinco problemas que el
   simulado no mostraba; cuatro están corregidos con su prueba y uno queda
   declarado ([prueba con el modelo real](docs/prueba_modelo_real.md)). Dentro
   de los contenedores sigue sin probar.
-- **Pendiente de otra persona:** la verificación cruzada del despliegue. La
-  revisión del alcance se hizo como autorrevisión.
+- **Sin otra persona:** el proyecto es individual. La revisión del alcance se
+  hizo como autorrevisión, y lo que el programa pide a un compañero (el diario
+  de fricción, la prueba de transferencia, la verificación cruzada y la lectura
+  del guion) lo hizo un agente de IA sin contexto, y así se declara.
 
 ## Qué hace hoy
 
@@ -298,6 +301,7 @@ Los verificadores comprueban cada entrega. Cada uno termina con una línea
 | `python -m verificacion.verificar_mitigaciones` | 13 ataques, 7 alucinaciones y 3 fugas contra el servicio en memoria, con modelos de prueba que se portan mal; incluye CA-08 y CA-10. Con `--solo-salida`, sin el filtro de entrada. | Nada en marcha. |
 | `python -m verificacion.registrar_alucinaciones` | Qué alucinaciones ve el detector y qué decisión tiene cada una que escapa. Con `--escribir`, deja el registro. | Nada en marcha. |
 | `python -m verificacion.medir_preguntas` | CA-11: las 24 preguntas propias, en memoria y con el modelo simulado, y que las que no cumplen sean las limitaciones declaradas. Con `--escribir`, deja el [registro](docs/medicion_preguntas.md). | Nada en marcha. |
+| `python -m verificacion.medir_guion` | Ocho reglas del [guion de la defensa](docs/defensa.md): partes y minutos, palabras por parte, identificadores, riesgos mayores, cifras, tecnologías, diapositivas, pendientes y secretos. Para comprobar la cifra de pruebas las ejecuta, y tarda unos segundos. | Nada en marcha. |
 | `python -m verificacion.medir_consultas` | CA-07: los tiempos de las 10 consultas de prueba. Con `--url`, contra la solución en marcha; con `--registros`, revisa además un archivo de registros (CA-08). | Nada en marcha. |
 | `python -m verificacion.riesgos` | La matriz de riesgos ordenada por lo que queda. Con `--escribir`, deja el registro. | Nada en marcha. |
 | `python -m verificacion.verificar_riesgos` | Que la matriz de riesgos es coherente y que la evidencia de cada riesgo se cumple al ejecutarla. | Git. |
@@ -423,7 +427,7 @@ las alternativas descartadas, está en [docs/decisiones.md](docs/decisiones.md).
 | `ingesta/` | Los programas que convierten el PDF oficial de cada norma en el texto que lee el servicio. |
 | `tests/` | Pruebas por HTTP y por componente (`tests/parciales/`). |
 | `verificacion/` | Tabla de casos, escenarios de extremo a extremo y comprobaciones ejecutables de cada entrega, que se ejecutan con `python -m` (la sección «Pruebas» dice qué hace cada una). No hacen falta para usar el servicio. |
-| `docs/` | Diseño, registros, las matrices de pruebas y de riesgos y, más adelante, la defensa. El índice está en [docs/README.md](docs/README.md). |
+| `docs/` | Diseño, registros, las matrices de pruebas y de riesgos y el guion de la defensa. El índice está en [docs/README.md](docs/README.md). |
 | `Dockerfile`, `compose.yaml`, `.env.example` | La imagen de la API, la composición de los dos servicios y las variables que acepta. |
 
 ## Verificación cruzada
