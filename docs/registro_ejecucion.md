@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-18 17:21:56 |
-| Commit del código | 7577ef2 (sin cambios) |
+| Fecha (UTC) | 2026-12-18 17:50:08 |
+| Commit del código | 7ff4026 (sin cambios) |
 | Python | 3.12.13 |
 | Imágenes | asistente-ley-rep/api:0.1.0 (healthy), asistente-ley-rep/interfaz:0.1.0 (healthy) |
 
@@ -25,7 +25,7 @@
 ## Resultados
 
 - Escenarios: 26 de 28 cumplidos (por la interfaz).
-- Pruebas automáticas: 355 pasan, 0 fallan, 3 se omiten.
+- Pruebas automáticas: 357 pasan, 0 fallan, 3 se omiten.
 - Ajustes: 12 iteraciones, 9 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
