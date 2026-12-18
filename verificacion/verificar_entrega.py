@@ -64,11 +64,19 @@ def composicion_valida():
     return True, f"servicios {sorted(servicios)} con depends_on"
 
 
+# Un título numerado, como «## 9. Cómo arrancar», cuenta como «Cómo arrancar».
+TITULO = re.compile(r"^## (?:\d+\.\s+)?(.+)$", re.MULTILINE)
+
+
+def titulos_de(texto):
+    return TITULO.findall(texto)
+
+
 def readme_con_secciones():
     texto = leer("README.md")
     if texto is None:
         return False, "no existe README.md"
-    titulos = re.findall(r"^## (.+)$", texto, re.MULTILINE)
+    titulos = titulos_de(texto)
     faltan = [s for s in SECCIONES if s not in titulos]
     if faltan:
         return False, f"faltan secciones: {faltan}"

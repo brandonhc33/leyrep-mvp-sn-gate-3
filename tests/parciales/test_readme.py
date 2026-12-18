@@ -1,5 +1,6 @@
 """Las reglas del verificador del README, sobre textos escritos a mano."""
 
+from verificacion import verificar_entrega as e
 from verificacion import verificar_readme as v
 
 BASE = """# Proyecto
@@ -30,6 +31,19 @@ x
 def test_secciones_completas_pasan():
     ok, _ = v.secciones_presentes(BASE)
     assert ok
+
+
+def test_los_titulos_numerados_cuentan_como_su_seccion():
+    numerado = BASE.replace("## Requisitos", "## 6. Requisitos").replace(
+        "## Cómo arrancar", "## 9. Cómo arrancar")
+    ok, _ = v.secciones_presentes(numerado)
+    assert ok
+    assert e.titulos_de(numerado)[:4] == [
+        "Requisitos", "Instalación para desarrollo", "Configuración", "Cómo arrancar"]
+
+
+def test_un_numero_que_es_parte_del_titulo_no_se_quita():
+    assert e.titulos_de("## 2026 en cifras\n") == ["2026 en cifras"]
 
 
 def test_secciones_dice_cuales_faltan():

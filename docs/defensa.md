@@ -53,7 +53,7 @@ convincente y falsa.
 - Etapa 4, el modelo y las reglas: el modelo redacta citando los fragmentos, y si nombra una cifra, una norma o un artículo que no está en ellos, la respuesta pasa a «No encuentro» (D-06).
 - El modelo es Gemini o uno simulado; el simulado atiende por omisión, para que las pruebas y el ensayo de la demo no dependan de internet (D-02). El video usa Gemini 3.5 Flash con razonamiento bajo, elegido entre cinco configuraciones (D-11).
 - Si se pide Gemini y falta su clave, responde con un error que lo dice, en vez de cambiar de modelo sin avisar (D-03).
-- Lo comprueban 355 pruebas automáticas.
+- Lo comprueban 357 pruebas automáticas.
 
 #### Lo que se dice
 
@@ -75,7 +75,7 @@ la cambian por «No encuentro» (D-06). El modelo puede ser Gemini, de Google, o
 uno simulado que solo muestra los fragmentos; el simulado atiende por omisión,
 para que las pruebas no dependan de internet (D-02). El video usa Gemini (D-11).
 Si se pide Gemini y falta su clave, el servicio responde con un error que lo
-dice, en vez de contestar con otro modelo sin avisar (D-03). Lo comprueban 355
+dice, en vez de contestar con otro modelo sin avisar (D-03). Lo comprueban 357
 pruebas automáticas.
 
 ## 3. Riesgos y límites (3 min)

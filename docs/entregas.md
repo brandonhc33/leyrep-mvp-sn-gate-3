@@ -576,3 +576,16 @@ confirma el evaluador.
 **Los próximos pasos** van en la presentación y en
 [proximos_pasos.md](proximos_pasos.md): una v2 que junta lo que este prototipo
 probó con el asistente de WhatsApp y el chat de leyrep.cl que LeyREP ya tiene.
+
+**Después de la entrega: el README para la docencia.** El README se ordenó
+para que lo lea quien evalúa: un índice con sus 16 secciones numeradas, en tres
+grupos (conocer el proyecto, usarlo y revisarlo); el estado con la tabla de
+entregables, el resultado del verificador y las siguientes etapas; y el
+diagrama de arquitectura junto a lo que hace la API. Corrige tres cosas que ya
+no eran ciertas: el paso de la página en «Cómo comprobar que funciona», que
+venía de antes del chat; la fuente de la página, que es Atkinson Hyperlegible
+Next; y que el informe del Gate dijera cómo cerrar NC-1, que no lo dice.
+`verificar_entrega` reconoce ahora un título numerado («## 9. Cómo arrancar»)
+como su sección, con dos pruebas nuevas; por ellas el guion y la presentación
+dicen 357 pruebas. Como el README cambió fuera de `docs/`, la ejecución se
+volvió a registrar y el informe del Gate se escribió de nuevo sobre ese commit.
